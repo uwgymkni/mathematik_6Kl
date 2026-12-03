@@ -2523,7 +2523,7 @@ var CH=[
   {n:2,t:"Änderungsmaße",s:"absolut, relativ, mittlere Änderungsrate, Änderungsfaktor"},
   {n:3,t:"Potenzen und Wurzeln",s:"Rechenregeln, negative und rationale Hochzahlen"},
   {n:4,t:"Potenz- und Polynomfunktionen",s:"Grad und Anzahlen, Hoch- und Tiefpunkte, Monotonie, Krümmung, Potenzfunktionen"},
-  {n:5,col:6,t:"Exponentialfunktionen",s:"c · aˣ, Prozent und Faktor, Halbieren und Verdoppeln"}
+  {n:5,col:6,t:"Exponentialfunktionen",s:"c · aˣ, Prozent und Faktor, Halbwertszeit, Lösen mit Technologie, Vergleich mit Polynomen"}
 ];
 var TASKS=[], GEN={};
 /* Stationen, bei denen das Werkzeug ihrer Art nichts bringt oder zu nah an der Antwort wäre */
@@ -2580,8 +2580,8 @@ function mini(draw,o){
   }
   draw(P); return P.svg;
 }
-function gfig(W,H,xr,yr,xl,yl,sx,sy,draw){ var f=function(){ var P=sys(W,H,xr,yr,xl,yl,sx,sy); draw(P); return P; };
-  f.g={W:W,H:H,xr:xr,yr:yr,xl:xl,yl:yl,sx:sx,sy:sy,draw:draw}; return f; }
+function gfig(W,H,xr,yr,xl,yl,sx,sy,draw,o){ var f=function(){ var P=sys(W,H,xr,yr,xl,yl,sx,sy,o); draw(P); return P; };
+  f.g={W:W,H:H,xr:xr,yr:yr,xl:xl,yl:yl,sx:sx,sy:sy,draw:draw,o:o}; return f; }
 /* Kurve als Bild: Standardfenster für Kurven aus knotCurve */
 function cfig(C,o){ o=o||{}; return gfig(o.W||560,o.H||400,o.xr||[C.a-.5,C.b+.5],o.yr||[Math.min(-1,Math.floor(C.ymin)-1),Math.max(1,Math.ceil(C.ymax)+1)],"x",o.yl||"f(x)",1,1,function(P){ P.fn(C.f,"--dx",3,{from:C.a,to:C.b}); if(o.ends!==false){ P.pt(C.a,C.ya,"--dx","",{r:4.5}); P.pt(C.b,C.yb,"--dx","",{r:4.5}); } if(o.draw) o.draw(P); }); }
 
@@ -4672,6 +4672,148 @@ var EOFP=[{q:"Vom Wirkstoff eines Medikaments werden pro Stunde 20 % der vorhand
   {q:"Eine Stadt wächst seit Jahren um 2 % pro Jahr. Jemand behauptet: „Die Einwohnerzahl wächst jedes Jahr um gleich viele Personen.“ Nimm Stellung.",m:"Stimmt nicht: 2 % von einer größeren Zahl sind mehr Personen. Der Zuwachs in Personen wird jedes Jahr größer.",p:["Prozent vom wachsenden Bestand erkannt","absoluter Zuwachs steigt","Unterschied linear/exponentiell genannt"]}];
 G("ex.offen",5,"X","Stellung nehmen",function(){ var b=pick(EOFP); return {fmt:"offen",q:b.q,model:b.m,points:b.p,tips:["Worauf beziehen sich die Prozent?","Rechne mit dem Faktor."],sol:{merk:"Prozentuale Änderungen werden multipliziert.",steps:["Faktor bestimmen und potenzieren."]}}; });
 
+/* ══════════ Linie 5 · Ausbau nach dem Lehrermodul Exponentialfunktionen ══════════
+   Gleichungen mit der Variablen in der Hochzahl löst man mit Technologie (GeoGebra-CAS, NLöse bzw. Knopf x ≈).
+   Kein Logarithmus und keine eulersche Zahl als Basis. Schreibweise f(x) = c · aˣ. */
+var CAS_TIP="Im CAS die Gleichung eintippen und "+"<b>x ≈</b>"+" antippen (NLöse). Rundung in GeoGebra auf 5 Nachkommastellen stellen.";
+function nr(v,d){ return num(+v.toFixed(d)); }
+function niceStep(r,n){ var raw=r/(n||6), p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; }
+function tolOf(d){ return d===0?.51:d===1?.051:d===2?.011:d===3?.0011:.00011; }
+
+/* ---------- Werte berechnen, Einheit beachten ---------- */
+var EINHP=[
+  {t:"Eine Hefekultur besteht zu Beginn aus 500 Zellen. Ihre Anzahl wächst pro Stunde um 15 %.",f:"N",v:"t",u:"Stunden",c:500,a:1.15,q1:[4,6,8],q2:[24,"einem Tag","Ein Tag hat 24 Stunden."],d:0,y:"Zellen",one:"einer Stunde"},
+  {t:"Auf einem Sparbuch liegen 2500 €. Das Guthaben wächst durch Zinsen pro Jahr um 2 %.",f:"K",v:"t",u:"Jahren",c:2500,a:1.02,q1:[3,5,7],q2:[10,"einem Jahrzehnt","Ein Jahrzehnt sind 10 Jahre."],d:2,y:"€",one:"einem Jahr"},
+  {t:"Von einem Medikament sind 120 mg im Blut. Pro Stunde werden 10 % der vorhandenen Menge abgebaut.",f:"M",v:"t",u:"Stunden",c:120,a:.9,q1:[2,3,5],q2:[12,"einem halben Tag","Ein halber Tag sind 12 Stunden."],d:2,y:"mg",one:"einer Stunde"},
+  {t:"Ein Video hat 800 Aufrufe. Die Zahl der Aufrufe wächst pro Tag um 4 %.",f:"A",v:"t",u:"Tagen",c:800,a:1.04,q1:[3,7,10],q2:[28,"vier Wochen","Vier Wochen sind 28 Tage."],d:0,y:"Aufrufe",one:"einem Tag"},
+  {t:"An der Wasseroberfläche misst man 1200 Lux. Pro Meter Wassertiefe nimmt die Lichtintensität um 15 % ab.",f:"L",v:"x",u:"Metern",c:1200,a:.85,q1:[2,3,4],q2:[1.5,"150 cm Tiefe","150 cm sind 1,5 m."],d:1,y:"Lux",one:"einem Meter"}];
+function mkEinh(b,q1){
+  var F=expF(b.c,b.a), y1=F(q1), y2=F(b.q2[0]), tv=b.f+"("+b.v+") = "+fk(b.c)+" * "+fk(b.a)+"^"+b.v;
+  var rnd=b.d===0?"auf ganze "+b.y:"auf "+(b.d===1?"eine Nachkommastelle":"zwei Nachkommastellen");
+  return {fmt:"input",calc:true,q:b.t+" Der Verlauf wird durch "+M(tv)+" beschrieben, "+M(b.v)+" in "+b.u+". Berechne den Wert nach "+num(q1)+" "+b.u+" und den Wert nach "+b.q2[1]+". Runde "+rnd+".",
+    fields:[{l:"nach "+num(q1)+" "+b.u+":",r:+y1.toFixed(b.d),tol:tolOf(b.d),u:b.y,w:M(b.f+"("+fk(q1)+") = "+fk(b.c)+" * "+fk(b.a)+"^"+fk(q1)+" ≈ "+nr(y1,b.d))+"."},
+      {l:"nach "+b.q2[1]+":",r:+y2.toFixed(b.d),tol:tolOf(b.d),u:b.y,w:b.q2[2]+" Also "+M(b.f+"("+fk(b.q2[0])+")")+", nicht "+M(b.f+"(1)")+"."}],
+    tips:["Zahl für "+M(b.v)+" einsetzen. In GeoGebra: Funktion definieren, dann "+M(b.f+"("+fk(q1)+")")+".","Zuerst die Einheit prüfen: "+M(b.v)+" zählt in "+b.u+". "+b.q2[2]],
+    sol:{merk:"Bei jeder Textaufgabe zuerst klären, in welcher Einheit die Variable zählt. Erst dann einsetzen.",steps:[{t:"Erster Wert.",m:M(b.f+"("+fk(q1)+") ≈ "+nr(y1,b.d))},
+      {t:"Einheit umrechnen.",m:b.q2[2]},{t:"Zweiter Wert.",m:M(b.f+"("+fk(b.q2[0])+") ≈ "+nr(y2,b.d))},
+      "Denkfalle: "+M(b.f+"(1)")+" wäre der Wert nach "+b.one+"."]}};
+}
+G("ex.einh",5,"L","Werte berechnen, Einheit beachten",function(){ var b=pick(EINHP); return mkEinh(b,pick(b.q1)); });
+T("e24",5,"L","ex.einh","Einheit beachten",SRC_O,function(){ return mkEinh(EINHP[0],6); });
+
+/* ---------- Faktor aus Halbwertszeit oder Verdopplungszeit ---------- */
+var HWAP=[
+  {s:"Iod-131 hat eine Halbwertszeit von 8 Tagen.",T:8,h:1,u:"Tag",us:"Tagen",f:"N"},
+  {s:"Ein Schmerzmittel wird im Körper mit einer Halbwertszeit von 3 Stunden abgebaut.",T:3,h:1,u:"Stunde",us:"Stunden",f:"M"},
+  {s:"Cäsium-137 hat eine Halbwertszeit von 30 Jahren.",T:30,h:1,u:"Jahr",us:"Jahren",f:"N"},
+  {s:"Nikotin wird im Blut mit einer Halbwertszeit von 2 Stunden abgebaut.",T:2,h:1,u:"Stunde",us:"Stunden",f:"M"},
+  {s:"Eine Algenfläche verdoppelt sich alle 4 Tage.",T:4,h:0,u:"Tag",us:"Tagen",f:"A"},
+  {s:"Ein Kapital verdoppelt sich bei gleichbleibendem Zinssatz in 12 Jahren.",T:12,h:0,u:"Jahr",us:"Jahren",f:"K"},
+  {s:"Die Zahl der Nutzer einer App verdoppelt sich alle 5 Monate.",T:5,h:0,u:"Monat",us:"Monaten",f:"N"}];
+function mkHwa(b){
+  var g=b.h?.5:2, a=Math.pow(g,1/b.T), p=Math.abs(a-1)*100, A=+a.toFixed(5);
+  return {fmt:"input",calc:true,help:b.h?helpHalb():undefined,q:b.s+" Der Vorgang wird durch "+M(b.f+"(t) = c * a^t")+" beschrieben, "+M("t")+" in "+b.us+". Bestimme den Faktor "+M("a")+" auf fünf Nachkommastellen und gib an, um wie viel Prozent der Bestand pro "+b.u+" "+(b.h?"abnimmt":"zunimmt")+" (zwei Nachkommastellen).",
+    fields:[{l:M("a ≈"),r:A,tol:.000021,w:M("a^"+b.T+" = "+(b.h?"0,5":"2"))+" ergibt "+M("a ≈ "+num(A,5))+"."},{l:(b.h?"Abnahme":"Zunahme")+" pro "+b.u+" ≈",r:+p.toFixed(2),tol:.011,u:"%",w:(b.h?M("1 - "+num(A,5)):M(num(A,5)+" - 1"))+" ≈ "+nr(p/100,4)+"."}],
+    tips:["Der Startwert spielt keine Rolle: Nach "+b.T+" "+(b.T===1?b.u:b.us)+" ist der Bestand "+(b.h?"halb":"doppelt")+" so groß, also "+M("c * a^"+b.T+" = "+(b.h?"0,5":"2")+" * c")+" und damit "+M("a^"+b.T+" = "+(b.h?"0,5":"2"))+".",
+      "CAS: "+M("a^"+b.T+" = "+(b.h?"0,5":"2"))+" mit NLöse. Ohne CAS: "+M("a = root("+b.T+","+(b.h?"0,5":"2")+")")+"."],
+    sol:{merk:"Halbwertszeit "+M("T")+": "+M("a^T = 0,5")+". Verdopplungszeit "+M("T")+": "+M("a^T = 2")+". Der Faktor gilt pro Zeiteinheit, nicht pro Halbwertszeit.",steps:[
+      {t:"Ansatz.",m:M("c * a^"+b.T+" = "+(b.h?"0,5":"2")+" * c")+" &nbsp; also &nbsp; "+M("a^"+b.T+" = "+(b.h?"0,5":"2"))},
+      {t:"Lösen (CAS oder Wurzel).",m:M("a = root("+b.T+","+(b.h?"0,5":"2")+") ≈ "+num(A,5))},
+      {t:"In Prozent.",m:M((b.h?"1 - "+num(A,5):num(A,5)+" - 1")+" ≈ "+nr(p/100,4))+", also "+nr(p,2)+" % pro "+b.u+"."},
+      "Denkfalle: "+(b.h?M("a = 0,5"):M("a = 2"))+" wäre richtig, wenn sich der Bestand in einer einzigen Zeiteinheit "+(b.h?"halbieren":"verdoppeln")+" würde."]}};
+}
+G("ex.hwa",5,"M","Faktor aus Halbwerts- oder Verdopplungszeit",function(){ return mkHwa(pick(HWAP)); });
+T("e25",5,"M","ex.hwa","Faktor aus der Halbwertszeit",SRC_O,function(){ return mkHwa(HWAP[0]); });
+
+/* ---------- Wann wird eine Grenze erreicht? ---------- */
+var WANNP=[
+  {s:"Ein Auto kostet neu 32 000 €. Sein Wert sinkt pro Jahr um 15 %.",f:"W",c:32000,a:.85,g:10000,gt:"das Auto weniger als 10 000 € wert ist",us:"Jahren",un:"Jahre",ganz:"Da der Wert nur einmal pro Jahr geschätzt wird, ist das Auto nach 8 Jahren erstmals weniger als 10 000 € wert."},
+  {s:"Von einem Medikament sind 400 mg im Blut. Pro Stunde werden 20 % der vorhandenen Menge abgebaut.",f:"M",c:400,a:.8,g:50,gt:"nur noch 50 mg im Blut sind",us:"Stunden",un:"Stunden"},
+  {s:"Eine Stadt hat 11 400 Einwohner. Die Einwohnerzahl wächst pro Jahr um 4 %.",f:"E",c:11400,a:1.04,g:15000,gt:"die Stadt 15 000 Einwohner hat",us:"Jahren",un:"Jahre"},
+  {s:"In einem Teich bedecken Algen 12 m². Die bedeckte Fläche wächst pro Woche um 30 %.",f:"A",c:12,a:1.3,g:200,gt:"200 m² bedeckt sind",us:"Wochen",un:"Wochen"},
+  {s:"Auf einem Konto liegen 5000 €. Das Guthaben wächst pro Jahr um 2,5 %.",f:"K",c:5000,a:1.025,g:6000,gt:"6000 € am Konto liegen",us:"Jahren",un:"Jahre"},
+  {s:"Eine Tasse Kaffee hat 85 °C über der Raumtemperatur. Dieser Temperaturunterschied sinkt pro Minute um 6 %.",f:"D",c:85,a:.94,g:30,gt:"der Unterschied nur noch 30 °C beträgt",us:"Minuten",un:"Minuten"}];
+function mkWann(b){
+  var t=Math.log(b.g/b.c)/Math.log(b.a), F=expF(b.c,b.a), ymax=Math.max(b.c,b.g)*1.2, xmax=Math.ceil(t*1.6);
+  return {fmt:"input",calc:true,q:b.s+" Der Verlauf wird durch "+M(b.f+"(t) = "+fk(b.c)+" * "+fk(b.a)+"^t")+" beschrieben, "+M("t")+" in "+b.us+". Berechne, nach wie vielen "+b.us+" "+b.gt+". Runde auf zwei Nachkommastellen.",
+    fields:[{l:M("t ≈"),r:+t.toFixed(2),tol:.011,u:b.us,w:M(fk(b.c)+" * "+fk(b.a)+"^t = "+fk(b.g))+" ergibt "+M("t ≈ "+nr(t,5))+"."}],
+    tips:["Gleichung aufstellen: "+M(b.f+"(t) = "+fk(b.g))+".",CAS_TIP+" Grafisch: Schnittpunkt der Kurve mit der Geraden "+M("y = "+fk(b.g))+"."],
+    sol:{viz:vPlane([0,xmax],[0,ymax],{W:560,H:340,pad:{pl:ymax>=10000?66:ymax>=1000?52:44},xl:"t",yl:b.f+"(t)",sx:niceStep(xmax,8),sy:niceStep(ymax,6),pre:function(P){ P.fn(F,"--ink-3",2.6,{from:0,to:xmax}); }}),
+      merk:"Gesucht ist ein Zeitpunkt: Funktionsterm gleich dem Grenzwert setzen und mit Technologie lösen. Zur Kontrolle grafisch als Schnittpunkt.",steps:[
+      {t:"Gleichung.",m:M(fk(b.c)+" * "+fk(b.a)+"^t = "+fk(b.g)),a:function(V){ V.Sg(0,b.g,xmax,b.g,"--gold",0,{dash:"5 5",w:2}); }},
+      {t:"NLöse im CAS.",m:M("t ≈ "+nr(t,5)),a:function(V){ V.Pt(t,b.g,"("+nr(t,2)+" | "+num(b.g)+")","--dy",0,{anchor:b.a<1?"start":"end",dx:b.a<1?10:-10,dy:-10}); }},
+      b.ganz||"Nach etwa "+nr(t,2)+" "+b.us+" ist die Grenze erreicht."]}};
+}
+G("ex.wann",5,"M","Wann wird eine Grenze erreicht?",function(){ return mkWann(pick(WANNP)); });
+T("e26",5,"M","ex.wann","Wann ist es so weit?",SRC_O,function(){ return mkWann(WANNP[0]); });
+
+/* ---------- Andere Zeiteinheit ---------- */
+var ZEITP=[
+  {s:"Ein Guthaben wächst pro Jahr um 3 %.",a:1.03,up:1,big:"Jahr",sm:"Monat",k:12,K:10,Kt:"in 10 Jahren",pl:"12 Monate"},
+  {s:"Eine Bevölkerung wächst pro Jahr um 1,5 %.",a:1.015,up:1,big:"Jahr",sm:"Monat",k:12,K:20,Kt:"in 20 Jahren",pl:"12 Monate"},
+  {s:"Ein Auto verliert pro Jahr 12 % seines Werts.",a:.88,up:0,big:"Jahr",sm:"Monat",k:12,K:5,Kt:"in 5 Jahren",pl:"12 Monate"},
+  {s:"Eine Bakterienkultur wächst pro Stunde um 10 %.",a:1.1,up:1,big:"Stunde",sm:"Minute",k:60,K:24,Kt:"an einem Tag",pl:"60 Minuten"},
+  {s:"Ein Medikament wird pro Stunde um 18 % abgebaut.",a:.82,up:0,big:"Stunde",sm:"Viertelstunde",k:4,K:6,Kt:"in 6 Stunden",pl:"4 Viertelstunden"}];
+function mkZeit(b){
+  var as=Math.pow(b.a,1/b.k), aK=Math.pow(b.a,b.K), pK=Math.abs(aK-1)*100, AS=+as.toFixed(5);
+  return {fmt:"input",calc:true,q:b.s+" Gib den Faktor pro "+b.sm+" auf fünf Nachkommastellen an. Berechne außerdem, um wie viel Prozent sich der Wert "+b.Kt+" insgesamt "+(b.up?"erhöht":"verringert")+" (zwei Nachkommastellen).",
+    fields:[{l:"Faktor pro "+b.sm+" ≈",r:AS,tol:.000021,w:M("a^"+b.k+" = "+fk(b.a))+", also "+M("a = root("+b.k+","+fk(b.a)+") ≈ "+num(AS,5))+"."},
+      {l:(b.up?"Zunahme":"Abnahme")+" "+b.Kt+" ≈",r:+pK.toFixed(2),tol:.011,u:"%",w:M(fk(b.a)+"^"+b.K+" ≈ "+nr(aK,4))+"."}],
+    tips:[(b.big==="Jahr"?"Ein Jahr":"Eine Stunde")+" hat "+b.pl+". "+b.k+"-mal der Faktor pro "+b.sm+" muss den Faktor pro "+b.big+" ergeben: "+M("a^"+b.k+" = "+fk(b.a))+".",
+      "Mehrere Zeiteinheiten: Faktoren multiplizieren, nicht Prozentsätze addieren."],
+    sol:{merk:"Faktor für "+M("n")+" Schritte: "+M("a^n")+". Faktor für einen Bruchteil: die passende Wurzel. Prozentsätze werden nie einfach geteilt oder addiert.",steps:[
+      {t:"Pro "+b.sm+".",m:M("a = root("+b.k+","+fk(b.a)+") ≈ "+num(AS,5))},
+      {t:"Insgesamt "+b.Kt+".",m:M(fk(b.a)+"^"+b.K+" ≈ "+nr(aK,4))+", also "+(b.up?"plus ":"minus ")+nr(pK,2)+" %"},
+      "Denkfalle: "+(b.up?"Mit "+num(r2((b.a-1)*100*b.K))+" % ("+b.K+"-mal den Prozentsatz) wäre die Zunahme zu klein, weil die Zuwächse selbst mitwachsen.":"Mit "+num(r2((1-b.a)*100*b.K))+" % ("+b.K+"-mal den Prozentsatz) wäre die Abnahme zu groß, weil sich die Prozent auf immer weniger beziehen.")]}};
+}
+G("ex.zeit",5,"M","Andere Zeiteinheit",function(){ return mkZeit(pick(ZEITP)); });
+T("e27",5,"M","ex.zeit","Pro Jahr, pro Monat",SRC_O,function(){ return mkZeit(ZEITP[0]); });
+
+/* ---------- Relative Änderung (2 aus 5) ---------- */
+function mkRel(c,a){
+  var up=a>1, a2=a*a, d1=c*a-c, d2=c*a2-c*a;
+  var T=[{s:"Die relative Änderung von "+M("f")+" ist in jedem Intervall der Länge 1 gleich groß.",r:1,w:"Sie beträgt immer "+M("a - 1 = "+fk(r4(a-1)))+"."},
+    {s:M("f(t + 2) = "+fk(r4(a2))+" * f(t)")+" für alle "+M("t")+".",r:1,w:"Zwei Schritte: "+M(fk(a)+"^2 = "+fk(r4(a2)))+"."},
+    {s:"Die absolute Änderung in "+M("[0; 1]")+" ist betragsmäßig "+(up?"kleiner":"größer")+" als in "+M("[1; 2]")+".",r:1,w:M(fk(r2(d1)))+" gegen "+M(fk(r2(d2)))+"."}];
+  var F=[{s:"Die absolute Änderung von "+M("f")+" ist in jedem Intervall der Länge 1 gleich groß.",r:0,w:"Das gilt für lineare Funktionen."},
+    {s:"Die mittlere Änderungsrate in "+M("[0; 2]")+" ist gleich groß wie in "+M("[2; 4]")+".",r:0,w:"Gleich ist nur der Quotient der Werte, nicht die Differenz."},
+    {s:"Die relative Änderung in "+M("[0; 2]")+" beträgt "+(up?"":"−")+num(Math.abs(r2((a-1)*200)))+" %.",r:0,w:"Richtig wären "+num(r2((a2-1)*100))+" %: Faktoren multiplizieren, nicht Prozentsätze verdoppeln."},
+    {s:M("f(t + 1) = f(t) "+(up?"+ ":"- ")+fk(r4(Math.abs(a-1))))+" für alle "+M("t")+".",r:0,w:"Pro Schritt wird multipliziert, nicht addiert."},
+    {s:"Der Graph von "+M("f")+" hat eine Nullstelle.",r:0,w:"Eine Exponentialfunktion wird nie 0."}];
+  var its=sample(T,2).concat(sample(F,3));
+  return {fmt:"mc",pick:2,calc:true,q:"Gegeben ist die Funktion "+M("f")+" mit "+M("f(t) = "+fk(c)+" * "+fk(a)+"^t")+". Kreuze die beiden zutreffenden Aussagen an.",items:shuffle(its),help:helpAend(),
+    tips:["Rechne "+M("f(0)")+", "+M("f(1)")+" und "+M("f(2)")+" aus und vergleiche Differenzen und Quotienten.","Relative Änderung: "+M("{f(b) - f(a)/f(a)}")+"."],
+    sol:{merk:"Bei Exponentialfunktionen ist die relative Änderung in gleich langen Intervallen immer gleich, die absolute Änderung nicht. Bei linearen Funktionen ist es umgekehrt.",steps:[
+      {t:"Drei Werte.",m:M("f(0) = "+fk(c)+", f(1) = "+fk(r4(c*a))+", f(2) = "+fk(r4(c*a2)))},
+      {t:"Differenzen.",m:M(fk(r2(d1)))+" und "+M(fk(r2(d2)))+": verschieden."},
+      {t:"Quotienten.",m:M("{f(1)/f(0)} = {f(2)/f(1)} = "+fk(a))+": gleich."}]}};
+}
+G("ex.rel",5,"X","Absolute und relative Änderung",function(){ return mkRel(pick([200,500,800,1000,2400]),pick([.9,.8,.75,1.1,1.2,1.25,1.5])); });
+T("e28",5,"X","ex.rel","Relative Änderung",SRC_O,function(){ return mkRel(500,.9); });
+
+/* ---------- Exponentiell gegen Polynom ---------- */
+function crossAfter(f,g,x0){ var x=x0; while(x<200&&!(f(x)>g(x)&&f(x+.01)>g(x+.01))) x+=.01; var a=x-.01,b=x+.01; for(var i=0;i<60;i++){ var m=(a+b)/2; if(f(m)>g(m)) b=m; else a=m; } return (a+b)/2; }
+var POLP=[{a:2,n:4,xs:10},{a:2,n:3,xs:8},{a:1.5,n:2,xs:6},{a:3,n:5,xs:6},{a:1.2,n:2,xs:15}];
+function mkPoly(b){
+  var f=function(x){ return Math.pow(b.a,x); }, g=function(x){ return Math.pow(x,b.n); };
+  var lastG=0; for(var x=1;x<200;x+=.01){ if(g(x)>f(x)) lastG=x; } var xc=crossAfter(f,g,lastG>0?lastG-.5:1);
+  var ymax=Math.max(g(b.xs),f(b.xs))*1.1, top=Math.pow(10,Math.floor(Math.log10(ymax)));
+  var sy=ymax/top>5?top:top/2;
+  var g1=shGap([M("f(x) > g(x)"),M("f(x) < g(x)"),M("f(x) = g(x)")],0); g1.w="Ab etwa "+M("x = "+nr(xc,2))+" liegt "+M("f")+" für immer vorn.";
+  var g2=shGap(["eine Exponentialfunktion mit einer Basis größer als 1 auf Dauer jede Polynomfunktion überholt","der Graph von "+M("g")+" in der Abbildung über dem von "+M("f")+" liegt","die Hochzahl von "+M("g")+" größer ist als die Basis von "+M("f")],0);
+  g2.w="Bei "+M("f")+" kommt pro Schritt immer derselbe Faktor dazu, bei "+M("g")+" werden die Faktoren "+M("({x+1/x})^"+b.n)+" immer kleiner.";
+  return {fmt:"luecke",calc:true,q:"Gegeben sind "+M("f(x) = "+fk(b.a)+"^x")+" und die Polynomfunktion "+M("g(x) = x^"+b.n)+". Die Abbildung zeigt beide Graphen für "+M("0 <= x <= "+b.xs)+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",
+    fig:gfig(520,340,[0,b.xs],[0,ymax],"x","y",b.xs>10?2:1,sy,function(P){ P.fn(f,"--dx",3); P.fn(g,"--dy",3); P.label(b.xs*.92,Math.min(f(b.xs*.92),ymax*.9)+ymax*.05,"f","--dx"); P.label(b.xs*.72,Math.min(g(b.xs*.72),ymax*.9)+ymax*.05,"g","--dy"); },{pl:ymax>=10000?66:ymax>=1000?52:44}),
+    satz:"Für sehr große "+M("x")+" gilt ___, weil ___.",gaps:[g1,g2],
+    tips:["Rechne beide Funktionswerte für "+M("x = 50")+" oder "+M("x = 100")+" aus.","Grafisch: Grafikfenster in GeoGebra weit nach rechts schieben."],
+    sol:{merk:"Jede Exponentialfunktion "+M("c * a^x")+" mit "+M("c > 0")+" und "+M("a > 1")+" überholt auf Dauer jede Polynomfunktion, auch wenn das Polynom anfangs weit vorne liegt.",steps:[
+      {t:"In der Abbildung liegt "+M("g")+" vorne.",m:M("g("+b.xs+") = "+num(g(b.xs))+", f("+b.xs+") ≈ "+nr(f(b.xs),2))},
+      {t:"Schnittpunkt mit NLöse.",m:M(fk(b.a)+"^x = x^"+b.n)+" ergibt (neben kleineren Lösungen) "+M("x ≈ "+nr(xc,5))},
+      {t:"Danach ist "+M("f")+" immer größer.",m:"Für "+M("x = 100")+": "+M("g(100) = "+num(g(100)))+", aber "+M("f(100) = "+fk(b.a)+"^100")+" ist eine Zahl mit "+(Math.floor(100*Math.log10(b.a))+1)+" Stellen vor dem Komma."}]}};
+}
+G("ex.poly",5,"X","Exponentiell gegen Polynom",function(){ return mkPoly(pick(POLP)); });
+T("e29",5,"X","ex.poly","Wer gewinnt auf Dauer?",SRC_O,function(){ return mkPoly(POLP[0]); });
+
 /* ============ Welche Aufgabenart bekommt welches Werkzeug ============ */
 var HELP={
   "fu.mono":helpMono,"fu.extr":helpGipfel,"fu.eig":helpGipfel,"fu.kruem":helpKruemm,
@@ -4947,6 +5089,200 @@ KNOTEN.push({id:"n5",title:"Höhenweg über die Alm",sub:"Polynomfunktion vierte
     model:"Das Profil hat drei lokale Extremstellen: zwei Gipfel und eine Senke. Eine Polynomfunktion dritten Grades hat höchstens zwei Extremstellen. Also muss der Grad mindestens 4 sein.",
     points:["drei Extremstellen am Graphen erkannt","Höchstzahl für Grad 3 genannt (zwei Extremstellen)","daraus geschlossen, dass der Grad größer sein muss"],
     tips:["Zähl Gipfel und Senken.","Wie viele Extremstellen erlaubt Grad 3 höchstens?"],sol:{viz:hwViz(),merk:PY_MERK,steps:["Drei Extremstellen: Gipfel bei 2, Senke bei 5, Gipfel bei 8.","Grad 3 erlaubt höchstens "+M("3 - 1 = 2")+" Extremstellen.","Also ist der Grad mindestens 4."]} }; }}
+  ]});
+
+/* ============ Teil 2 · drei Knoten zu Exponentialfunktionen ============
+   Nach dem Lehrermodul: Funktion aus Halbwertszeit oder Prozentangabe aufstellen, Werte und Zeitpunkte mit
+   Technologie (CAS, NLöse), Rest plus neue Dosis, Änderungsmaße, Eigenschaften, Vergleich mit linearem
+   Modell und mit einer Polynomfunktion. Kein Logarithmus, keine Basis e. */
+
+/* ---------- Knoten · Schmerzmittel im Blut ---------- */
+var MED_A=Math.sqrt(.5), MED=expF(400,MED_A), MED2=expF(450,MED_A);
+function medViz(o){ o=o||{}; return vPlane([0,12],[0,460],{W:600,H:340,xl:"t in h",yl:"mg",sx:1,sy:50,pre:function(P){ P.fn(o.two?function(x){ return x<6?MED(x):MED2(x-6); }:MED,"--ink-3",2.6,{from:0,to:12}); }}); }
+KNOTEN.push({id:"n6",title:"Schmerzmittel im Blut",sub:"Halbwertszeit, zweite Dosis, Änderungsmaße",lines:[1,2,5],
+  angabe:"<p>Eine Patientin nimmt um 8:00 Uhr eine Tablette mit 400 mg eines Schmerzmittels. Vereinfacht wird angenommen, dass der Wirkstoff sofort vollständig im Blut ist. "+amk("hwz","Der Wirkstoff wird mit einer Halbwertszeit von 2 Stunden abgebaut.")+"</p><p>"+amk("M","Die Wirkstoffmenge im Blut wird durch "+M("M(t) = c * a^t")+" beschrieben")+", "+amk("t",M("t")+" ist die Zeit in Stunden ab 8:00 Uhr, "+M("M(t)")+" die Menge in mg.")+"</p><p>"+amk("w","Das Mittel wirkt, solange mindestens 60 mg im Blut sind.")+"</p>",
+  parts:[
+  {title:"Die Funktion aufstellen",marks:["hwz","M","t"],note:M("M(t) = 400 * 0,70711^t"),mk:function(){ return {
+    fmt:"input",calc:true,help:helpHalb(),q:"Bestimme die Parameter "+M("c")+" und "+M("a")+" der Funktion "+M("M")+". Gib "+M("a")+" auf fünf Nachkommastellen an.",
+    fields:[{l:M("c ="),r:400,u:"mg"},{l:M("a ≈"),r:.70711,tol:.000021,w:M("a^2 = 0,5")+", also "+M("a = root(2,0,5) ≈ 0,70711")+"."}],
+    tips:[M("c = M(0)")+": Was ist um 8 Uhr im Blut?","Nach 2 Stunden ist die Hälfte da: "+M("400 * a^2 = 200")+". "+CAS_TIP],
+    sol:{viz:medViz(),merk:"Halbwertszeit "+M("T")+": "+M("a^T = 0,5")+". Der Faktor "+M("a")+" gilt pro Stunde.",steps:[
+      {t:"Startwert.",m:M("c = M(0) = 400"),a:function(V){ V.Pt(0,400,"(0 | 400)","--dy",0,{anchor:"start",dx:10}); }},
+      {t:"Nach einer Halbwertszeit die Hälfte.",m:M("400 * a^2 = 200")+" &nbsp; ⇔ &nbsp; "+M("a^2 = 0,5"),a:function(V){ V.Pt(2,200,"(2 | 200)","--dy",0,{anchor:"start",dx:10}); }},
+      {t:"NLöse im CAS (nur die positive Lösung zählt).",m:M("a ≈ 0,70711")},
+      "Denkfalle: "+M("a = 0,5")+" hieße, dass sich die Menge jede Stunde halbiert. Hier dauert das 2 Stunden."]} }; }},
+  {title:"Was der Faktor bedeutet",marks:["M"],mk:function(){ return {
+    fmt:"mc",pick:1,q:"Kreuze die Aussage an, die den Faktor "+M("a ≈ 0,70711")+" richtig deutet.",
+    items:[{s:"Pro Stunde werden rund 29,3 % der vorhandenen Wirkstoffmenge abgebaut.",r:1,w:M("1 - 0,70711 ≈ 0,293")+"."},
+      {s:"Pro Stunde werden rund 0,71 mg Wirkstoff abgebaut.",r:0,w:"0,70711 ist ein Faktor, keine Menge."},
+      {s:"Pro Stunde bleiben rund 29,3 % der vorhandenen Menge übrig.",r:0,w:"Übrig bleiben 70,7 %, abgebaut werden 29,3 %."},
+      {s:"Nach 0,71 Stunden ist die Hälfte abgebaut.",r:0,w:"Die Hälfte ist nach 2 Stunden abgebaut."},
+      {s:"Pro Stunde wird die Hälfte abgebaut.",r:0,w:"Die Hälfte erst nach 2 Stunden."}],
+    tips:["Ein Faktor unter 1: Es bleibt ein Anteil übrig.","Übrig plus abgebaut ergibt 100 %."],
+    sol:{merk:EX_MERK,steps:["Pro Stunde bleiben 70,711 % übrig.","Abgebaut werden "+M("100 % - 70,711 % ≈ 29,3 %")+" der jeweils vorhandenen Menge."]} }; }},
+  {title:"Die Menge um 11 Uhr",marks:["M","t"],note:M("M(3) ≈ 141,42")+" mg",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne, wie viel Wirkstoff um 11:00 Uhr im Blut ist. Runde auf zwei Nachkommastellen.",
+    fields:[{l:"um 11 Uhr ≈",r:141.42,tol:.021,u:"mg",w:"11 Uhr ist 3 Stunden nach 8 Uhr: "+M("M(3)")+"."}],
+    tips:["Welches "+M("t")+" gehört zu 11 Uhr?","In GeoGebra: "+M("M(3)")+" in die Algebra-Ansicht."],
+    sol:{viz:medViz(),merk:"Uhrzeit in die Variable umrechnen: "+M("t")+" zählt die Stunden ab 8 Uhr.",steps:[
+      {t:"11 Uhr heißt "+M("t = 3")+".",m:M("M(3) = 400 * 0,70711^3 ≈ 141,42"),a:function(V){ V.Pt(3,141.42,"(3 | 141,42)","--dy",0,{anchor:"start",dx:10}); }},
+      "Kontrolle: zwischen "+M("M(2) = 200")+" und "+M("M(4) = 100")+"."]} }; }},
+  {title:"Wie lange wirkt die Tablette?",marks:["w","M"],note:"Wirkt bis "+M("t ≈ 5,47")+", also bis etwa 13:28 Uhr",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne, wie lange das Mittel wirkt. Gib "+M("t")+" auf zwei Nachkommastellen an und die Uhrzeit, ab der es nicht mehr wirkt.",
+    fields:[{l:M("t ≈"),r:5.47,tol:.011,u:"h",w:M("400 * 0,70711^t = 60")+" ergibt "+M("t ≈ 5,47393")+"."},{l:"bis 13 Uhr und",r:28,tol:.51,u:"Minuten",w:M("0,47393 * 60 ≈ 28")+" Minuten nach 13 Uhr."}],
+    tips:["Gleichung "+M("M(t) = 60")+". "+CAS_TIP,"5,47 Stunden sind 5 Stunden und "+M("0,47 * 60")+" Minuten."],
+    sol:{viz:medViz(),merk:"Zeitpunkt gesucht: Funktionsterm gleich dem Grenzwert setzen und mit NLöse lösen. Kommastellen von Stunden in Minuten umrechnen: mal 60.",steps:[
+      {t:"Gleichung.",m:M("400 * 0,70711^t = 60"),a:function(V){ V.Sg(0,60,12,60,"--gold",0,{dash:"5 5",w:2}); }},
+      {t:"NLöse.",m:M("t ≈ 5,47393"),a:function(V){ V.Pt(5.474,60,"(5,47 | 60)","--dy",0,{anchor:"start",dx:10,dy:-12}); }},
+      {t:"In Minuten.",m:M("0,47393 * 60 ≈ 28")},"8:00 Uhr plus 5 h 28 min ergibt etwa 13:28 Uhr."]} }; }},
+  {title:"Die zweite Tablette",marks:["M","t"],note:"Ab 14 Uhr: "+M("N(t) = 450 * 0,70711^t")+", "+M("t")+" ab 14 Uhr",mk:function(){ return {
+    fmt:"input",calc:true,q:"Um 14:00 Uhr nimmt die Patientin eine zweite Tablette mit 400 mg. Sie kommt zur Menge dazu, die noch im Blut ist. Ab 14 Uhr gilt "+M("N(t) = d * a^t")+" mit demselben "+M("a")+", "+M("t")+" in Stunden ab 14 Uhr. Gib die Restmenge der ersten Tablette um 14 Uhr und den Startwert "+M("d")+" an.",
+    fields:[{l:"Rest um 14 Uhr:",r:50,tol:.011,u:"mg",w:"14 Uhr ist "+M("t = 6")+": "+M("M(6) = 50")+"."},{l:M("d ="),r:450,tol:.011,u:"mg",w:M("50 + 400 = 450")+"."}],
+    tips:["14 Uhr ist 6 Stunden nach 8 Uhr, also drei Halbwertszeiten.","Neue Funktion, neue Zeitzählung: Startwert ist der Rest plus die neue Tablette."],
+    sol:{viz:medViz({two:true}),merk:"Eine neue Dosis kommt zum Rest dazu. Ab diesem Zeitpunkt gilt eine neue Funktion mit neuem Startwert und neuer Zeitzählung, der Faktor bleibt.",steps:[
+      {t:"Rest der ersten Tablette.",m:M("M(6) = 400 * 0,70711^6 ≈ 50"),a:function(V){ V.Pt(6,50,"(6 | 50)","--dy",0,{anchor:"start",dx:10}); }},
+      {t:"Neue Tablette dazu.",m:M("50 + 400 = 450"),a:function(V){ V.Sg(6,50,6,450,"--rise",0,{dash:"4 4",w:2}); V.Pt(6,450,"450","--rise",.3,{anchor:"start",dx:10}); }},
+      M("N(t) = 450 * 0,70711^t")+", wobei "+M("t = 0")+" jetzt 14 Uhr bedeutet."]} }; }},
+  {title:"Abends um 18 Uhr",marks:["w"],note:M("N(4) = 112,5")+" mg; wirkt bis "+M("t ≈ 5,81")+" nach 14 Uhr",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne die Wirkstoffmenge um 18:00 Uhr und, wie viele Stunden nach 14 Uhr das Mittel wieder unter die Wirkgrenze fällt. Runde auf zwei Nachkommastellen.",
+    fields:[{l:"um 18 Uhr ≈",r:112.5,tol:.021,u:"mg",w:"18 Uhr ist 4 Stunden nach 14 Uhr: "+M("N(4)")+"."},{l:"unter 60 mg nach",r:5.81,tol:.011,u:"h ab 14 Uhr",w:M("450 * 0,70711^t = 60")+" ergibt "+M("t ≈ 5,81378")+", also etwa 19:49 Uhr."}],
+    tips:["18 Uhr: "+M("t = 4")+" in der neuen Funktion.","Denkfalle: "+M("M(10)")+" rechnet ohne die zweite Tablette."],
+    sol:{viz:medViz({two:true}),merk:"Ab der zweiten Dosis gilt nur noch die neue Funktion mit eigener Zeitzählung.",steps:[
+      {t:"18 Uhr.",m:M("N(4) = 450 * 0,70711^4 ≈ 112,5"),a:function(V){ V.Pt(10,112.5,"18 Uhr: 112,5","--dy",0,{anchor:"start",dx:10}); }},
+      {t:"Wirkgrenze.",m:M("450 * 0,70711^t = 60")+" &nbsp; ergibt &nbsp; "+M("t ≈ 5,81"),a:function(V){ V.Sg(0,60,12,60,"--gold",0,{dash:"5 5",w:2}); V.Pt(11.81,60,"","--dy",.2); }},
+      "Denkfalle: "+M("M(10) = 12,5")+" mg wäre richtig, wenn es die zweite Tablette nicht gäbe."]} }; }},
+  {title:"Änderungsmaße",marks:["M"],mk:function(){ return {
+    fmt:"input",calc:true,help:helpAend(),q:"Berechne die mittlere Änderungsrate von "+M("M")+" in den Intervallen "+M("[0; 2]")+" und "+M("[2; 4]")+" sowie die relative Änderung in "+M("[0; 2]")+".",
+    fields:[{l:"in "+M("[0; 2]")+":",r:-100,tol:.051,u:"mg pro Stunde",w:M("{200 - 400/2} = -100")+"."},{l:"in "+M("[2; 4]")+":",r:-50,tol:.051,u:"mg pro Stunde",w:M("{100 - 200/2} = -50")+"."},{l:"relative Änderung in "+M("[0; 2]")+":",r:-50,tol:.051,u:"%",w:"Nach einer Halbwertszeit fehlt die Hälfte."}],
+    tips:["Mittlere Änderungsrate: "+M("{M(b) - M(a)/b - a}")+".","Relative Änderung: "+M("{M(2) - M(0)/M(0)}")+"."],
+    sol:{viz:medViz(),merk:"Die mittlere Änderungsrate wird bei exponentieller Abnahme betragsmäßig kleiner. Die relative Änderung in gleich langen Intervallen bleibt gleich.",steps:[
+      {t:"In "+M("[0; 2]")+".",m:M("{M(2) - M(0)/2} = {200 - 400/2} = -100"),a:function(V){ V.Sg(0,400,2,200,"--dy",0,{w:3}); }},
+      {t:"In "+M("[2; 4]")+".",m:M("{100 - 200/2} = -50"),a:function(V){ V.Sg(2,200,4,100,"--dx",0,{w:3}); }},
+      {t:"Relativ.",m:M("{200 - 400/400} = -0,5")+", in "+M("[2; 4]")+" ebenso: "+M("{100 - 200/200} = -0,5")}]} }; }},
+  {title:"Eigenschaften von M",marks:["M"],mk:function(){ return {
+    fmt:"mc",pick:2,q:"Kreuze die beiden Aussagen an, die auf die Funktion "+M("M")+" (ohne zweite Tablette) zutreffen.",
+    items:[{s:M("M")+" ist streng monoton fallend.",r:1,w:"Faktor kleiner als 1."},{s:"Der Graph von "+M("M")+" ist linksgekrümmt.",r:1,w:"Er wölbt sich wie eine Schüssel: Die Abnahme wird immer langsamer."},
+      {s:"Um 16 Uhr ist der Wirkstoff der ersten Tablette vollständig abgebaut.",r:0,w:M("M(8) = 25")+" mg."},{s:"In jeder Stunde wird gleich viel Wirkstoff abgebaut.",r:0,w:"Immer derselbe Anteil, also immer weniger Milligramm."},
+      {s:M("M")+" hat an der Stelle 8 eine Nullstelle.",r:0,w:"Eine Exponentialfunktion wird nie 0."}],
+    tips:["Skizziere den Graphen oder lies ihn in GeoGebra ab.","Rechne "+M("M(8)")+" aus."],
+    sol:{viz:medViz(),merk:"Exponentielle Abnahme: streng monoton fallend, linksgekrümmt, keine Nullstelle, die "+M("t")+"-Achse ist Asymptote.",steps:["Faktor "+M("0 < a < 1")+": fallend.","Die Kurve wird immer flacher: linksgekrümmt.",M("M(8) = 400 * 0,5^4 = 25")+": noch nicht null, und null wird es nie."]} }; }}
+  ]});
+
+/* ---------- Knoten · Luftdruck am Berg ---------- */
+var LUFT=expF(1013,.88);
+function luftViz(o){ o=o||{}; return vPlane([0,12],[0,1100],{W:600,H:340,pad:{pl:52},xl:"h in km",yl:"hPa",sx:1,sy:100,pre:function(P){ P.fn(LUFT,"--ink-3",2.6,{from:0,to:12}); if(o.lin) P.fn(function(x){ return 1013-120*x; },"--right",2.2,{from:0,to:8.44}); }}); }
+KNOTEN.push({id:"n7",title:"Luftdruck am Berg",sub:"Prozent pro Kilometer, lineare Faustregel, Eigenschaften",lines:[1,2,5],
+  angabe:"<p>"+amk("p0","Auf Meereshöhe beträgt der Luftdruck etwa 1013 hPa.")+" "+amk("pr","Mit jedem Kilometer Höhe nimmt er um rund 12 % ab.")+" "+amk("p","Der Luftdruck wird durch "+M("p(h) = c * a^h")+" beschrieben")+", "+amk("h",M("h")+" ist die Höhe über dem Meer in km, "+M("p(h)")+" der Luftdruck in hPa.")+"</p><p>"+amk("fr","Bergsteiger verwenden eine Faustregel: Pro 100 Höhenmeter sinkt der Luftdruck um etwa 12 hPa.")+"</p>",
+  parts:[
+  {title:"Die Funktion",marks:["p0","pr","p"],note:M("p(h) = 1013 * 0,88^h"),mk:function(){ return {
+    fmt:"input",q:"Gib die Parameter "+M("c")+" und "+M("a")+" von "+M("p")+" an.",
+    fields:[{l:M("c ="),r:1013,u:"hPa"},{l:M("a ="),r:.88,tol:.0001,w:"Abnahme um 12 %: Es bleiben 88 %."}],
+    tips:[M("c = p(0)")+": der Druck auf Meereshöhe.","Abnahme um 12 %: Was bleibt übrig?"],
+    sol:{viz:luftViz(),merk:EX_MERK,steps:[{t:"Startwert.",m:M("c = 1013"),a:function(V){ V.Pt(0,1013,"(0 | 1013)","--dy",0,{anchor:"start",dx:10}); }},{t:"Faktor.",m:M("a = 1 - 0,12 = 0,88"),a:function(V){ V.Pt(1,891.44,"(1 | 891,44)","--dy",0,{anchor:"start",dx:10}); }}]} }; }},
+  {title:"Großglockner und Alm",marks:["p","h"],note:"Großglockner: etwa 623 hPa, Alm (1840 m): etwa 801 hPa",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne den Luftdruck auf dem Gipfel des Großglockners (3798 m) und auf der Alm aus Knoten 4 (1840 m). Runde auf ganze hPa.",
+    fields:[{l:"Großglockner ≈",r:623,tol:.51,u:"hPa",w:M("p(3,798) ≈ 623,38")+"."},{l:"Alm ≈",r:801,tol:.51,u:"hPa",w:M("p(1,84) ≈ 800,68")+"."}],
+    tips:[M("h")+" zählt in Kilometern: 3798 m sind 3,798 km.","Denkfalle: "+M("p(3798)")+" ergibt praktisch 0."],
+    sol:{viz:luftViz(),merk:"Vor dem Einsetzen die Einheit der Variablen prüfen.",steps:[{t:"Großglockner.",m:M("p(3,798) = 1013 * 0,88^{3,798} ≈ 623,38"),a:function(V){ V.Pt(3.798,623.38,"Großglockner","--dy",0,{anchor:"start",dx:10}); }},{t:"Alm.",m:M("p(1,84) ≈ 800,68"),a:function(V){ V.Pt(1.84,800.68,"Alm","--dx",0,{anchor:"start",dx:10}); }}]} }; }},
+  {title:"Halber Luftdruck",marks:["p"],note:"Halber Druck in etwa 5,42 km Höhe",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne, in welcher Höhe der Luftdruck nur noch halb so groß ist wie auf Meereshöhe. Runde auf zwei Nachkommastellen.",
+    fields:[{l:M("h ≈"),r:5.42,tol:.011,u:"km",w:M("0,88^h = 0,5")+" ergibt "+M("h ≈ 5,42227")+"."}],
+    tips:["Halb so groß: "+M("p(h) = 506,5")+". Der Startwert kürzt sich: "+M("0,88^h = 0,5")+".",CAS_TIP],
+    sol:{viz:luftViz(),merk:"Bei exponentieller Abnahme gibt es eine Halbwertsstrecke: Alle 5,42 km halbiert sich der Druck, egal wo man startet.",steps:[
+      {t:"Gleichung.",m:M("1013 * 0,88^h = 506,5")+" &nbsp; ⇔ &nbsp; "+M("0,88^h = 0,5"),a:function(V){ V.Sg(0,506.5,12,506.5,"--gold",0,{dash:"5 5",w:2}); }},
+      {t:"NLöse.",m:M("h ≈ 5,42"),a:function(V){ V.Pt(5.422,506.5,"(5,42 | 506,5)","--dy",0,{anchor:"start",dx:10,dy:-12}); }}]} }; }},
+  {title:"Der erste und der vierte Kilometer",marks:["p"],mk:function(){ return {
+    fmt:"input",calc:true,help:helpAend(),q:"Berechne die mittlere Änderungsrate von "+M("p")+" in den Intervallen "+M("[0; 1]")+" und "+M("[3; 4]")+" (zwei Nachkommastellen) sowie die relative Änderung in "+M("[3; 4]")+".",
+    fields:[{l:"in "+M("[0; 1]")+":",r:-121.56,tol:.011,u:"hPa pro km"},{l:"in "+M("[3; 4]")+":",r:-82.84,tol:.011,u:"hPa pro km"},{l:"relative Änderung in "+M("[3; 4]")+":",r:-12,tol:.011,u:"%"}],
+    tips:["Intervalllänge 1: Die mittlere Änderungsrate ist hier einfach "+M("p(b) - p(a)")+".","Relative Änderung: durch "+M("p(3)")+" dividieren."],
+    sol:{viz:luftViz(),merk:"Pro Kilometer sinkt der Druck immer um 12 %, in hPa aber immer weniger. Darin liegt der Unterschied zur linearen Abnahme.",steps:[
+      {t:"In "+M("[0; 1]")+".",m:M("891,44 - 1013 = -121,56"),a:function(V){ V.Sg(0,1013,1,891.44,"--dy",0,{w:3}); }},
+      {t:"In "+M("[3; 4]")+".",m:M("p(4) - p(3) ≈ 607,49 - 690,33 = -82,84"),a:function(V){ V.Sg(3,690.33,4,607.49,"--dx",0,{w:3}); }},
+      {t:"Relativ.",m:M("{-82,84/690,33} ≈ -0,12")+", also −12 %, genau wie in jedem anderen Kilometer."}]} }; }},
+  {title:"Die Faustregel als Funktion",marks:["fr"],note:"Faustregel: "+M("L(h) = 1013 - 120h")+", "+M("L(3,798) ≈ 557")+" hPa",mk:function(){ return {
+    fmt:"input",calc:true,q:"Die Faustregel beschreibt eine lineare Funktion "+M("L(h) = 1013 + k * h")+" ("+M("h")+" in km). Gib "+M("k")+" an und berechne damit den Luftdruck auf dem Großglockner (ganze hPa).",
+    fields:[{l:M("k ="),r:-120,tol:.01,u:"hPa pro km",w:"12 hPa pro 100 m sind 120 hPa pro km."},{l:M("L(3,798) ≈"),r:557,tol:.51,u:"hPa",w:M("1013 - 120 * 3,798 ≈ 557,24")+"."}],
+    tips:["1 km sind 10-mal 100 m.","Die Abnahme macht "+M("k")+" negativ."],
+    sol:{viz:luftViz({lin:true}),merk:"Lineares Modell: gleich viel weniger pro Kilometer. Exponentielles Modell: gleicher Anteil weniger pro Kilometer.",steps:[
+      {t:"Steigung.",m:M("k = -12 * 10 = -120")},{t:"Großglockner.",m:M("L(3,798) ≈ 557")+" hPa, das exponentielle Modell gibt 623 hPa.",a:function(V){ V.Pt(3.798,557.24,"linear: 557","--right",0,{anchor:"end",dx:-10}); V.Pt(3.798,623.38,"exponentiell: 623","--dy",.2,{anchor:"start",dx:10}); }},
+      "Im ersten Kilometer liegen beide nah beisammen. Mit der Höhe wächst der Unterschied."]} }; }},
+  {title:"Wo die Faustregel versagt",marks:["fr","p"],mk:function(){ return {
+    fmt:"offen",q:"Nach der Faustregel wäre der Luftdruck in einer bestimmten Höhe gleich null. Berechne diese Höhe und begründe, warum das exponentielle Modell für große Höhen besser passt. Der Mount Everest ist 8849 m hoch.",
+    model:"Aus "+M("1013 - 120h = 0")+" folgt "+M("h ≈ 8,44")+" km. Nach der Faustregel gäbe es schon unterhalb des Everest-Gipfels keine Luft mehr, Bergsteiger stehen dort aber regelmäßig, und Flugzeuge fliegen noch höher. Das exponentielle Modell hat keine Nullstelle: Pro Kilometer gehen immer 12 % des vorhandenen Drucks verloren, in hPa also immer weniger. Am Everest-Gipfel liefert es "+M("p(8,849) ≈ 327")+" hPa, etwa ein Drittel des Drucks auf Meereshöhe.",
+    points:["Nullstelle der Faustregel bei etwa 8,44 km berechnet","Widerspruch zur Wirklichkeit (Everest, Flugzeuge) erkannt","Begründung: exponentielle Abnahme hat keine Nullstelle, die Abnahme in hPa wird kleiner"],
+    tips:["Setz "+M("L(h) = 0")+".","Welche Eigenschaft hat eine Exponentialfunktion, die eine fallende Gerade nicht hat?"],
+    sol:{viz:luftViz({lin:true}),merk:"Eine fallende lineare Funktion erreicht irgendwann 0, eine exponentielle Abnahme nie.",steps:[{t:"Nullstelle der Faustregel.",m:M("1013 - 120h = 0")+" &nbsp; ⇔ &nbsp; "+M("h ≈ 8,44"),a:function(V){ V.Pt(8.44,0,"8,44 km","--right",0,{dy:-14}); }},
+      {t:"Exponentiell am Everest.",m:M("p(8,849) ≈ 327"),a:function(V){ V.Pt(8.849,326.8,"Everest: 327","--dy",0,{anchor:"start",dx:10,dy:-8}); }}]} }; }},
+  {title:"Eigenschaften von p",marks:["p"],mk:function(){ return {
+    fmt:"mc",pick:2,q:"Kreuze die beiden Aussagen an, die auf "+M("p")+" zutreffen.",
+    items:[{s:M("p(h + 1) = 0,88 * p(h)")+" für alle "+M("h >= 0")+".",r:1,w:"Ein Kilometer mehr: mal 0,88."},{s:"Der Graph von "+M("p")+" schneidet die senkrechte Achse im Punkt "+M("(0 | 1013)")+".",r:1,w:M("p(0) = 1013")+"."},
+      {s:M("p")+" hat bei etwa 8,44 km eine Nullstelle.",r:0,w:"Das ist die Nullstelle der linearen Faustregel."},{s:"Pro Kilometer sinkt der Druck immer um gleich viele hPa.",r:0,w:"Immer um denselben Anteil, also um immer weniger hPa."},
+      {s:M("p(h + 1) = p(h) - 0,12")+" für alle "+M("h >= 0")+".",r:0,w:"Prozent heißt multiplizieren, nicht 0,12 abziehen."}],
+    tips:["Was passiert, wenn "+M("h")+" um 1 wächst?","Was ist "+M("p(0)")+"?"],
+    sol:{merk:EX_MERK,steps:[M("p(h + 1) = 1013 * 0,88^{h + 1} = 0,88 * p(h)")+".",M("p(0) = 1013")+": Schnittpunkt mit der senkrechten Achse."]} }; }},
+  {title:"Im Flugzeug",marks:["p"],note:"In 11 km Höhe etwa 24,51 %; ein Viertel in etwa 10,84 km",mk:function(){ return {
+    fmt:"input",calc:true,q:"Verkehrsflugzeuge fliegen in etwa 11 km Höhe. Berechne, wie viel Prozent des Luftdrucks auf Meereshöhe dort laut Modell herrschen, und in welcher Höhe nur noch ein Viertel übrig ist. Runde auf zwei Nachkommastellen.",
+    fields:[{l:"in 11 km ≈",r:24.51,tol:.011,u:"%",w:M("0,88^11 ≈ 0,2451")+"."},{l:"ein Viertel in",r:10.84,tol:.011,u:"km",w:M("0,88^h = 0,25")+" ergibt "+M("h ≈ 10,84")+", also zweimal die Halbwertsstrecke."}],
+    tips:["Der Anteil hängt nicht vom Startwert ab: "+M("{p(11)/p(0)} = 0,88^11")+".","Ein Viertel ist zweimal die Hälfte."],
+    sol:{viz:luftViz(),merk:"Anteile bei exponentieller Abnahme hängen nur vom Faktor ab, nicht vom Startwert.",steps:[{t:"Anteil in 11 km.",m:M("0,88^11 ≈ 0,2451"),a:function(V){ V.Pt(11,248.3,"11 km: 24,5 %","--dy",0,{anchor:"end",dx:-10,dy:-10}); }},{t:"Ein Viertel.",m:M("0,88^h = 0,25")+" &nbsp; ⇔ &nbsp; "+M("h ≈ 10,84")+" = "+M("2 * 5,42")}]} }; }}
+  ]});
+
+/* ---------- Knoten · Zwei Prognosen für eine App ---------- */
+var APPE=expF(2000,1.25), APPQ=function(t){ return 2000+300*t*t; };
+function appViz(o){ o=o||{}; var X=o.x||20, Y=o.y||180000; return vPlane([0,X],[0,Y],{W:600,H:360,pad:{pl:Y>=100000?74:Y>=10000?66:52},xl:"t in Monaten",yl:"Nutzer",sx:X>12?2:1,sy:Y>50000?20000:2000,pre:function(P){ P.fn(APPE,"--dx",2.6,{from:0,to:X}); P.fn(APPQ,"--dy",2.6,{from:0,to:X}); var xe=X*.93; P.label(xe-.6,Math.min(APPE(xe),Y*.95),"E","--dx"); P.label(xe+.3,Math.min(APPQ(xe),Y*.95)-Y*.05,"Q","--dy"); }}); }
+KNOTEN.push({id:"n8",title:"Zwei Prognosen für eine App",sub:"exponentiell gegen Polynom, Änderungsmaße, Schnittpunkte",lines:[1,2,4,5],
+  angabe:"<p>Eine neue Lern-App hat beim Start 2000 Nutzerinnen und Nutzer. Für die ersten Monate gibt es zwei Prognosen, "+amk("t",M("t")+" ist die Zeit in Monaten ab dem Start")+".</p><ul class='plist'><li>"+amk("E","Prognose E: "+M("E(t) = 2000 * 1,25^t"))+"</li><li>"+amk("Q","Prognose Q: "+M("Q(t) = 2000 + 300t^2"))+"</li></ul>",
+  parts:[
+  {title:"Zwei Funktionstypen",marks:["E","Q"],mk:function(){ return {
+    fmt:"mc",pick:2,q:"Kreuze die beiden Aussagen an, die zutreffen.",
+    items:[{s:"Nach Prognose E wächst die Nutzerzahl pro Monat um 25 %.",r:1,w:"Faktor 1,25."},{s:M("Q")+" ist eine Polynomfunktion vom Grad 2.",r:1,w:"Höchste Hochzahl 2."},
+      {s:"Nach Prognose E kommen pro Monat 1,25 Nutzer dazu.",r:0,w:"1,25 ist ein Faktor."},{s:M("Q")+" ist eine Polynomfunktion vom Grad 300.",r:0,w:"300 ist ein Koeffizient, der Grad ist die höchste Hochzahl."},
+      {s:"Nach beiden Prognosen kommen jeden Monat gleich viele Nutzer dazu.",r:0,w:"Das wäre linear."}],
+    tips:["Wo steht die Variable: in der Hochzahl oder in der Basis?","Grad = höchste Hochzahl von "+M("t")+"."],
+    sol:{merk:"Exponentialfunktion: Variable in der Hochzahl, fester Faktor pro Schritt. Polynomfunktion: Potenzen der Variablen mit festen Hochzahlen.",steps:[M("E")+": Faktor 1,25 pro Monat, also plus 25 %.",M("Q")+": "+M("t^2")+" ist die höchste Potenz, Grad 2."]} }; }},
+  {title:"Nach einem halben Jahr",marks:["E","Q","t"],note:M("E(6) ≈ 7629")+", "+M("Q(6) = 12800"),mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne die Nutzerzahl nach einem halben Jahr nach beiden Prognosen (ganze Nutzer).",
+    fields:[{l:"Prognose E:",r:7629,tol:.51,u:"Nutzer",w:M("E(6) ≈ 7629,39")+"."},{l:"Prognose Q:",r:12800,tol:.51,u:"Nutzer",w:M("2000 + 300 * 36 = 12800")+"."}],
+    tips:["Ein halbes Jahr: "+M("t = 6")+".","Bei "+M("Q")+" zuerst quadrieren, dann mal 300."],
+    sol:{viz:appViz({x:8,y:16000}),merk:"Einheit prüfen: "+M("t")+" zählt in Monaten.",steps:[{t:"Prognose E.",m:M("E(6) = 2000 * 1,25^6 ≈ 7629"),a:function(V){ V.Pt(6,7629.4,"E(6)","--dx",0,{anchor:"start",dx:10}); }},{t:"Prognose Q.",m:M("Q(6) = 12800"),a:function(V){ V.Pt(6,12800,"Q(6)","--dy",0,{anchor:"start",dx:10}); }}]} }; }},
+  {title:"Mittlere Änderungsrate",marks:["E","Q"],mk:function(){ return {
+    fmt:"input",calc:true,help:helpAend(),q:"Berechne für beide Prognosen die mittlere Änderungsrate im ersten halben Jahr, also in "+M("[0; 6]")+". Runde auf zwei Nachkommastellen.",
+    fields:[{l:"Prognose E:",r:938.23,tol:.011,u:"Nutzer pro Monat"},{l:"Prognose Q:",r:1800,tol:.011,u:"Nutzer pro Monat"}],
+    tips:[M("{f(6) - f(0)/6}")+".","Beide starten bei 2000."],
+    sol:{viz:appViz({x:8,y:16000}),merk:"Die mittlere Änderungsrate ist die Steigung der Sekante.",steps:[{t:"E.",m:M("{7629,39 - 2000/6} ≈ 938,23"),a:function(V){ V.Sg(0,2000,6,7629.4,"--dx",0,{w:3}); }},{t:"Q.",m:M("{12800 - 2000/6} = 1800"),a:function(V){ V.Sg(0,2000,6,12800,"--dy",0,{w:3}); }},"Im ersten halben Jahr wächst Prognose Q im Schnitt fast doppelt so schnell."]} }; }},
+  {title:"Relative Änderung im zehnten Monat",marks:["E","Q"],note:"Relativ in "+M("[9; 10]")+": E 25 %, Q etwa 21,67 %",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne für beide Prognosen die relative Änderung im Intervall "+M("[9; 10]")+" in Prozent (zwei Nachkommastellen).",
+    fields:[{l:"Prognose E:",r:25,tol:.011,u:"%",w:"Bei einer Exponentialfunktion immer "+M("a - 1")+"."},{l:"Prognose Q:",r:21.67,tol:.011,u:"%",w:M("{32000 - 26300/26300} ≈ 0,2167")+"."}],
+    tips:["Relative Änderung: "+M("{f(10) - f(9)/f(9)}")+".",M("Q(9) = 26300")+", "+M("Q(10) = 32000")+"."],
+    sol:{merk:"Bei der Exponentialfunktion bleibt die relative Änderung pro Monat gleich, bei der Polynomfunktion wird sie mit der Zeit kleiner.",steps:[{t:"E.",m:M("{E(10) - E(9)/E(9)} = 1,25 - 1 = 0,25")},{t:"Q.",m:M("{32000 - 26300/26300} ≈ 0,2167")},"Zum Vergleich in "+M("[1; 2]")+": "+M("Q")+" wächst dort um "+M("{3200 - 2300/2300} ≈ 39 %")+"."]} }; }},
+  {title:"Wann überholt E?",marks:["E","Q"],note:"Schnittstellen: "+M("t = 0")+", "+M("t ≈ 1,84")+", "+M("t ≈ 16,99"),mk:function(){ return {
+    fmt:"input",calc:true,q:"Die Graphen von "+M("E")+" und "+M("Q")+" schneiden einander für "+M("t > 0")+" zweimal. Bestimme beide Schnittstellen mit Technologie (zwei Nachkommastellen).",
+    fields:[{l:"erste Schnittstelle "+M("t ≈"),r:1.84,tol:.011},{l:"zweite Schnittstelle "+M("t ≈"),r:16.99,tol:.011,w:"Ab hier liegt "+M("E")+" für immer vorn."}],
+    tips:["Gleichung "+M("E(t) = Q(t)")+". "+CAS_TIP,"NLöse liefert mehrere Lösungen. Mit einem Startwert wie NLöse(…, t = 15) findet man gezielt die zweite. Grafisch: Schnittpunkte der beiden Graphen."],
+    sol:{viz:appViz(),merk:"Schnittstellen zweier Funktionen: Funktionsterme gleichsetzen und mit Technologie lösen, grafisch kontrollieren.",steps:[
+      {t:"Gleichung.",m:M("2000 * 1,25^t = 2000 + 300t^2")},
+      {t:"Lösungen.",m:M("t = 0")+", "+M("t ≈ 1,84")+", "+M("t ≈ 16,99"),a:function(V){ V.Pt(16.99,88600,"(16,99 | 88 600)","--rise",0,{anchor:"end",dx:-10,dy:-10}); }},
+      "Im ersten Monat liegt "+M("E")+" knapp vorn, dann "+M("Q")+" bis knapp 17 Monate, danach wieder "+M("E")+", und zwar endgültig."]} }; }},
+  {title:"Monotonie und Krümmung",marks:["E","Q"],mk:function(){ return {
+    fmt:"mc",pick:2,q:"Kreuze die beiden Aussagen an, die für "+M("t >= 0")+" zutreffen.",
+    items:[{s:"Beide Funktionen sind streng monoton steigend.",r:1,w:"Beide wachsen ständig."},{s:"Beide Graphen sind linksgekrümmt.",r:1,w:"Beide werden immer steiler."},
+      {s:M("Q")+" hat für "+M("t > 0")+" eine lokale Maximumstelle.",r:0,w:"Die Parabel ist nach oben offen und steigt ab 0 ständig."},{s:M("E")+" hat eine Wendestelle.",r:0,w:"Exponentialfunktionen haben keine Wendestelle."},
+      {s:"Die Graphen von "+M("E")+" und "+M("Q")+" schneiden einander genau einmal.",r:0,w:"Bei 0, bei 1,84 und bei 16,99."}],
+    tips:["Skizziere beide Graphen in GeoGebra.","Linksgekrümmt: Der Graph wird nach rechts immer steiler."],
+    sol:{viz:appViz(),merk:"Wachsende Exponentialfunktionen und nach oben offene Parabeln (rechts vom Scheitel) sind beide steigend und linksgekrümmt. Den Unterschied machen die Änderungsmaße.",steps:["Beide steigend, beide immer steiler.","Keine Extremstelle für "+M("t > 0")+", keine Wendestelle.","Drei gemeinsame Punkte: 0, 1,84 und 16,99."]} }; }},
+  {title:"Auf lange Sicht",marks:["E","Q"],mk:function(){
+    var g1=shGap([M("E(t) > Q(t)"),M("E(t) < Q(t)"),M("E(t) = Q(t)")],0); g1.w="Ab "+M("t ≈ 16,99")+" für immer.";
+    var g2=shGap(["bei "+M("E")+" in jedem Monat 25 % dazukommen, bei "+M("Q")+" die relative Zunahme immer kleiner wird","der Koeffizient 300 größer ist als die Basis 1,25","eine quadratische Funktion höchstens zwei Schnittpunkte mit einer anderen Funktion hat"],0);
+    g2.w="Gleicher Prozentsatz gegen schrumpfenden Prozentsatz.";
+    return {fmt:"luecke",q:"Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Für sehr große "+M("t")+" gilt ___, weil ___.",gaps:[g1,g2],
+    tips:["Vergleiche die relativen Änderungen aus Teilaufgabe d).","Rechne "+M("E(40)")+" und "+M("Q(40)")+" aus."],
+    sol:{merk:"Jede wachsende Exponentialfunktion überholt auf Dauer jede Polynomfunktion.",steps:[{t:"Beispiel.",m:M("E(40) ≈ 15,0")+" Mio., "+M("Q(40) = 482000")},"Die relative Änderung von "+M("Q")+" sinkt gegen 0, die von "+M("E")+" bleibt 25 %."]} }; }},
+  {title:"Welche Prognose für drei Jahre?",marks:["E","Q"],mk:function(){ return {
+    fmt:"offen",q:"Berechne beide Prognosen für drei Jahre nach dem Start und beurteile, ob die Modelle so lange brauchbar sind.",
+    model:"Nach 36 Monaten: "+M("E(36) ≈ 6,16")+" Millionen, "+M("Q(36) = 390800")+". Die Prognose E wäre unrealistisch, das wären etwa zwei Drittel der Menschen in Österreich. Beide Modelle wachsen ohne Grenze, in Wirklichkeit flacht das Wachstum ab, weil die Zielgruppe begrenzt ist. Für die ersten Monate können beide Modelle passen, für drei Jahre ist keines verlässlich, Q ist nur weniger extrem.",
+    points:["beide Werte für "+M("t = 36")+" berechnet","E(36) als unrealistisch erkannt (Vergleich mit einer sinnvollen Größe)","erkannt, dass reales Wachstum begrenzt ist und beide Modelle nur kurzfristig taugen"],
+    tips:["Drei Jahre sind 36 Monate.","Vergleiche mit der Einwohnerzahl Österreichs (etwa 9,2 Millionen)."],
+    sol:{merk:"Ein Modell gilt nur in dem Bereich, für den es gebaut wurde. Exponentielles Wachstum endet in der Wirklichkeit immer irgendwann.",steps:[{t:"E.",m:M("E(36) = 2000 * 1,25^36 ≈ 6162976")},{t:"Q.",m:M("Q(36) = 2000 + 300 * 1296 = 390800")},"Beide Modelle kennen keine Obergrenze."]} }; }}
   ]});
 
 /* ============ Probeschularbeit ============
@@ -5278,20 +5614,22 @@ function kmStr(v){ return num(Math.round(v*10)/10); }
    Die Linien waagrecht, jede Station ein Punkt (Quadrat in Zone 3). Rechts die Knoten als Umsteigebalken. */
 function netz(o){
   o=o||{};
-  var NS2=CH.length, rowH=66, top=64, left=60, kgap=54, right=44+(KNOTEN.length-1)*kgap+42, stW=o.w||1000, H=top+NS2*rowH+18;
-  var nMax=0; CH.forEach(function(c){ nMax=Math.max(nMax,BY[c.n].L.length+BY[c.n].M.length+BY[c.n].X.length); });
+  var NS2=CH.length, rowH=66, top=64, left=60, kgap=KNOTEN.length>5?44:54, right=44+(KNOTEN.length-1)*kgap+42, stW=o.w||1000, H=top+NS2*rowH+18;
+  /* Spaltenbreite je Zone nach der längsten Linie; kürzere Linien verteilen ihre Stationen gleichmäßig in der Zone */
+  var zm={L:0,M:0,X:0}; CH.forEach(function(c){ LVS.forEach(function(lv){ zm[lv]=Math.max(zm[lv],BY[c.n][lv].length); }); });
+  var nMax=zm.L+zm.M+zm.X, z0={L:0,M:zm.L,X:zm.L+zm.M};
+  function sx(t,ch){ var nl=BY[ch][t.lv].length, m=zm[t.lv]; return z0[t.lv]+(t.idx+.5)*(m/nl)-.5; }
   var span=stW-left-right, dx=span/(nMax-1);
   var svg=svgEl(stW,H,"netz"); svg.setAttribute("aria-label","Netzplan mit "+CH.length+" Linien und "+KNOTEN.length+" Knoten");
   /* Zonen als Bänder */
-  var nL=BY[1].L.length, nM=BY[1].M.length;
-  var zx=[left-dx/2, left+(nL-.5)*dx, left+(nL+nM-.5)*dx, left+(nMax-.5)*dx];
+  var zx=[left-dx/2, left+(zm.L-.5)*dx, left+(zm.L+zm.M-.5)*dx, left+(nMax-.5)*dx];
   ["L","M","X"].forEach(function(lv,i){
     S("rect",{x:zx[i],y:top-34,width:zx[i+1]-zx[i],height:H-top+30,rx:"10",class:"zband z"+lv},svg);
     var t=S("text",{x:(zx[i]+zx[i+1])/2,y:top-15,"text-anchor":"middle",class:"zlab"},svg); t.innerHTML=ZN[lv]+" · "+LVN[lv];
   });
   var kx0=stW-right+44;
   CH.forEach(function(c,li){
-    var y=top+li*rowH+rowH/2, all=BY[c.n].L.concat(BY[c.n].M,BY[c.n].X), lastX=left+(all.length-1)*dx;
+    var y=top+li*rowH+rowH/2, all=BY[c.n].L.concat(BY[c.n].M,BY[c.n].X), lastX=left+sx(all[all.length-1],c.n)*dx;
     var ln=S("a",{href:"#k"+c.n},svg);
     S("title",{},ln).textContent="Linie "+c.n+": "+c.t;
     S("rect",{x:8,y:y-14,width:28,height:28,rx:"7",fill:lc(c.n)},ln);
@@ -5309,7 +5647,7 @@ function netz(o){
     S("circle",{cx:lastX+dx*.6+6,cy:y-17,r:"14",fill:"transparent"},sl);
     var cur=o.cur;
     all.forEach(function(t,i){
-      var x=left+i*dx, done=isDone(t), isX=t.lv==="X", a=S("a",{href:"#k"+c.n+t.lv+"-"+(t.idx+1)},svg);
+      var x=left+sx(t,c.n)*dx, done=isDone(t), isX=t.lv==="X", a=S("a",{href:"#k"+c.n+t.lv+"-"+(t.idx+1)},svg);
       S("title",{},a).textContent="Linie "+c.n+", "+ZN[t.lv]+", Station "+(t.idx+1)+": "+t.title.replace(/<[^>]+>/g,"")+(done?" (gelöst)":"");
       var r=Math.max(4.5,Math.min(7.5,dx*.3)), st={fill:done?lc(c.n):"var(--panel)",stroke:done?"var(--panel)":lc(c.n),"stroke-width":done?"2":"2.6"};
       if(isX) S("rect",{x:x-r,y:y-r,width:2*r,height:2*r,rx:"2",fill:st.fill,stroke:st.stroke,"stroke-width":st["stroke-width"]},a);
