@@ -397,7 +397,7 @@ body.stu .lonly{display:none}
       function find(re) { return kids.filter(function (c) { return c.tagName === 'BUTTON' && re.test(lab(c)) && !/omhub|omset|menu/.test(c.className); })[0]; }
       var zm = find(/Schrift kleiner/), zp = find(/Schrift größer/), nx = zm && zm.nextElementSibling;
       return { zm: zm, zp: zp, zv: nx && nx !== zp && nx.tagName === 'SPAN' ? nx : null, mode: tb.querySelector(':scope > .modesw, :scope > .f-mode'),
-        tsw: kids.filter(function (c) { return c.classList.contains('tsw'); }), regie: find(/^Regie/), theme: find(/Hell oder dunkel|Farbschema/), full: find(/Volle Breite|Vollbild/) };
+        tsw: kids.filter(function (c) { return c.classList.contains('tsw'); }), regie: kids.filter(function (c) { return c.tagName === 'BUTTON' && (c.getAttribute('data-a') === 'regie' || /^Regie/.test(c.textContent.trim())); })[0], theme: find(/Hell oder dunkel|Farbschema/), full: find(/Volle Breite|Vollbild/) };
     }
     function adopt() {
       var c = cand();
