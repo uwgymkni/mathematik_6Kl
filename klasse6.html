@@ -20,7 +20,7 @@
 :root{
   --z:1;
   --bg:#E7ECEE; --panel:#F8FAFB; --panel-2:#EEF2F4;
-  --ink:#16283A; --ink-2:#44576A; --ink-3:#6E808E;
+  --ink:#16283A; --ink-2:#44576A; --ink-3:#586A77;
   --line:#C6D0D6; --line-2:#DAE2E6; --grid:rgba(22,40,58,.07);
   --rise:#1B7A57; --fall:#C33F2A;
   --left:#3F56C8; --right:#B46A08; --dx:#12829A; --dy:#AB2B69; --gold:#A87B06;
@@ -370,6 +370,8 @@ body.nar.menu .rail{transform:none}
 body.nar .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:8px;
   padding:calc(7px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));
   background:var(--panel);border-bottom:1px solid var(--line)}
+.topbar .btn,.topbar .btn.sm{min-height:44px;min-width:44px}
+.topbar>a{display:inline-flex;align-items:center;min-height:44px}
 .topbar>a{font:800 calc(17px*var(--z)) var(--ff-ui);letter-spacing:-.02em;color:inherit;text-decoration:none}
 .topbar .thm{font:600 calc(13.5px*var(--z)) var(--ff-ui);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-right:auto;white-space:nowrap}
 body.nar .view{padding-top:20px}
@@ -602,6 +604,7 @@ ul.plist li{margin:2px 0}
 .knot{fill:var(--panel);stroke:var(--ink);stroke-width:3}
 .knot.done{fill:var(--gold);stroke:var(--gold)}
 .kdot{fill:var(--ink)}
+.knum{font:800 11.5px var(--ff-ui);fill:var(--ink);text-anchor:middle}
 .netz a,.lband a{cursor:pointer}
 .legend{margin:10px 2px 0;font-size:calc(14px*var(--z));color:var(--ink-3);line-height:2}
 .lg{display:inline-block;width:13px;height:13px;vertical-align:-1px;border:2.4px solid var(--ink-2);background:var(--panel);margin-right:3px}
@@ -614,7 +617,7 @@ ul.plist li{margin:2px 0}
 .line .sub{font-size:calc(14px*var(--z));color:var(--ink-2);margin-top:2px}
 .line .hm{font:700 calc(13.5px*var(--z)) var(--ff-ui);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .line .go{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.line .go .btn.prim{background:var(--lc);border-color:var(--lc);color:#fff}
+.line .go .btn.prim{background:color-mix(in srgb,var(--lc) 86%,#000);border-color:transparent;color:#fff}
 .line .legs{margin-top:0}
 .strip{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 20px}
 .lband{display:block;width:100%;height:auto}
@@ -777,6 +780,21 @@ body.slim:not(.nar) .rnav .lbadge{min-width:34px;height:34px;border-radius:9px;t
 .aw-fk b{font:700 calc(15px*var(--z)) var(--ff-ui)}.aw-fk span:last-child{grid-column:2;font-size:calc(13px*var(--z));color:var(--ink-3)}
 @media (max-width:640px){.aw-ban{grid-template-columns:1fr}.aw-row{grid-template-columns:minmax(0,1fr) 70px}.aw-bar{display:none}}
 .aw-note{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:var(--panel);font:600 calc(15px*var(--z)) var(--ff-ui);max-width:760px}
+/* ============ Knoten-Leiste ============ */
+.knnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.knnav .btn{min-height:44px}
+.knlist{margin:6px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 20px}
+.knlist[hidden]{display:none}
+.knlist section{border-left:4px solid var(--lc);padding-left:10px}
+.knlist h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:700 calc(14px*var(--z)) var(--ff-ui)}
+.knlist ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.knlist a{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:calc(15px*var(--z))}
+.knlist a:hover{background:var(--line)}
+.knlist a[aria-current="page"]{background:var(--ink);color:var(--panel)}
+.knlist .kn-n{flex:none;min-width:1.6em;font:700 calc(13px*var(--z)) var(--ff-ui);color:var(--ink-3)}
+.knlist a[aria-current="page"] .kn-n{color:inherit}
+.knlist .kn-t{flex:1}
+.knlist .kn-ok{color:var(--rise,#1E8A4C);font-weight:800}.knlist .kn-p{font-size:calc(12px*var(--z));color:var(--ink-3)}
 /* ============ Teil 2 aus 6klasseT2 (automatisch übernommen) ============ */
 .angabe .formel{font-size:calc(18px*var(--z));text-align:center;padding:8px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
 .afig{margin:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--panel)}
@@ -3419,7 +3437,7 @@ function plane(W,H,xr,yr,o){
 function sys(W,H,xr,yr,xl,yl,sx,sy,o){
   return plane(W,H,xr,yr,o).grid(sx||1,sy||sx||1).axes(xl===undefined?"x":xl,yl===undefined?"y":yl,sx||1,sy||sx||1);
 }
-function figOf(P,narrow){ return h("div",{class:"fig"+(narrow===false?"":" narrow")},P.svg||P); }
+function figOf(P,narrow){ var sv=P.svg||P; if(sv.getAttribute&&sv.getAttribute("role")==="img"&&!sv.getAttribute("aria-label")) sv.setAttribute("aria-label","Abbildung zur Aufgabe"); return h("div",{class:"fig"+(narrow===false?"":" narrow")},sv); }
 function tbl(head,rows){
   var t=h("table",{class:"tbl"});
   rows.forEach(function(r,i){
@@ -8240,10 +8258,24 @@ function wGraph(f,ymax,col,xmax){ var P=wPlane(560,300,[-.25,(xmax||2*W_PI)+.35]
 var W_MERK_KREIS="Am Einheitskreis (Radius 1) hat der Punkt zum Winkel "+M("α")+" die Koordinaten "+M("(cos(α) | sin(α))")+". Der Sinus ist die Höhe, der Cosinus der Abstand nach rechts.";
 var W_MERK_PAR="In "+M("f(x) = a * sin(b * x)")+" ist "+M("|a|")+" die Amplitude, die Werte liegen zwischen "+M("-|a|")+" und "+M("|a|")+". Die Periode ist "+M("{2π/b}")+". Ein negatives "+M("a")+" spiegelt an der x-Achse.";
 
+/* Einheitskreis mit den vier Achsenpunkten, ohne Koordinaten (die sind gefragt) */
+function wKreisFig(marks){
+  var P=plane(300,300,[-1.42,1.42],[-1.42,1.42],{pl:14,pr:14,pt:14,pb:14}), cx=P.X(0), cy=P.Y(0), r=P.X(1)-P.X(0);
+  S("line",{x1:P.X(-1.36),y1:cy,x2:P.X(1.36),y2:cy,stroke:"var(--ink-2)","stroke-width":"1.5"},P.base);
+  S("line",{x1:cx,y1:P.Y(-1.36),x2:cx,y2:P.Y(1.36),stroke:"var(--ink-2)","stroke-width":"1.5"},P.base);
+  S("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:"var(--dx)","stroke-width":"2.6"},P.base);
+  S("path",{d:"M"+(cx+34)+","+cy+" A34,34 0 0 0 "+(cx+24)+","+(cy-24),fill:"none",stroke:"var(--gold)","stroke-width":"2"},P.base);
+  S("path",{d:"M"+(cx+24)+","+(cy-24)+" l1,9 l7,-6 z",fill:"var(--gold)"},P.base);
+  [[0,1,0,12,-10,"start"],[90,0,1,10,-8,"start"],[180,-1,0,-12,-10,"end"],[270,0,-1,10,20,"start"]].forEach(function(q){
+    var on=!marks||marks.indexOf(q[0])>=0;
+    P.pt(q[1],q[2],on?"--dy":"--ink-3",q[0]+"°",{dx:q[3],dy:q[4],anchor:q[5],r:on?6:4,hollow:!on}); });
+  P.label(1,0,"1","--ink-3",{dx:-4,dy:18,anchor:"end",fs:12.5});
+  return figOf(P);
+}
 /* ---------- Zone 1 ---------- */
 function mkWkreis(){
   var A=sample([0,90,180,270],3), fn=["sin","cos","sin"], val=function(f,a){ return Math.round((f==="sin"?Math.sin(a*W_DEG):Math.cos(a*W_DEG))); };
-  return {fmt:"input",q:"Der Punkt läuft auf dem Einheitskreis. Bestimme ohne Taschenrechner.",
+  return {fmt:"input",q:"Der Punkt läuft auf dem Einheitskreis, gegen den Uhrzeigersinn, Start ganz rechts. Bestimme ohne Taschenrechner.",fig:function(){ return wKreisFig(A); },
     fields:A.map(function(a,i){ var f=fn[i]; return {l:M(f+"("+a+"°) ="),r:val(f,a),w:"Bei "+a+"° liegt der Punkt bei "+M("("+val("cos",a)+" | "+val("sin",a)+")")+"."}; }),
     tips:["Zeichne den Punkt: 0° ganz rechts, 90° ganz oben, 180° ganz links, 270° ganz unten.","Sinus ist die Höhe, Cosinus der Abstand nach rechts."],
     sol:{merk:W_MERK_KREIS,steps:["0°: (1 | 0), 90°: (0 | 1), 180°: (−1 | 0), 270°: (0 | −1)."]}};
@@ -10235,6 +10267,109 @@ AUFG.forEach(function(A,i){
 });
 })();
 
+/* ============ Knoten 27 und 28: Sinus und Cosinus, Vektoren im Raum ============ */
+(function(){
+/* ---------- Wie lang ist der Tag? (Knittelfeld, vereinfachtes Modell) ---------- */
+var TG_D=12.2, TG_A=3.8, TG_B=2*W_PI/365;
+function tgF(t){ return TG_D+TG_A*Math.sin(TG_B*t); }
+var TG_30=Math.round(tgF(30)*100)/100, TG_T1=Math.asin((14-TG_D)/TG_A)/TG_B, TG_T2=(W_PI-Math.asin((14-TG_D)/TG_A))/TG_B, TG_RATE=(tgF(30)-tgF(0))/30*60;
+var TG_TERM="T(t) = 12,2 + 3,8 * sin({2π/365} * t)";
+function tgFig(mark){
+  var P=plane(600,300,[-12,378],[7,17.2],{pl:46,pb:38}), y0=P.Y(7), i, MON=[[0,"20. März"],[91.25,"Juni"],[182.5,"Sept."],[273.75,"Dez."],[365,"März"]];
+  for(i=8;i<=16;i+=2){ S("line",{x1:P.X(0),y1:P.Y(i),x2:P.X(372),y2:P.Y(i),stroke:"var(--grid)","stroke-width":"1"},P.base);
+    S("text",{x:P.X(0)-8,y:P.Y(i)+5,"text-anchor":"end","font-size":13,fill:"var(--ink-3)"},P.base).textContent=i; }
+  S("line",{x1:P.X(0),y1:y0,x2:P.X(374),y2:y0,stroke:"var(--ink-2)","stroke-width":"1.6"},P.base);
+  S("line",{x1:P.X(0),y1:y0,x2:P.X(0),y2:P.Y(17),stroke:"var(--ink-2)","stroke-width":"1.6"},P.base);
+  MON.forEach(function(m){ S("line",{x1:P.X(m[0]),y1:y0-4,x2:P.X(m[0]),y2:y0+4,stroke:"var(--ink-2)","stroke-width":"1.3"},P.base);
+    S("text",{x:P.X(m[0]),y:y0+19,"text-anchor":"middle","font-size":12.5,fill:"var(--ink-3)"},P.base).textContent=num(Math.round(m[0]))+" · "+m[1]; });
+  S("text",{x:P.X(0)+8,y:P.Y(17)+4,"font-size":13,"font-style":"italic",fill:"var(--ink-2)"},P.base).textContent="T in Stunden";
+  P.seg(0,TG_D,365,TG_D,"--ink-3",1.4,{dash:"5 5"});
+  P.poly(Array.apply(null,Array(74)).map(function(_,i){ return [i*5,tgF(i*5)]; }),"--dx",3);
+  if(mark){ P.seg(0,14,365,14,"--gold",2,{dash:"6 5"}); P.pt(TG_T1,14,"--dy"); P.pt(TG_T2,14,"--dy"); }
+  return figOf(P,false);
+}
+KNOTEN.push({id:"n27",title:"Wie lang ist der Tag?",sub:"Sinusfunktion deuten, Periode, Gleichung, Änderungsrate",lines:[10],
+  angabe:"<p>Im Juni ist es in Knittelfeld um neun am Abend noch hell, im Dezember geht um halb fünf das Licht aus. "+amk("mod","Die Tageslänge lässt sich vereinfacht durch "+M(TG_TERM)+" beschreiben")+".</p><p>"+amk("t0",M("t")+" ist die Zeit in Tagen seit dem Frühlingsbeginn am 20. März")+", "+M("T(t)")+" die Zeit von Sonnenaufgang bis Sonnenuntergang in Stunden.</p>",
+  parts:[
+  {title:"Längster und kürzester Tag",marks:["mod"],note:"längster Tag 16 h, kürzester 8,4 h",mk:function(){ return {
+    fmt:"input",q:"Lies aus dem Funktionsterm ab, wie lang der längste und der kürzeste Tag des Jahres ist.",
+    fields:[{l:"längster Tag:",r:16,tol:.011,u:"h",w:"12,2 + 3,8. Der Sinus wird höchstens 1."},{l:"kürzester Tag:",r:8.4,tol:.011,u:"h",w:"12,2 − 3,8. Der Sinus wird mindestens −1."}],
+    tips:["Der Sinus liegt immer zwischen −1 und 1.","Mittellinie plus Amplitude, Mittellinie minus Amplitude."],
+    sol:{merk:"In "+M("d + a * sin(b * t)")+" liegen die Werte zwischen "+M("d - a")+" und "+M("d + a")+".",steps:[{t:"Größter Wert.",m:M("12,2 + 3,8 = 16")},{t:"Kleinster Wert.",m:M("12,2 - 3,8 = 8,4")}]}}; }},
+  {title:"Die Periode",marks:["mod"],note:"Periode 365 Tage",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne die Periode von "+M("T")+" und den Wert von "+M("b = {2π/365}")+" auf vier Nachkommastellen.",
+    fields:[{l:"Periode:",r:365,u:"Tage",w:"Periode = 2π : b, und b ist 2π : 365."},{l:M("b ≈"),r:Math.round(TG_B*1e4)/1e4,tol:.00011}],
+    tips:["Periode = "+M("{2π/b}")+".","Der Bruch im Sinus verrät die Periode direkt."],
+    sol:{merk:"Periode "+M("p = {2π/b}")+". Hier ist sie ein Jahr, sonst käme der Sommer jedes Jahr an einem anderen Tag.",steps:[{t:"Periode.",m:M("2π : {2π/365} = 365")},{t:"b als Dezimalzahl.",m:M("b ≈ 0,0172")}]}}; }},
+  {title:"Ende April",marks:["mod","t0"],note:"30 Tage nach Frühlingsbeginn: etwa "+num(TG_30)+" h",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne die Tageslänge 30 Tage nach Frühlingsbeginn. Runde auf zwei Nachkommastellen.",
+    fields:[{l:M("T(30) ≈"),r:TG_30,tol:.015,u:"h",w:"Kommt 12,23 heraus? Dann rechnet der Taschenrechner in Grad. Hier gilt das Bogenmaß."}],
+    tips:["Für "+M("t")+" die Zahl 30 einsetzen.","Der Taschenrechner muss auf Bogenmaß (RAD) stehen."],
+    sol:{merk:"Steht im Sinus kein Gradzeichen, wird im Bogenmaß gerechnet.",steps:[{t:"Einsetzen.",m:M("T(30) = 12,2 + 3,8 * sin({2π/365} * 30)")},{t:"Sinus im Bogenmaß.",m:M("sin(0,5164) ≈ 0,4938")},{t:"Ergebnis.",m:M("T(30) ≈ "+num(TG_30))+" Stunden"}]}}; }},
+  {title:"Was sagt das Modell?",marks:["mod","t0"],mk:function(){ return {
+    fmt:"tf",yes:"stimmt",no:"stimmt nicht",q:"Entscheide jeweils, ob die Aussage zum Modell passt.",fig:function(){ return tgFig(); },
+    items:[{s:"Am Frühlingsbeginn dauert der Tag 12,2 Stunden.",r:1,w:M("sin(0) = 0")+", es bleibt die Mittellinie."},
+      {s:"Der längste Tag ist etwa 91 Tage nach Frühlingsbeginn.",r:1,w:"Der Sinus erreicht sein Maximum nach einem Viertel der Periode."},
+      {s:"Ein halbes Jahr nach Frühlingsbeginn ist der Tag am kürzesten.",r:0,w:"Nach einer halben Periode ist der Sinus wieder 0. Der kürzeste Tag kommt nach drei Vierteln."},
+      {s:"Die Tage werden von März bis Juni jeden Tag um gleich viel länger.",r:0,w:"Die Kurve ist bei "+M("t = 0")+" am steilsten und wird zum Maximum hin flach."}],
+    tips:["Wo steht der Sinus nach einem Viertel, der Hälfte, drei Vierteln der Periode?","Gleich viel pro Tag wäre eine Gerade."],
+    sol:{merk:"Ein Sinus beginnt auf der Mittellinie, steigt am schnellsten und wird am Maximum flach.",steps:["Viertel der Periode: Maximum. Halbe Periode: wieder Mittellinie. Drei Viertel: Minimum."]}}; }},
+  {title:"Vierzehn Stunden Tag",marks:["mod"],note:"14 h bei t ≈ "+nr(TG_T1,1)+" und t ≈ "+nr(TG_T2,1),mk:function(){ return {
+    fmt:"input",calc:true,q:"An zwei Tagen im ersten Halbjahr des Modells dauert der Tag genau 14 Stunden. Bestimme beide Zeitpunkte mit Technologieeinsatz auf eine Nachkommastelle.",fig:function(){ return tgFig(true); },
+    fields:[{l:M("t_1 ≈"),r:Math.round(TG_T1*10)/10,tol:.25,u:"Tage"},{l:M("t_2 ≈"),r:Math.round(TG_T2*10)/10,tol:.25,u:"Tage",w:"Die zweite Lösung liegt spiegelbildlich zum längsten Tag bei t ≈ 91."}],
+    tips:["GeoGebra CAS: Löse(12.2 + 3.8 sin(2π/365 t) = 14, t) liefert alle Lösungen, such die zwei zwischen 0 und 182.","Oder grafisch: Schneide die Kurve mit der Geraden y = 14."],
+    sol:{merk:"Eine Sinusgleichung hat in jeder Periode meist zwei Lösungen. Sie liegen symmetrisch zum Hochpunkt.",steps:[{t:"Umformen.",m:M("sin({2π/365} * t) = {1,8/3,8} ≈ 0,4737")},{t:"Erste Lösung.",m:M("t_1 ≈ "+nr(TG_T1,1))},{t:"Zweite Lösung, gespiegelt an "+M("t = 91,25")+".",m:M("t_2 ≈ 182,5 - "+nr(TG_T1,1)+" = "+nr(TG_T2,1))}]}}; }},
+  {title:"Minuten pro Tag",marks:["mod","t0"],note:"im ersten Monat im Mittel etwa "+nr(TG_RATE,1)+" min pro Tag",mk:function(){ return {
+    fmt:"input",calc:true,q:"Berechne, um wie viele Minuten der Tag in den ersten 30 Tagen nach Frühlingsbeginn im Mittel pro Tag länger wird. Runde auf eine Nachkommastelle.",
+    fields:[{l:"mittlere Änderung ≈",r:Math.round(TG_RATE*10)/10,tol:.11,u:"min pro Tag",w:"Der Differenzenquotient liefert Stunden pro Tag. Mal 60 ergibt Minuten."}],
+    tips:["Mittlere Änderungsrate: "+M("{T(30) - T(0)/30 - 0}")+".","Das Ergebnis ist in Stunden pro Tag. Rechne in Minuten um."],
+    sol:{merk:"Die mittlere Änderungsrate ist der Differenzenquotient, auch bei einer Sinusfunktion.",steps:[{t:"Differenzenquotient.",m:M("{"+num(TG_30)+" - 12,2/30} ≈ 0,0625")+" Stunden pro Tag"},{t:"In Minuten.",m:M("0,0625 * 60 ≈ "+nr(TG_RATE,1))+" Minuten pro Tag"}]}}; }},
+  {title:"Und in Hammerfest?",marks:["mod"],mk:function(){ return {
+    fmt:"offen",q:"Hammerfest liegt weit im Norden von Norwegen, Singapur fast am Äquator. Erkläre, welcher Parameter des Modells sich für diese Orte ändert und welche gleich bleiben.",
+    model:"Die Periode bleibt überall ein Jahr, also bleibt b gleich. Auch die Mittellinie d liegt überall bei etwa 12 Stunden, weil sich lange und kurze Tage über das Jahr ausgleichen. Geändert wird die Amplitude a: In Singapur ist sie fast 0, die Tage sind das ganze Jahr etwa gleich lang. In Hammerfest ist sie so groß, dass die Sonne im Sommer gar nicht untergeht.",
+    points:["Periode (b) bleibt ein Jahr","Mittellinie (d) bleibt bei etwa 12 Stunden","Amplitude (a) ändert sich: am Äquator klein, im Norden groß"],
+    tips:["Wie lang dauert es überall auf der Erde, bis sich die Jahreszeiten wiederholen?","Was unterscheidet einen Sommertag in Norwegen von einem in Singapur?"],
+    sol:{merk:W_MERK_PAR,steps:["b und d bleiben, a ändert sich mit der geografischen Breite."]}}; }}
+  ]});
+KCORE.n27=["w.param","w.mod"];
+
+/* ---------- Die Lichterkette über dem Hauptplatz (Raum, Grundlagen) ---------- */
+var LK_A=[0,2,9], LK_B=[12,6,6], LK_C=[14,3,10], LK_V=vsub(LK_B,LK_A), LK_BA=vsub(LK_A,LK_B), LK_BC=vsub(LK_C,LK_B), LK_Q=vadd(LK_A,vmul(.25,LK_V));
+var LK_DP=[6,0,8], LK_DV=[0,1,0];
+KNOTEN.push({id:"n28",title:"Die Lichterkette über dem Hauptplatz",sub:"Vektor, Länge, Mittelpunkt, rechter Winkel, Gerade im Raum",lines:[7],
+  angabe:"<p>Für das Stadtfest wird über den Hauptplatz eine Lichterkette gespannt. Die Koordinaten sind in Metern angegeben, die z-Achse zeigt nach oben, der Boden ist die xy-Ebene.</p><p>"+amk("ab","Die Kette läuft straff gespannt vom Rathausfenster "+PT("A",LK_A)+" zur Spitze eines Lichtmasts "+PT("B",LK_B))+".</p><p>"+amk("c","Eine zweite Kette führt von "+M("B")+" weiter zum Balkon "+PT("C",LK_C))+".</p>",
+  parts:[
+  {title:"Wie viel Kette?",marks:["ab"],note:M("AB")+" = "+vc(LK_V)+", Länge 13 m",mk:function(){ return {
+    fmt:"input",q:"Berechne den Vektor "+M("AB")+" und die Länge der ersten Kette.",
+    fields:vfld(LK_V,"AB").concat([{l:"Länge:",r:13,u:"m",w:"Wurzel aus 12² + 4² + (−3)² = 169."}]),
+    tips:["Spitze minus Schaft: "+M("B - A")+".","Länge: alle drei Koordinaten quadrieren, addieren, Wurzel ziehen."],
+    sol:{merk:"Die Länge eines Vektors im Raum ist der Satz des Pythagoras mit drei Koordinaten.",steps:[{t:"Vektor.",m:M("AB = B - A")+" = "+vc(LK_V)},{t:"Länge.",m:M("|AB| = √(144 + 16 + 9) = √169 = 13")}]}}; }},
+  {title:"Der Stern in der Mitte",marks:["ab"],note:"Mitte der Kette: "+PT("M",vmul(.5,vadd(LK_A,LK_B))),mk:function(){ var s=mkVmitte(LK_A,LK_B);
+    s.q="Genau in der Mitte der ersten Kette hängt ein Stern. Berechne seinen Punkt "+M("M")+" und gib an, wie weit "+M("A")+" und "+M("B")+" voneinander entfernt sind."; return s; }},
+  {title:"Die erste Lampe",marks:["ab"],note:"erste Lampe bei "+PT("L",LK_Q),mk:function(){ return {
+    fmt:"input",q:"Die erste Lampe hängt nach einem Viertel der Kette, von "+M("A")+" aus gemessen. Berechne ihren Punkt "+M("L")+".",
+    fields:vfld(LK_Q),
+    tips:["Von "+M("A")+" aus ein Viertel des Vektors "+M("AB")+" gehen.",M("L = A + {1/4} * AB")+"."],
+    sol:{merk:"Ein Punkt auf der Strecke: Startpunkt plus ein Bruchteil des Verbindungsvektors.",steps:[{t:"Viertel des Vektors.",m:M("{1/4} *")+" "+vc(LK_V)+" = "+vc(vmul(.25,LK_V))},{t:"Dazuzählen.",m:PT("L",LK_Q)}]}}; }},
+  {title:"Rechter Winkel am Mast?",marks:["ab","c"],note:M("BA * BC = 0")+", die Ketten stehen in B normal",mk:function(){ return {
+    fmt:"input",q:"Die Elektrikerin behauptet, die beiden Ketten stehen am Mast normal aufeinander. Berechne die Vektoren "+M("BA")+" und "+M("BC")+" und ihr Skalarprodukt.",
+    fields:vfld(LK_BC,"BC").concat([{l:M("BA * BC ="),r:vdot(LK_BA,LK_BC),w:"−24 + 12 + 12. Beide Vektoren müssen in B beginnen."}]),
+    tips:["Beide Vektoren starten in "+M("B")+": "+M("BA = A - B")+" und "+M("BC = C - B")+".","Skalarprodukt: koordinatenweise multiplizieren, dann addieren."],
+    sol:{merk:"Skalarprodukt 0 heißt rechter Winkel. Das gilt im Raum genauso wie in der Ebene.",steps:[{t:"Vektoren.",m:M("BA")+" = "+vc(LK_BA)+", "+M("BC")+" = "+vc(LK_BC)},{t:"Skalarprodukt.",m:M("(-12) * 2 + (-4) * (-3) + 3 * 4 = -24 + 12 + 12 = 0")},"Die Elektrikerin hat recht."]}}; }},
+  {title:"Wie steil hängt sie?",marks:["ab"],mk:function(){ var s=mkVwinkel(LK_V,[LK_V[0],LK_V[1],0]);
+    s.q="Der Schatten der ersten Kette am Boden hat zur Mittagszeit die Richtung "+vc([LK_V[0],LK_V[1],0])+". Berechne den Winkel zwischen der Kette "+M("AB")+" = "+vc(LK_V)+" und ihrem Schatten in Grad (zwei Nachkommastellen)."; return s; }},
+  {title:"Der Scheinwerfer",marks:["ab"],note:"Lichtfleck am Boden: "+PT("S",[36,14,0]),mk:function(){ return mkRspur(LK_A,LK_V,"Im Fenster "+M("A")+" steht ein Scheinwerfer, der genau entlang der ersten Kette leuchtet: "+M("g: X")+" = "+vc(LK_A)+" + "+M("t *")+" "+vc(LK_V)+"."); }},
+  {title:"Die Drohne vom Stadtfernsehen",marks:["ab"],mk:function(){ var s=mkRlage({P:LK_A,v:LK_V,Q:LK_DP,w:LK_DV,c:"ws"});
+    s.q="Eine Kameradrohne fliegt auf "+M("h: X")+" = "+vc(LK_DP)+" + "+M("s *")+" "+vc(LK_DV)+" quer über den Platz. Die Kette liegt auf "+M("g: X")+" = "+vc(LK_A)+" + "+M("t *")+" "+vc(LK_V)+". Kreuze die zutreffende Aussage an."; return s; }},
+  {title:"Wie knapp?",marks:["ab"],note:"die Drohne fliegt 0,5 m über dem Stern",mk:function(){ return {
+    fmt:"input",q:"Die Drohne überfliegt die Kette genau über dem Stern "+PT("M",[6,4,7.5])+". Gib den Punkt der Drohnenbahn mit "+M("x = 6")+" und "+M("y = 4")+" an und berechne, wie hoch über dem Stern sie fliegt.",
+    fields:[{l:"Höhe der Drohne:",r:8,u:"m"},{l:"Abstand zum Stern:",r:.5,tol:.011,u:"m",w:"8 − 7,5."}],
+    tips:["Auf "+M("h")+" ändert sich nur die y-Koordinate.","Vergleiche die z-Koordinaten."],
+    sol:{merk:"Windschiefe Geraden treffen einander nicht, können einander aber sehr nahe kommen.",steps:[{t:"Punkt der Drohne für "+M("s = 4")+".",m:PT("",[6,4,8])},{t:"Höhenunterschied.",m:M("8 - 7,5 = 0,5")+" m"}]}}; }}
+  ]});
+KCORE.n28=["r.vek","r.skalar","r.gerade"];
+})();
+
 /* ============ Probeschularbeit ============
    Teil 1: 16 Aufgaben zu 2 Punkten aus den Aufgabenarten der gewählten Linien.
    Teil 2: bis zu zwei Knoten, jeder zu 8 Punkten. Der Fortschritt im Netz bleibt unberührt. */
@@ -10701,13 +10836,21 @@ function kmStr(v){ return num(Math.round(v*10)/10); }
    Die Linien waagrecht, jede Station ein Punkt (Quadrat in Zone 3). Rechts die Knoten als Umsteigebalken. */
 function netz(o){
   o=o||{};
-  var NS2=CH.length, rowH=66, top=64, left=60, kgap=KNOTEN.length>5?44:54, right=44+(KNOTEN.length-1)*kgap+42, stW=o.w||1000, H=top+NS2*rowH+18;
+  var NS2=CH.length, rowH=66, top=64, left=60, stW=o.w||1000, H=top+NS2*rowH+18;
+  /* Knoten platzsparend: Knoten, die keine gemeinsame Zeile belegen, teilen sich eine Spalte */
+  var rowOf={}; CH.forEach(function(c,j){ rowOf[c.n]=j; });
+  var kcols=[], kcol=KNOTEN.map(function(K){
+    var rs=K.lines.map(function(n){ return rowOf[n]; }).filter(function(v){ return v!=null; }); if(!rs.length) rs=[0];
+    var a=Math.min.apply(null,rs), b=Math.max.apply(null,rs), ci=0;
+    for(;ci<kcols.length;ci++){ if(kcols[ci].every(function(iv){ return b<iv[0]||a>iv[1]; })) break; }
+    if(ci===kcols.length) kcols.push([]); kcols[ci].push([a,b]); return ci; });
+  var kgap=kcols.length>14?28:kcols.length>8?32:kcols.length>5?44:54, right=44+(Math.max(1,kcols.length)-1)*kgap+34;
   /* Spaltenbreite je Zone nach der längsten Linie; kürzere Linien verteilen ihre Stationen gleichmäßig in der Zone */
   var zm={L:0,M:0,X:0}; CH.forEach(function(c){ LVS.forEach(function(lv){ zm[lv]=Math.max(zm[lv],BY[c.n][lv].length); }); });
   var nMax=zm.L+zm.M+zm.X, z0={L:0,M:zm.L,X:zm.L+zm.M};
   function sx(t,ch){ var nl=BY[ch][t.lv].length, m=zm[t.lv]; return z0[t.lv]+(t.idx+.5)*(m/nl)-.5; }
   var span=stW-left-right, dx=span/(nMax-1);
-  var svg=svgEl(stW,H,"netz"); svg.setAttribute("aria-label","Netzplan mit "+CH.length+" Linien und "+KNOTEN.length+" Knoten");
+  var svg=svgEl(stW,H,"netz"); svg.setAttribute("role","group"); svg.setAttribute("aria-label","Netzplan mit "+CH.length+" Linien und "+KNOTEN.length+" Knoten");
   /* Zonen als Bänder */
   var zx=[left-dx/2, left+(zm.L-.5)*dx, left+(zm.L+zm.M-.5)*dx, left+(nMax-.5)*dx];
   ["L","M","X"].forEach(function(lv,i){
@@ -10723,9 +10866,8 @@ function netz(o){
     S("text",{x:22,y:y+5.5,"text-anchor":"middle",class:"lnum"},ln).textContent=c.n;
     S("text",{x:46,y:y-14,class:"lname"},ln).textContent=c.t;
     /* Strecke bis zu den Knoten */
-    var reach=kx0+(KNOTEN.length-1)*kgap;
-    var myK=KNOTEN.map(function(K,ki){ return K.lines.indexOf(c.n)>=0?ki:-1; }).filter(function(v){ return v>=0; });
-    var endX=myK.length?kx0+myK[myK.length-1]*kgap:lastX+dx*.6;
+        var myK=KNOTEN.map(function(K,ki){ return K.lines.indexOf(c.n)>=0?ki:-1; }).filter(function(v){ return v>=0; });
+    var endX=myK.length?kx0+Math.max.apply(null,myK.map(function(ki){ return kcol[ki]; }))*kgap:lastX+dx*.6;
     S("path",{d:"M"+(left-10)+","+y+" H"+lastX,stroke:lc(c.n),"stroke-width":"7","stroke-linecap":"round",fill:"none"},svg);
     S("path",{d:"M"+lastX+","+y+" H"+endX,stroke:lc(c.n),"stroke-width":"3","stroke-dasharray":"2 7","stroke-linecap":"round",fill:"none",opacity:".75"},svg);
     /* Schleife am Linienende */
@@ -10742,12 +10884,13 @@ function netz(o){
       S("circle",{cx:x,cy:y,r:Math.max(r+4,dx/2),fill:"transparent"},a);
     });
   });
+  if(KNOTEN.length){ var kt=S("text",{x:kx0+(kcols.length-1)*kgap/2,y:top-15,"text-anchor":"middle",class:"zlab"},svg); kt.textContent=kcols.length>3?"Knoten · Teil 2":"Knoten"; }
   KNOTEN.forEach(function(K,ki){
-    var x=kx0+ki*kgap, ys=K.lines.map(function(n){ var i=-1; CH.forEach(function(c,j){ if(c.n===n) i=j; }); return i; }).filter(function(i){ return i>=0; }).map(function(i){ return top+i*rowH+rowH/2; }), ys=ys.length?ys:[top+rowH/2], y1=Math.min.apply(null,ys), y2=Math.max.apply(null,ys), c=knCnt(K), a=S("a",{href:"#"+K.id},svg);
+    var x=kx0+kcol[ki]*kgap, ys=K.lines.map(function(n){ return rowOf[n]; }).filter(function(i){ return i!=null; }).sort(function(p,q){ return p-q; }).map(function(i){ return top+i*rowH+rowH/2; }), ys=ys.length?ys:[top+rowH/2], y1=ys[0], y2=ys[ys.length-1], c=knCnt(K), a=S("a",{href:"#"+K.id},svg), w=kgap<34?22:24;
     S("title",{},a).textContent="Knoten "+(ki+1)+": "+K.title+" ("+c.d+" von "+c.n+" Teilaufgaben)";
-    S("rect",{x:x-12,y:y1-14,width:24,height:y2-y1+28,rx:"12",class:"knot"+(c.d===c.n?" done":"")},a);
-    ys.forEach(function(y){ S("circle",{cx:x,cy:y,r:"5.5",class:"kdot"},a); });
-    var t=S("text",{x:x,y:top-15,"text-anchor":"middle",class:"zlab"},a); t.textContent="K"+(ki+1);
+    S("rect",{x:x-w/2,y:y1-14,width:w,height:y2-y1+28,rx:w/2,class:"knot"+(c.d===c.n?" done":"")},a);
+    ys.forEach(function(y,i){ if(i) S("circle",{cx:x,cy:y,r:"5",class:"kdot"},a); });
+    var t=S("text",{x:x,y:y1+4,"text-anchor":"middle",class:"knum"},a); t.textContent=ki+1;
   });
   return svg;
 }
@@ -10756,7 +10899,7 @@ function netz(o){
 function band(ch,o){
   o=o||{};
   var all=BY[ch].L.concat(BY[ch].M,BY[ch].X), n=all.length, W=o.w||900, H=o.h||86, mx=24, dx=(W-2*mx-26)/(n-1), y=H-30;
-  var svg=svgEl(W,H,"lband"), c=cnt(ch);
+  var svg=svgEl(W,H,"lband"), c=cnt(ch); svg.setAttribute("role","group");
   svg.setAttribute("aria-label","Linie "+ch+": "+c.d+" von "+c.n+" Stationen gelöst");
   var nL=BY[ch].L.length, nM=BY[ch].M.length, zx=[mx-dx/2,mx+(nL-.5)*dx,mx+(nL+nM-.5)*dx,mx+(n-.5)*dx];
   ["L","M","X"].forEach(function(lv,i){
@@ -10905,13 +11048,13 @@ rail.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest
 /* ============ Ansichten ============ */
 function home(){
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Liniennetz"),
-    h("p",{class:"lead"},ZW[CH.length]+" Linien durch den Stoff der 6. Klasse. Jede fährt durch drei Zonen: zuerst leichte Stationen, dann mittlere, am Ende Aufgaben in den sieben Antwortformaten der Matura. "+ZW[KNOTEN.length]+" Knoten verbinden mehrere Linien zu langen Aufgaben nach dem Muster von Teil 2. Wer festhängt, holt sich einen Tipp, probiert mit einem Werkzeug herum oder lässt sich den Lösungsweg Schritt für Schritt zeigen."));
+    h("p",{class:"lead"},(ZW[CH.length]||String(CH.length))+" Linien durch den Stoff der 6. Klasse. Jede fährt durch drei Zonen: zuerst leichte Stationen, dann mittlere, am Ende Aufgaben in den sieben Antwortformaten der Matura. "+(ZW[KNOTEN.length]||String(KNOTEN.length))+" Knoten sind lange Aufgaben nach dem Muster von Teil 2, viele verbinden mehrere Linien. Wer festhängt, holt sich einen Tipp, probiert mit einem Werkzeug herum oder lässt sich den Lösungsweg Schritt für Schritt zeigen."));
   view.append(h("a",{class:"pr-ban",href:"#probe"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"SA"),h("span",{class:"t"},h("b",{},"Probeschularbeit"),h("span",{},PX&&!PX.done?"Deine Probeschularbeit läuft noch. Hier geht es weiter.":"16 Aufgaben plus Knoten, mit Zeit, Notenschlüssel und Auswertung.")),h("span",{class:"go",html:IC.next})));
   view.append(h("a",{class:"st-ban",href:"#stoff"},h("span",{class:"k"},"Stoff"),h("b",{},stfName()),
     h("span",{class:"ls"},CH.map(function(c){ return badge(c.n,"sm"); })),h("span",{class:"go"},"ändern")));
   view.append(auswertBan());
   var plan=h("div",{class:"plan"});
-  function drawPlan(){ var w=Math.round(Math.max(700,Math.min(1060,plan.clientWidth||view.clientWidth||900))); clr(plan).append(netz({w:w})); }
+  function drawPlan(){ var w=Math.round(Math.max(KNOTEN.length>12?940:700,Math.min(1060,plan.clientWidth||view.clientWidth||900))); clr(plan).append(netz({w:w})); }
   view.append(plan); drawPlan(); onResize=drawPlan;
   view.append(h("p",{class:"legend",html:"<span class='lg c'></span> Station &nbsp; <span class='lg q'></span> Maturastation &nbsp; <span class='lg f'></span> gelöst &nbsp; <span class='lg o'></span> Schleife zum Trainieren &nbsp; <span class='lg k'></span> Knoten (Teil 2)"}));
   var grid=h("div",{class:"lines"});
@@ -10962,6 +11105,7 @@ function award(n){ ST.xp=(ST.xp||0)+n; save(); drawTotal(); return n; }
 function stage(ch,lv,idx){
   var a=BY[ch][lv]; idx=Math.max(0,Math.min(a.length-1,idx));
   var t=a[idx], c=chOf(ch);
+  window.OMCUR={ch:ch,kind:t&&t.kind,top:t&&KTOP[t.kind]||""};
   view.style.setProperty("--lc",lc(ch));
   var strip=h("div",{class:"strip"});
   function drawStrip(){ var w=Math.round(Math.max(320,Math.min(1060,strip.clientWidth||view.clientWidth||600)));
@@ -11012,10 +11156,24 @@ function stage(ch,lv,idx){
 var onLeave=null;
 function knotView(ti){
   var T=KNOTEN[ti], n=T.parts.length, hosts=[], cur=null;
+  window.OMCUR={ch:T.lines[0],kind:"",top:(KCORE[T.id]||[])[0]||""};
   function pid(i){ return T.id+PL[i]; }
   function isOpen(i){ return i===0||!!ST.done[pid(i-1)]||!!ST.seen[pid(i-1)]||!!ST.tried[pid(i-1)]; }
-  var seg=h("div",{class:"seg",role:"group","aria-label":"Knoten"});
-  KNOTEN.forEach(function(X,i){ var a=h("a",{href:"#"+X.id},"Knoten "+(i+1)); if(i===ti) a.setAttribute("aria-current","page"); seg.append(a); });
+  /* Knoten-Leiste: vor, zurück und alle Knoten nach Linien geordnet (bei 26 Knoten wäre eine Knopfreihe zu lang) */
+  var seg=h("div",{class:"knnav"}), knList=h("nav",{class:"knlist",hidden:true,"aria-label":"Alle Knoten nach Linien"});
+  var knPrev=ti>0?h("a",{class:"btn sm",href:"#"+KNOTEN[ti-1].id,"aria-label":"Voriger Knoten: "+KNOTEN[ti-1].title},"← Knoten "+ti):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"←");
+  var knNext=ti+1<KNOTEN.length?h("a",{class:"btn sm",href:"#"+KNOTEN[ti+1].id,"aria-label":"Nächster Knoten: "+KNOTEN[ti+1].title},"Knoten "+(ti+2)+" →"):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"→");
+  var knAll=h("button",{type:"button",class:"btn sm knall","aria-expanded":"false"},"Alle "+KNOTEN.length+" Knoten");
+  knAll.addEventListener("click",function(){ var on=knList.hidden; knList.hidden=!on; knAll.setAttribute("aria-expanded",on?"true":"false"); });
+  seg.append(knPrev,knAll,knNext);
+  CH.forEach(function(c){
+    var ks=KNOTEN.filter(function(X){ return X.lines[0]===c.n; }); if(!ks.length) return;
+    var ul=h("ul",{});
+    ks.forEach(function(X){ var i=KNOTEN.indexOf(X), cnt=knCnt(X), full=cnt.d>=cnt.n;
+      var a=h("a",{href:"#"+X.id},h("span",{class:"kn-n"},String(i+1)),h("span",{class:"kn-t"},X.title),full?h("span",{class:"kn-ok","aria-label":"geschafft"},"✓"):cnt.d?h("span",{class:"kn-p"},cnt.d+"/"+cnt.n):null);
+      if(i===ti) a.setAttribute("aria-current","page"); ul.append(h("li",{},a)); });
+    knList.append(h("section",{style:"--lc:"+lc(c.n)},h("h4",{},badge(c.n,"sm"),h("span",{},c.t)),ul));
+  });
   var steps=h("div",{class:"tsteps",role:"list"}), notes=h("ul",{class:"notes"}), notesBox=h("div",{class:"notesbox",hidden:true},h("b",{},"Zwischenergebnisse"),notes);
   var ang=h("section",{class:"angabe"},h("h3",{},"Angabe"),h("div",{class:"atext",html:T.angabe}),notesBox);
   var list=h("div",{class:"tparts"}), summit=h("div",{});
@@ -11066,7 +11224,7 @@ function knotView(ti){
     host.append(card);
   }
   view.append(h("p",{class:"kicker"},"Teil 2 · Knoten "+(ti+1)+" von "+KNOTEN.length),
-    h("div",{class:"stagehead"},h("h1",{class:"sh1"},h("span",{},T.title)),seg),
+    h("div",{class:"stagehead"},h("h1",{class:"sh1"},h("span",{},T.title)),seg),knList,
     h("p",{class:"lead tlead",html:(T.lines.length>1?"Hier treffen die Linien "+T.lines.map(function(x){ return badge(x,"sm").outerHTML; }).join(" ")+" zusammen.":"Eine lange Aufgabe zur Linie "+badge(T.lines[0],"sm").outerHTML+".")+" Die nächste Teilaufgabe öffnet sich, sobald du die vorige ausgewertet hast, auch wenn die Antwort noch nicht stimmt. Wie bei der Matura kannst du also weiterrechnen. Tippst du in eine Teilaufgabe, leuchten in der Angabe die Stellen auf, die du dafür brauchst."}),
     h("div",{class:"tourv"},h("div",{class:"tbar"},abtn,steps),ang,list,summit));
   T.parts.forEach(function(p,i){ var d=h("div",{class:"tpart"}); hosts.push(d); list.append(d); drawPart(i,false); });
@@ -11074,6 +11232,7 @@ function knotView(ti){
 }
 function trainLog(kind,ok){ var s=ST.train[kind]||(ST.train[kind]={n:0,ok:0}); s.n++; if(ok) s.ok++; save(); }
 function training(ch){
+  window.OMCUR={ch:ch,kind:"",top:""};
   var c=chOf(ch), kinds=Object.keys(GEN).filter(function(k){ return GEN[k].ch===ch&&kindOn(k); });
   view.style.setProperty("--lc",lc(ch));
   kinds.sort(function(a,b){ return LVS.indexOf(GEN[a].lv)-LVS.indexOf(GEN[b].lv); });
@@ -11106,6 +11265,7 @@ function training(ch){
 /* ============ Routing ============ */
 function route(){
   var hsh=location.hash.replace(/^#/,""), m=/^k(\d+)([LMXT])?(?:-(\d+))?$/.exec(hsh);
+  window.OMCUR=null;
   if(onLeave){ onLeave(); onLeave=null; }
   clr(view); view.style.removeProperty("--lc"); document.body.classList.remove("menu"); onResize=null;
   drawTotal();
