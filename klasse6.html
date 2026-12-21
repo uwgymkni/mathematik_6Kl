@@ -27,7 +27,7 @@
   --sN:#12829A; --sZ:#3F56C8; --sQ:#1B7A57; --sR:#16283A; --sI:#AB2B69;
   --lvL:#12829A; --lvM:#B46A08; --lvX:#3F56C8;
   --sky:#DCE6EA; --rock:#C9D3D9;
-  --l1:#3F56C8; --l2:#12829A; --l3:#B46A08; --l4:#7A4FB8; --l5:#AB2B69; --l6:#5E7A12; --l7:#8A5A1E; --l8:#5B6B78; --l9:#0E8A6A; --l10:#7A6A00;
+  --l1:#3F56C8; --l2:#12829A; --l3:#B46A08; --l4:#7A4FB8; --l5:#AB2B69; --l6:#5E7A12; --l7:#8A5A1E; --l8:#5B6B78; --l9:#0B7A5D; --l10:#7A6A00;
   --ff-ui:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ff-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
@@ -422,7 +422,7 @@ body.fs .fchips{margin-top:0}
 
 /* ---------- Werkzeuge zum Ausprobieren ---------- */
 .helprow{margin-top:14px}
-.btn.help{border-color:var(--dx);color:var(--dx);background:color-mix(in srgb,var(--dx) 7%,var(--panel));white-space:normal;text-align:left;padding-top:6px;padding-bottom:6px}
+.btn.help{border-color:var(--dx);color:color-mix(in srgb,var(--dx) 72%,#000);background:color-mix(in srgb,var(--dx) 7%,var(--panel));white-space:normal;text-align:left;padding-top:6px;padding-bottom:6px}
 .btn.help[aria-expanded="true"]{background:var(--dx);color:var(--panel)}
 .helpbox{margin-top:12px;border:1.5px solid var(--dx);border-radius:12px;overflow:hidden;background:var(--panel)}
 .helpbox>header{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 14px;background:color-mix(in srgb,var(--dx) 12%,var(--panel))}
@@ -587,7 +587,7 @@ ul.plist li{margin:2px 0}
 .lbadge.sm{min-width:22px;height:22px;border-radius:6px;font-size:calc(12.5px*var(--z));vertical-align:-.25em}
 .lbadge.kb{background:var(--ink);color:var(--panel)}
 .rnav .rt-h{grid-template-columns:30px 1fr auto;align-items:center}
-.rnav li .lv a[aria-current="page"]{background:var(--lc,var(--ink));color:#fff}
+.rnav li .lv a[aria-current="page"]{background:color-mix(in srgb,var(--lc,var(--ink)) 82%,#000);color:#fff}
 .sh1{display:flex;gap:12px;align-items:center}
 .sh1 .lbadge{min-width:36px;height:36px;border-radius:9px;font-size:calc(19px*var(--z))}
 .plan{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -628,9 +628,9 @@ ul.plist li{margin:2px 0}
 .tstep.done{background:var(--ink);border-color:var(--ink)}
 .tstep.open{border-color:var(--ink)}
 .fchip.on{border-color:var(--lc,var(--lvX));box-shadow:inset 0 0 0 1px var(--lc,var(--lvX))}
-.badge.lv{color:var(--lc,var(--ink-2));border-color:var(--lc,var(--ink-2))}
+.badge.lv{color:color-mix(in srgb,var(--lc,var(--ink-2)) 80%,#000);border-color:var(--lc,var(--ink-2))}
 .badge.lv .slope rect,.badge.lv .slope path{fill:var(--lc,var(--ink-2))}
-.seg a[aria-current="page"]{background:var(--lc,var(--ink))}
+.seg a[aria-current="page"]{background:color-mix(in srgb,var(--lc,var(--ink)) 82%,#000)}
 @media (max-width:700px){ .seg .zn{display:none} }
 
 /* ---------- Leiste einklappen ---------- */
@@ -735,7 +735,7 @@ body.slim:not(.nar) .rnav .lbadge{min-width:34px;height:34px;border-radius:9px;t
 .st-card.on{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--panel-2)}
 .st-cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;margin-top:12px}
 .st-line{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--lc);border-radius:12px;padding:10px 14px 12px}
-.st-line.off{opacity:.72;border-left-style:dashed}
+.st-line.off{border-left-style:dashed;background:transparent}
 .st-line header{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .st-all{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
 .st-all b{font:800 calc(17px*var(--z)) var(--ff-ui)}
@@ -3129,7 +3129,7 @@ function S(tag,attrs,parent){
 function svgEl(w,hh,cls){
   var s=document.createElementNS(NS,"svg");
   s.setAttribute("viewBox","0 0 "+w+" "+hh);
-  s.setAttribute("role","img");
+  s.setAttribute("role","img"); s.setAttribute("aria-label","Abbildung zur Aufgabe");
   if(cls) s.setAttribute("class",cls);
   return s;
 }
@@ -4213,6 +4213,7 @@ FMT.input=function(sp){
     var id="in"+(++UID);
     var inp=h("input",{type:"text",id:id,autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",
       inputmode:TOUCH?"none":null,class:(f.kind==="term"||f.wide)?"wide":"",placeholder:f.ph||""});
+    if(!f.l||!String(f.l).replace(/<[^>]+>/g,"").trim()) inp.setAttribute("aria-label","Antwort"+(sp.fields.length>1?" "+(rows.length+1):""));
     inp.addEventListener("focus",function(){ activate(inp); });
     var mark=h("span",{class:"mark"});
     var lab=h("label",{for:id}); put(lab,f.l);
@@ -10972,7 +10973,8 @@ layout();
 var totalBox=h("div",{class:"total"}), navList=h("ul",{class:"rnav"}), confirmHost=h("div",{});
 function drawTotal(){
   var a=kmAll();
-  topKm.textContent=kmStr(a.s+a.t)+" km";
+  topKm.textContent=kmStr(a.s+a.t)+" km · "+ticketName(a);
+  topKm.title=window.OMKM&&window.OMKM.max?"Ticket für alle Kapitel und das Liniennetz zusammen: "+kmStr(window.OMKM.km)+" km":"Kilometer im Liniennetz";
   clr(totalBox).append(h("div",{class:"hm"},kmStr(a.s+a.t),h("small",{},"Kilometer")),
     h("div",{class:"bar"},h("i",{style:"width:"+(a.m?Math.round(a.s/a.m*100):0)+"%"})),
     h("div",{class:"of",html:kmStr(a.s)+" von "+kmStr(a.m)+" km auf Linien und Knoten"+(a.t?", "+kmStr(a.t)+" km in den Schleifen":"")}));
@@ -11101,11 +11103,16 @@ function nextOf(ch,lv,idx){
   if(ch<CH.length) return {hash:"#k"+(ch+1)+"L-1",label:"Umsteigen in Linie "+(ch+1)};
   return {hash:"#n1",label:"Zu den Knoten"};
 }
+/* Ein Belohnungssystem für die ganze 6. Klasse: Kilometer und Ticket (gleiche Leiter wie in den Lernmodulen) */
+var TICKETS=[[0,"Einzelfahrschein"],[.05,"Tageskarte"],[.15,"Wochenkarte"],[.3,"Monatskarte"],[.5,"Jahreskarte"],[.75,"Klimaticket"]];
+function ticketName(a){ var g=window.OMKM&&window.OMKM.max?window.OMKM:{km:a.s+a.t,max:a.m}, q=g.km/Math.max(1,g.max), k=0; TICKETS.forEach(function(t,i){ if(q>=t[0]-1e-9) k=i; }); return TICKETS[k][1]; }
+window.addEventListener("message",function(e){ var d=e.data; if(!d||d.omhub!=="km"||e.source!==window.parent) return; window.OMKM={km:+d.km||0,max:+d.max||0}; try{ drawTotal(); }catch(x){} });
+function omCur(o){ window.OMCUR=o; try{ window.dispatchEvent(new Event("om-cur")); }catch(x){} }
 function award(n){ ST.xp=(ST.xp||0)+n; save(); drawTotal(); return n; }
 function stage(ch,lv,idx){
   var a=BY[ch][lv]; idx=Math.max(0,Math.min(a.length-1,idx));
   var t=a[idx], c=chOf(ch);
-  window.OMCUR={ch:ch,kind:t&&t.kind,top:t&&KTOP[t.kind]||""};
+  omCur({ch:ch,kind:t&&t.kind,top:t&&KTOP[t.kind]||""});
   view.style.setProperty("--lc",lc(ch));
   var strip=h("div",{class:"strip"});
   function drawStrip(){ var w=Math.round(Math.max(320,Math.min(1060,strip.clientWidth||view.clientWidth||600)));
@@ -11156,7 +11163,7 @@ function stage(ch,lv,idx){
 var onLeave=null;
 function knotView(ti){
   var T=KNOTEN[ti], n=T.parts.length, hosts=[], cur=null;
-  window.OMCUR={ch:T.lines[0],kind:"",top:(KCORE[T.id]||[])[0]||""};
+  omCur({ch:T.lines[0],kind:"",top:(KCORE[T.id]||[])[0]||""});
   function pid(i){ return T.id+PL[i]; }
   function isOpen(i){ return i===0||!!ST.done[pid(i-1)]||!!ST.seen[pid(i-1)]||!!ST.tried[pid(i-1)]; }
   /* Knoten-Leiste: vor, zurück und alle Knoten nach Linien geordnet (bei 26 Knoten wäre eine Knopfreihe zu lang) */
@@ -11231,9 +11238,11 @@ function knotView(ti){
   drawSteps(); drawNotes(); drawSummit();
 }
 function trainLog(kind,ok){ var s=ST.train[kind]||(ST.train[kind]={n:0,ok:0}); s.n++; if(ok) s.ok++; save(); }
-function training(ch){
-  window.OMCUR={ch:ch,kind:"",top:""};
+function training(ch,pre){
+  omCur({ch:ch,kind:"",top:""});
   var c=chOf(ch), kinds=Object.keys(GEN).filter(function(k){ return GEN[k].ch===ch&&kindOn(k); });
+  /* Aus dem Lernmodul kommend: genau diese Aufgabenart, auch wenn sie nicht im gewählten Stoff ist */
+  if(pre&&GEN[pre]&&kinds.indexOf(pre)<0) kinds.push(pre);
   view.style.setProperty("--lc",lc(ch));
   kinds.sort(function(a,b){ return LVS.indexOf(GEN[a].lv)-LVS.indexOf(GEN[b].lv); });
   var cur=null, streak=0, host=h("div",{}), chips=h("div",{class:"kinds",role:"group","aria-label":"Aufgabenart"});
@@ -11253,18 +11262,19 @@ function training(ch){
   function next(){
     clr(host);
     var k=cur==="*"?pick(kinds):cur, g=GEN[k];
+    omCur({ch:ch,kind:k,top:KTOP[k]||""});
     host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,title:g.name,count:"Schleife · 0,5 km"+(streak>1?" · Serie "+streak:""),
       onDone:function(ok){ trainLog(k,ok); kindLog(k,ok); streak=ok?streak+1:0;
         var s=ST.train[k], c2=bs[k].querySelector(".c"); if(c2) c2.textContent=s.ok+"/"+s.n; else bs[k].append(h("span",{class:"c"},s.ok+"/"+s.n));
         return ok?award(.5):0; },
       onNext:function(){ next(); try{ host.scrollIntoView({block:"start"}); }catch(e){} },nextLabel:"Nächste Aufgabe"}));
   }
-  pickKind("*");
+  pickKind(pre&&GEN[pre]?pre:"*");
 }
 
 /* ============ Routing ============ */
 function route(){
-  var hsh=location.hash.replace(/^#/,""), m=/^k(\d+)([LMXT])?(?:-(\d+))?$/.exec(hsh);
+  var hsh=location.hash.replace(/^#/,""), m=/^k(\d+)([LMXT])?(?:-(\d+))?$/.exec(hsh), art=/^art\/([a-z0-9.]+)$/.exec(hsh);
   window.OMCUR=null;
   if(onLeave){ onLeave(); onLeave=null; }
   clr(view); view.style.removeProperty("--lc"); document.body.classList.remove("menu"); onResize=null;
@@ -11273,6 +11283,8 @@ function route(){
   if(hsh==="stoff"){ drawNav({stoff:1}); if(STF_Y==null) try{ window.scrollTo(0,0); }catch(e){} stoffView(); return; }
   if(hsh==="auswertung"){ drawNav(null); auswertView(); try{ window.scrollTo(0,0); }catch(e){} return; }
   if(hsh==="fehler"){ drawNav(null); fehlerView(); try{ window.scrollTo(0,0); }catch(e){} return; }
+  /* Sprung aus einem Lernmodul („Üben“): die Schleife mit genau dieser Aufgabenart */
+  if(art&&GEN[art[1]]){ var ach=GEN[art[1]].ch; drawNav(CH.some(function(c){ return c.n===ach; })?{ch:ach,lv:"T"}:null); training(ach,art[1]); try{ window.scrollTo(0,0); }catch(e){} return; }
   var ki=-1; KNOTEN.forEach(function(K,i){ if(K.id===hsh) ki=i; });
   if(ki>=0){ drawNav({tour:ki}); knotView(ki); try{ window.scrollTo(0,0); }catch(e){} return; }
   if(m&&BY[+m[1]]&&CH.some(function(c){ return c.n===+m[1]; })){
