@@ -27,7 +27,7 @@
   --sN:#12829A; --sZ:#3F56C8; --sQ:#1B7A57; --sR:#16283A; --sI:#AB2B69;
   --lvL:#12829A; --lvM:#B46A08; --lvX:#3F56C8;
   --sky:#DCE6EA; --rock:#C9D3D9;
-  --l1:#3F56C8; --l2:#12829A; --l3:#B46A08; --l4:#7A4FB8; --l5:#AB2B69; --l6:#5E7A12; --l7:#8A5A1E; --l8:#5B6B78; --l9:#0B7A5D; --l10:#7A6A00;
+  --l1:#3F56C8; --l2:#12829A; --l3:#B46A08; --l4:#7A4FB8; --l5:#AB2B69; --l6:#5E7A12; --l7:#8A5A1E; --l8:#5B6B78; --l9:#0B7A5D; --l10:#7A6A00; --l11:#B4232A;
   --ff-ui:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ff-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
@@ -41,7 +41,7 @@
     --sN:#3FC3DE; --sZ:#87A0FF; --sQ:#4FBF90; --sR:#E7EFF3; --sI:#E870A9;
     --lvL:#3FC3DE; --lvM:#E9A44B; --lvX:#87A0FF;
     --sky:#122030; --rock:#243545;
-    --l1:#87A0FF; --l2:#3FC3DE; --l3:#E9A44B; --l4:#B79BF0; --l5:#E870A9; --l6:#A8C64A; --l7:#D9A45E; --l8:#9AAAB6; --l9:#4FD1A5; --l10:#F3DE6B;
+    --l1:#87A0FF; --l2:#3FC3DE; --l3:#E9A44B; --l4:#B79BF0; --l5:#E870A9; --l6:#A8C64A; --l7:#D9A45E; --l8:#9AAAB6; --l9:#4FD1A5; --l10:#F3DE6B; --l11:#FF7B7B;
     color-scheme:dark;
   }
 }
@@ -54,7 +54,7 @@
   --sN:#3FC3DE; --sZ:#87A0FF; --sQ:#4FBF90; --sR:#E7EFF3; --sI:#E870A9;
   --lvL:#3FC3DE; --lvM:#E9A44B; --lvX:#87A0FF;
   --sky:#122030; --rock:#243545;
-  --l1:#87A0FF; --l2:#3FC3DE; --l3:#E9A44B; --l4:#B79BF0; --l5:#E870A9; --l6:#A8C64A; --l7:#D9A45E; --l8:#9AAAB6; --l9:#4FD1A5; --l10:#F3DE6B;
+  --l1:#87A0FF; --l2:#3FC3DE; --l3:#E9A44B; --l4:#B79BF0; --l5:#E870A9; --l6:#A8C64A; --l7:#D9A45E; --l8:#9AAAB6; --l9:#4FD1A5; --l10:#F3DE6B; --l11:#FF7B7B;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -5006,6 +5006,12 @@ var TOPICS=[
   {id:"w.graph",ch:10,t:"Sinus- und Cosinusfunktion",k:["w.eig","w.cos","w.offen"]},
   {id:"w.param",ch:10,t:"Parameter a und b",k:["w.per","w.ablesen","w.wirk","w.term","w.prop","w.luecke","w.zuord"]},
   {id:"w.mod",ch:10,t:"Modellieren mit Schwingungen",k:["w.radb","w.mod"]},
+  {id:"g.ungl",ch:11,t:"Ungleichungen",k:["gl.ungl","gl.unglt","gl.unglq"]},
+  {id:"g.quad",ch:11,t:"Quadratische Gleichungen: Zahl der Lösungen",k:["gl.anz","gl.param","gl.graph","gl.mix"]},
+  {id:"g.sys",ch:11,t:"Gleichungssysteme",k:["gl.sysauf","gl.sys","gl.sysanz","gl.par"]},
+  {id:"g.kosten",ch:11,t:"Kosten, Erlös, Gewinn",k:["gl.kurve","gl.be","gl.max","gl.kzu","gl.zei"]},
+  {id:"g.prop",ch:11,t:"Proportionalität und Formeln",k:["gl.prop","gl.tab","gl.formel","gl.offen"]},
+  {id:"g.steig",ch:11,t:"Steigung und Höhenwinkel",k:["gl.steig","gl.turm","gl.zwei"]},
   {id:"l.log",ch:8,t:"Logarithmus",opt:1,k:["lg.wert","lg.def","lg.tab","lg.groesse","lg.ph","lg.begriffe","lg.umf","lg.regel","lg.gl","lg.luecke","lg.db","lg.zahl","lg.zuord","lg.begr"]}
 ];
 var TOP={}, KTOP={};
@@ -5019,6 +5025,8 @@ var PRESETS=[
     on:TOPICS.filter(function(o){ return o.ch===9; }).map(function(o){ return o.id; })},
   {id:"sa3",t:"Schularbeit: Sinus und Cosinus",s:"Einheitskreis, Bogenmaß, Eigenschaften, Parameter a und b, Modellieren.",
     on:TOPICS.filter(function(o){ return o.ch===10; }).map(function(o){ return o.id; })},
+  {id:"sa4",t:"Schularbeit: Gleichungen und Modelle",s:"Ungleichungen, Zahl der Lösungen, Gleichungssysteme, Kosten und Gewinn, Proportionalität, Steigung und Höhenwinkel.",
+    on:TOPICS.filter(function(o){ return o.ch===11; }).map(function(o){ return o.id; })},
   {id:"jahr",t:"Ganzes Schuljahr bis jetzt",s:"Alle Linien ohne Basis e und ohne Logarithmus.",
     on:TOPICS.filter(function(o){ return !o.opt; }).map(function(o){ return o.id; })},
   {id:"alles",t:"Alles, auch Ausblick",s:"Zusätzlich Basis e und Logarithmus.",on:TOPICS.map(function(o){ return o.id; })}
@@ -8435,6 +8443,235 @@ function mkWoffen(){
 G("w.offen",10,"X","Periodizität begründen",mkWoffen);
 T("w16",10,"X","w.offen","Warum wiederholt es sich?",SRC_O,mkWoffen);
 
+/* ══════════ Linie 11 · Gleichungen und Modelle ══════════
+   Passend zum Lernmodul „Gleichungen und Modelle“: Ungleichungen, Zahl der Lösungen, Gleichungssysteme, Kosten und Gewinn, Proportionalität, Steigung und Höhenwinkel. */
+CH.push({n:11,col:11,t:"Gleichungen und Modelle",s:"Ungleichungen, Zahl der Lösungen, Gleichungssysteme, Gewinn, Proportionalität, Höhenwinkel"});
+function gT(a,b,v){ v=v||"x"; var s=a===0?"":a===1?v:a===-1?"-"+v:fk(a)+" * "+v; if(!s) return fk(b); return b?s+(b>0?" + ":" - ")+fk(Math.abs(b)):s; }
+function gQ(b,c,v){ v=v||"x"; return v+"^2"+(b?(b>0?" + ":" - ")+(Math.abs(b)===1?"":fk(Math.abs(b))+" * ")+v:"")+(c?(c>0?" + ":" - ")+fk(Math.abs(c)):""); }
+function gTan(d){ return Math.tan(d*Math.PI/180); }
+function gDeg(t){ return Math.atan(t)*180/Math.PI; }
+function sr(a,b){ return ri(a,b)*pick([1,-1]); }
+var G_MU="Eine Ungleichung löst man wie eine Gleichung. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.",
+  G_MD="Für "+M("x^2 + p * x + q = 0")+" entscheidet die Diskriminante "+M("({p/2})^2 - q")+": positiv zwei Lösungen, null eine, negativ keine reelle Lösung.",
+  G_MS="Zwei lineare Gleichungen sind zwei Geraden. Verschiedene Steigung: eine Lösung. Parallel: keine. Gleiche Gerade: unendlich viele.",
+  G_MK="Gewinn = Erlös − Kosten. An der Gewinnschwelle sind Erlös und Kosten gleich, der Gewinn ist 0.",
+  G_MP="Direkt proportional: "+M("y = k * x")+", doppelt wird doppelt. Indirekt proportional: "+M("y = {c/x}")+", doppelt wird halb.",
+  G_MT="Steigung = Höhe : waagrechte Strecke = "+M("tan(α)")+". 100 % sind 45°.";
+
+/* ---------- Ungleichungen ---------- */
+function mkGungl(){
+  var n=sr(1,6), k=sr(2,5), c=ri(1,4), b=sr(1,9), g=0; while((c+k===0||c+k===1||b===0||k*n+b===0)&&g++<50){ c=ri(1,4); b=sr(1,9); k=sr(2,5); }
+  var a=c+k, d=k*n+b, lt=pick([0,1]), z=lt?"<":">", fl=lt?">":"<", ok=k>0?z:fl, no=k>0?fl:z;
+  return {fmt:"mc",pick:1,q:"Kreuze die Lösung der Ungleichung "+M(gT(a,b)+" "+z+" "+gT(c,d))+" an.",
+    items:shuffle([{s:M("x "+ok+" "+n),r:1,w:"Probe mit einer Zahl aus der Lösungsmenge."},{s:M("x "+no+" "+n),r:0,w:k<0?"Beim Dividieren durch "+num(k)+" dreht sich das Zeichen um.":"Hier wird durch eine positive Zahl dividiert, das Zeichen bleibt."},{s:M("x "+ok+" "+(-n)),r:0,w:"Vorzeichen beim Dividieren prüfen."},{s:M("x "+no+" "+(-n)),r:0,w:"Vorzeichen und Zeichen prüfen."},{s:M("x = "+n),r:0,w:"Das ist nur die Grenze, an der beide Seiten gleich sind."}]),
+    tips:["Bring alles mit "+M("x")+" auf eine Seite.","Dividierst du am Schluss durch eine negative Zahl?"],
+    sol:{merk:G_MU,steps:[{t:"Zusammenfassen.",m:M(gT(k,0)+" "+z+" "+fk(k*n))},{t:k<0?"Durch "+num(k)+" dividieren, Zeichen umdrehen.":"Durch "+num(k)+" dividieren.",m:M("x "+ok+" "+n)}]}};
+}
+G("gl.ungl",11,"L","Lineare Ungleichung lösen",mkGungl);
+T("gl1",11,"L","gl.ungl","Eine Ungleichung lösen",SRC_O,mkGungl);
+
+function mkGunglt(){
+  var K=pick([["Kletterhalle","Besuch","Besuche","Klettercard"],["Hallenbad","Eintritt","Eintritte","Badekarte"],["Leihrad","Fahrt","Fahrten","Radkarte"],["Kino","Film","Filme","Filmcard"]]), d=pick([3,4,6]), p2=pick([4,5,6]), n=ri(5,14), g=d*n+ri(1,d-1), x=g/d;
+  return {fmt:"input",calc:true,q:K[0]+": Ohne Karte kostet jeder "+K[1]+" "+(p2+d)+" €. Mit der "+K[3]+" zahlt man einmalig "+g+" € und dann nur "+p2+" € pro "+K[1]+". Berechne, bei welcher Zahl beide Varianten rechnerisch gleich viel kosten, und gib an, ab wie vielen "+(K[2]==="Filme"?"Filmen":K[2]==="Besuche"?"Besuchen":K[2]==="Eintritte"?"Eintritten":"Fahrten")+" die "+K[3]+" billiger ist.".replace("jeder Fahrt","jede Fahrt"),
+    fields:[{l:"gleich teuer bei "+M("x ≈"),r:r2(x),tol:.011},{l:"billiger ab:",r:n+1,w:"Es zählen nur ganze Zahlen, also aufrunden."}],
+    tips:["Stell für beide Varianten einen Term auf.","Die Karte spart "+d+" € pro "+K[1]+" und muss zuerst "+g+" € hereinbringen."],
+    sol:{merk:G_MU,steps:[{t:"Ungleichung.",m:M((p2+d)+" * x > "+g+" + "+p2+" * x")},{t:"Umformen.",m:M(d+" * x > "+g)+" ⇒ "+M("x > "+(x===Math.round(x*100)/100?"":"")+fk(r2(x)))},{t:"Ganze Zahl.",m:"ab "+(n+1)}]}};
+}
+G("gl.unglt",11,"M","Ungleichung aus dem Text",mkGunglt);
+T("gl2",11,"M","gl.unglt","Lohnt sich die Karte?",SRC_O,mkGunglt);
+
+function mkGunglq(){
+  var a=ri(-5,2), b=a+ri(2,6), lt=pick([0,1]), z=lt?"<":">", s1="alle "+M("x")+" zwischen "+M(a)+" und "+M(b), s2=M("x < "+a)+" oder "+M("x > "+b), f=function(x){ return (x-a)*(x-b); }, ym=Math.ceil((b-a)*(b-a)/4)+1;
+  return {fmt:"mc",pick:1,q:"Kreuze die Lösungsmenge der Ungleichung "+M(gQ(-(a+b),a*b)+" "+z+" 0")+" an.",
+    items:shuffle([{s:s1,r:lt,w:"Dort liegt die Parabel unter der x-Achse."},{s:s2,r:1-lt,w:"Dort liegt die Parabel über der x-Achse."},{s:M("x < "+a),r:0,w:"Das ist nur ein Teil oder die falsche Seite."},{s:M("x > "+b),r:0,w:"Das ist nur ein Teil oder die falsche Seite."},{s:"alle reellen Zahlen",r:0,w:"Die Parabel wechselt an den Nullstellen das Vorzeichen."}]),
+    tips:["Berechne zuerst die Nullstellen.","Die Parabel ist nach oben offen. Wo liegt sie "+(lt?"unter":"über")+" der x-Achse?"],
+    sol:{viz:vPlane([a-2,b+2],[-ym,ym],{W:500,H:340,sx:1,sy:ym>6?2:1,pre:function(P){ P.fn(f,"--dx",2.8); }}),merk:"Nullstellen berechnen, dann am Graphen schauen, wo er über oder unter der x-Achse liegt.",steps:[{t:"Nullstellen.",m:M("x = "+a)+" und "+M("x = "+b)},{t:"Vorzeichen.",m:"zwischen den Nullstellen negativ, außerhalb positiv"},{t:"Lösung.",m:lt?s1:s2}]}};
+}
+G("gl.unglq",11,"X","Quadratische Ungleichung",mkGunglq);
+T("gl3",11,"X","gl.unglq","Über oder unter der Achse?",SRC_O,mkGunglq);
+
+/* ---------- Zahl der Lösungen ---------- */
+function mkGanz(){
+  var L=[2,1,0].map(function(n){ var h=sr(1,5), D=n===2?ri(1,h*h+6):n===1?0:-ri(1,9), q=h*h-D; return {n:n,s:M(gQ(2*h,q)+" = 0"),key:"k"+n,w:"Diskriminante "+M((h<0?"("+h+")":h)+"^2 - "+(q<0?"("+q+")":q)+" = "+D)+"."}; });
+  return zuOf(L,[{key:"k2",s:"zwei reelle Lösungen"},{key:"k1",s:"genau eine reelle Lösung"},{key:"k0",s:"keine reelle Lösung"}],{q:"Ordne jeder Gleichung die Zahl ihrer reellen Lösungen zu.",tips:["Halbiere die Zahl vor "+M("x")+" und quadriere sie.","Zieh dann die Zahl ohne "+M("x")+" ab."],sol:{merk:G_MD,steps:L.map(function(o){ return o.s+": "+o.w; })}});
+}
+G("gl.anz",11,"L","Zwei, eine oder keine Lösung",mkGanz);
+T("gl4",11,"L","gl.anz","Zwei, eine oder keine",SRC_O,mkGanz);
+
+function mkGparam(){
+  var h=sr(2,9);
+  return {fmt:"input",q:"Die Gleichung "+M(gQ(2*h,0)+" + q = 0")+" hat genau eine reelle Lösung. Berechne "+M("q")+" und diese Lösung.",
+    fields:[{l:M("q ="),r:h*h,w:"Die Diskriminante muss null sein."},{l:M("x ="),r:-h,w:M("-{p/2}")+"."}],tips:["Genau eine Lösung heißt: Diskriminante null.",M("({"+2*h+"/2})^2 - q = 0")+"."],
+    sol:{merk:G_MD,steps:[{t:"Diskriminante.",m:M((h<0?"("+h+")":h)+"^2 - q = 0")+" ⇒ "+M("q = "+h*h)},{t:"Lösung.",m:M("x = -{"+2*h+"/2} = "+(-h))},{t:"Probe.",m:M(gQ(2*h,h*h)+" = (x "+(h>0?"+ ":"- ")+Math.abs(h)+")^2")}]}};
+}
+G("gl.param",11,"M","Parameter für genau eine Lösung",mkGparam);
+T("gl5",11,"M","gl.param","Genau eine Lösung",SRC_O,mkGparam);
+
+function mkGgraph(){
+  var u=ri(-1,2), v=ri(-3,0), c1=v-1, c2=v, c3=v+pick([1,4]), f=function(x){ return (x-u)*(x-u)+v; }, C=[[c1,0],[c2,1],[c3,2]];
+  var T0=["keine","genau eine","genau zwei"];
+  return {fmt:"mc",pick:2,q:"Der Graph zeigt eine Funktion "+M("f")+". Kreuze die beiden zutreffenden Aussagen über die Gleichung "+M("f(x) = c")+" an.",fig:gfig(460,380,[u-4,u+4],[-5,6],"x","f(x)",1,1,function(P){ P.fn(f,"--dx",3); }),
+    items:(function(){ var A=sample(C,2), B=C.filter(function(o){ return A.indexOf(o)<0; })[0], I=A.map(function(o){ return {s:"Für "+M("c = "+o[0])+" gibt es "+T0[o[1]]+" Lösung"+(o[1]===2?"en":"")+".",r:1,w:"Waagrechte Gerade auf Höhe "+num(o[0])+"."}; });
+      I.push({s:"Für "+M("c = "+B[0])+" gibt es "+T0[(B[1]+1)%3]+" Lösung"+((B[1]+1)%3===2?"en":"")+".",r:0,w:"Es gibt "+T0[B[1]]+"."},{s:"Für jedes "+M("c")+" gibt es mindestens eine Lösung.",r:0,w:"Unterhalb des Scheitels gibt es keinen Treffpunkt."},{s:"Für "+M("c = 0")+" ist die Lösung der Schnittpunkt mit der y-Achse.",r:0,w:M("f(x) = 0")+" gehört zu den Schnittpunkten mit der x-Achse."}); return shuffle(I); })(),
+    tips:["Stell dir eine waagrechte Gerade auf Höhe "+M("c")+" vor.","Wie oft trifft sie die Parabel?"],sol:{merk:"Lösungen von "+M("f(x) = c")+": Schnittpunkte des Graphen mit der waagrechten Geraden auf Höhe "+M("c")+".",steps:["Scheitel auf Höhe "+num(v)+": dort genau eine Lösung, darüber zwei, darunter keine."]}};
+}
+G("gl.graph",11,"M","Lösungen am Graphen zählen",mkGgraph);
+T("gl6",11,"M","gl.graph","Die waagrechte Gerade",SRC_O,mkGgraph);
+
+/* ---------- Gleichungssysteme ---------- */
+function mkGsysauf(){
+  var a=ri(20,60), b=ri(15,50), p=pick([9,10,12]), q=pick([5,6,7]), n=a+b, S0=a*p+b*q, z=function(l,r){ return M(l)+" und "+M(r); };
+  return {fmt:"mc",pick:1,q:"Für ein Konzert werden "+n+" Karten verkauft, "+M("x")+" zum Vollpreis von "+p+" € und "+M("y")+" ermäßigte um "+q+" €. Die Einnahmen betragen "+num(S0)+" €. Kreuze das passende Gleichungssystem an.",
+    items:shuffle([{s:z("x + y = "+n,p+" * x + "+q+" * y = "+S0),r:1,w:"Einmal Karten, einmal Euro."},{s:z("x + y = "+S0,p+" * x + "+q+" * y = "+n),r:0,w:"Kartenzahl und Einnahmen sind vertauscht."},{s:z("x + y = "+n,q+" * x + "+p+" * y = "+S0),r:0,w:"Die Preise sind vertauscht."},{s:z("x + y = "+n,"(x + y) * "+(p+q)+" = "+S0),r:0,w:"Niemand zahlt beide Preise zusammen."},{s:z("x - y = "+n,p+" * x + "+q+" * y = "+S0),r:0,w:"Die Karten werden addiert."}]),
+    tips:["Eine Gleichung zählt Karten, die andere Euro.","Prüf in jeder Gleichung die Einheiten."],sol:{merk:"Jede Gleichung beschreibt genau eine Bedingung aus dem Text.",steps:[{t:"Karten.",m:M("x + y = "+n)},{t:"Euro.",m:M(p+" * x + "+q+" * y = "+S0)}]}};
+}
+G("gl.sysauf",11,"L","Gleichungssystem aufstellen",mkGsysauf);
+T("gl7",11,"L","gl.sysauf","Vollpreis und ermäßigt",SRC_O,mkGsysauf);
+
+function mkGsys(){
+  var K=pick([["Haselnüsse","Rosinen",12,6],["Mandeln","Cranberrys",14,9],["Cashews","Erdnüsse",16,8]]), p=K[2], q=K[3], x=ri(2,8), y=ri(2,8); while(x===y) y=ri(2,8); var n=x+y, S0=p*x+q*y;
+  return {fmt:"input",calc:true,q:"Ein Geschäft mischt "+K[0]+" ("+p+" € pro kg) mit "+K[1]+" ("+q+" € pro kg). Die Mischung wiegt "+n+" kg und kostet "+S0+" €. Berechne, wie viele Kilogramm von jeder Sorte enthalten sind.",
+    fields:[{l:K[0]+":",r:x,tol:.011,u:"kg"},{l:K[1]+":",r:y,tol:.011,u:"kg"}],tips:["Eine Gleichung für die Masse, eine für den Preis.","Aus der ersten folgt "+M("y = "+n+" - x")+". Setz das in die zweite ein."],
+    sol:{merk:"Einsetzen: Eine Variable aus der einen Gleichung in die andere einsetzen.",steps:[{t:"System.",m:M("x + y = "+n)+" und "+M(p+" * x + "+q+" * y = "+S0)},{t:"Einsetzen.",m:M(p+" * x + "+q+" * ("+n+" - x) = "+S0)},{t:"Lösen.",m:M((p-q)+" * x = "+(S0-q*n))+" ⇒ "+M("x = "+x)+", "+M("y = "+y)}]}};
+}
+G("gl.sys",11,"M","Mischungsaufgabe",mkGsys);
+T("gl8",11,"M","gl.sys","Die Nussmischung",SRC_O,mkGsys);
+
+function mkGsysanz(){
+  var a=ri(1,4), b=pick([2,3,5,-2,-3]), c=ri(2,9), f=pick([2,3,-2]);
+  return {fmt:"input",q:"Gegeben ist das Gleichungssystem "+M(gT(a,0)+(b>0?" + ":" - ")+Math.abs(b)+" * y = "+c)+" und "+M(gT(a*f,0)+" + t * y = d")+". Bestimme "+M("t")+" und "+M("d")+" so, dass es unendlich viele Lösungen gibt.",
+    fields:[{l:M("t ="),r:b*f,w:"Die zweite Gleichung ist das "+num(f)+"-Fache der ersten."},{l:M("d ="),r:c*f,w:"Auch die rechte Seite mal "+num(f)+"."}],tips:["Mit welcher Zahl wird aus "+M(gT(a,0))+" der Term "+M(gT(a*f,0))+"?","Dann alles in der ersten Gleichung mit dieser Zahl multiplizieren."],
+    sol:{merk:G_MS,steps:[{t:"Faktor.",m:M("{"+a*f+"/"+a+"} = "+f)},{t:"Alles vervielfachen.",m:M("t = "+b*f)+", "+M("d = "+c*f)},"Bei gleichem "+M("t")+", aber anderem "+M("d")+" wären die Geraden parallel: keine Lösung."]}};
+}
+G("gl.sysanz",11,"X","Unendlich viele Lösungen",mkGsysanz);
+T("gl9",11,"X","gl.sysanz","Zweimal dieselbe Gerade",SRC_O,mkGsysanz);
+
+/* ---------- Kosten, Erlös, Gewinn ---------- */
+function mkGkurve(){
+  var be=pick([20,30,40]), F=pick([60,120]), v=pick([1,2]), p=v+F/be, hi=be*2, ym=Math.ceil((p*hi+20)/40)*40, sy=ym>200?80:40, K=function(x){ return F+v*x; }, E=function(x){ return p*x; }; ym=Math.ceil(ym/sy)*sy;
+  return {fmt:"mc",pick:2,q:"Die Abbildung zeigt Kosten "+M("K")+" und Erlös "+M("E")+" in Euro für "+M("x")+" verkaufte Kappen. Kreuze die beiden zutreffenden Aussagen an.",
+    fig:gfig(520,380,[0,hi],[0,ym],"x","Euro",10,sy,function(P){ P.fn(K,"--dy",3); P.fn(E,"--dx",3); P.label(hi*.16,K(hi*.16),"K","--dy",{dy:-12}); P.label(hi*.85,E(hi*.85),"E","--dx",{dx:-14,dy:-10,anchor:"end"}); }),
+    items:pa2([{s:"Die Gewinnschwelle liegt bei "+be+" Kappen.",w:"Dort schneiden sich die Graphen."},{s:"Die Fixkosten betragen "+F+" €.",w:M("K(0) = "+F)+"."},{s:"Bei "+be/2+" verkauften Kappen macht die Firma Verlust.",w:"Der Graph der Kosten liegt höher."}],[{s:"Bei "+be+" Kappen ist der Gewinn am größten.",w:"Dort ist er null."},{s:"Ohne Verkauf entstehen keine Kosten.",w:"Die Fixkosten fallen immer an."},{s:"Bei "+be/2+" verkauften Kappen macht die Firma Gewinn.",w:"Der Erlös ist dort kleiner als die Kosten."},{s:"Jede Kappe kostet im Verkauf "+F+" €.",w:"Das sind die Fixkosten."}]),
+    tips:["Wo schneiden sich die Graphen?","Wo der Erlös über den Kosten liegt, gibt es Gewinn."],sol:{merk:G_MK,steps:[M("K(0) = "+F)+" sind die Fixkosten.","Schnittpunkt bei "+M("x = "+be)+"."]}};
+}
+G("gl.kurve",11,"L","Kosten und Erlös ablesen",mkGkurve);
+T("gl10",11,"L","gl.kurve","Kappen verkaufen",SRC_O,mkGkurve);
+
+function mkGbe(){
+  var K=pick([["Limonade","Becher"],["Kerzen","Kerze"],["Kuchen","Stück"],["Buttons","Button"]]), v=pick([.5,1,1.5]), d=pick([1,1.5,2,2.5]), n=ri(4,12)*10, F=d*n, p=v+d, m=n+ri(2,6)*10;
+  return {fmt:"input",calc:true,q:"Eine Klasse verkauft "+K[0]+". Der Stand kostet "+num(F)+" €, das Material "+eu(v)+" € pro "+K[1]+". Der Verkaufspreis ist "+eu(p)+" €. Berechne die Gewinnschwelle und den Gewinn bei "+m+" Verkäufen.",
+    fields:[{l:"Gewinnschwelle:",r:n,u:"Stück"},{l:"Gewinn:",r:d*(m-n),tol:.011,u:"€"}],tips:["Wie viel bleibt von jedem Verkauf übrig?","Die Gewinnschwelle: Fixkosten durch diesen Überschuss."],
+    sol:{merk:G_MK,steps:[{t:"Erlös gleich Kosten.",m:M(fk(p)+" * x = "+fk(F)+" + "+fk(v)+" * x")},{t:"Lösen.",m:M("x = {"+fk(F)+"/"+fk(d)+"} = "+n)},{t:"Gewinn.",m:M(fk(p)+" * "+m+" - ("+fk(F)+" + "+fk(v)+" * "+m+") = "+fk(d*(m-n)))}]}};
+}
+G("gl.be",11,"M","Gewinnschwelle berechnen",mkGbe);
+T("gl11",11,"M","gl.be","Ab wann gibt es Gewinn?",SRC_O,mkGbe);
+
+function mkGmax(){
+  var a=pick([.5,1,2]), u=ri(4,12)*5, w=ri(2,3)*5; while(w>=u) w-=5; var Gm=a*w*w, b=2*a*u, F=a*u*u-Gm;
+  return {fmt:"input",calc:true,q:"Der Gewinn einer Tischlerei (in Euro) beim Verkauf von "+M("x")+" Hockern wird durch "+M("G(x) = "+(a===1?"-x^2":"-"+fk(a)+" * x^2")+" + "+fk(b)+" * x - "+fk(F))+" beschrieben. Bestimme die Stückzahl mit dem größten Gewinn, diesen Gewinn und die kleinste Stückzahl, bei der kein Verlust entsteht.",
+    fields:[{l:"beste Stückzahl:",r:u},{l:"größter Gewinn:",r:Gm,tol:.011,u:"€"},{l:"kein Verlust ab:",r:u-w,u:"Stück"}],tips:["In GeoGebra: Extremum(G) und Nullstelle(G).","Der Scheitel liegt in der Mitte zwischen den Nullstellen."],
+    sol:{merk:"Der Graph ist eine nach unten offene Parabel. Ihr Scheitel zeigt den größten Gewinn, ihre Nullstellen sind die Gewinnschwellen.",steps:[{t:"Nullstellen.",m:M("x = "+(u-w))+" und "+M("x = "+(u+w))},{t:"Mitte.",m:M("x = "+u)},{t:"Größter Gewinn.",m:M("G("+u+") = "+fk(Gm))}]}};
+}
+G("gl.max",11,"X","Der größte Gewinn",mkGmax);
+T("gl12",11,"X","gl.max","Hocker aus Zirbenholz",SRC_O,mkGmax);
+
+/* ---------- Proportionalität ---------- */
+var GPROP=[["Heizöl: Menge und Preis bei festem Literpreis",1,"Doppelte Menge, doppelter Preis."],["Handytarif mit Grundgebühr: Minuten und Rechnungsbetrag",0,"Die Grundgebühr verdoppelt sich nicht."],["Kugel: Radius und Oberfläche",0,"Der Radius steht im Quadrat: vierfach."],["Dreieck mit fester Höhe: Grundseite und Fläche",1,"Doppelte Grundseite, doppelte Fläche."],["Erntehelfer: Zahl der Personen und Dauer bei gleichem Tempo",0,"Das ist indirekt proportional."],["Landkarte: Länge auf der Karte und Länge in Wirklichkeit",1,"Der Maßstab ist ein fester Faktor."],["Alter und Körpergröße",0,"Mit 40 ist man nicht doppelt so groß wie mit 20."],["Konstantes Tempo: Zeit und Weg",1,"Doppelte Zeit, doppelter Weg."],["Würfel: Kantenlänge und Volumen",0,"Die Kante steht mit Hochzahl 3: achtfach."]];
+function mkGprop(){ return {fmt:"tf",q:"Sind die beiden Größen direkt proportional? Entscheide in jeder Zeile.",yes:"ja",no:"nein",items:pickPool(GPROP.map(function(p){ return {s:p[0],r:p[1],w:p[2]}; }),5,"x"),tips:["Verdopple die erste Größe in Gedanken.","Wird die zweite dann genau doppelt so groß?"],sol:{merk:G_MP,steps:["Jede Zeile mit der Verdopplungsprobe prüfen."]}}; }
+G("gl.prop",11,"L","Direkt proportional oder nicht",mkGprop);
+T("gl13",11,"L","gl.prop","Die Verdopplungsprobe",SRC_O,mkGprop);
+
+function mkGtab(){
+  var c,x; do{ x=sample([2,3,4,5,6,8,10,12,15,20],3).sort(function(a,b){ return a-b; }); c=pick([60,120,240]); }while(x.some(function(v){ return (c*10)%v; }));
+  return {fmt:"input",calc:true,q:"Die Größen "+M("x")+" und "+M("y")+" sind indirekt proportional."+tblHTML([M("x"),M("y")],[x,[num(c/x[0]),"a","b"]])+"Berechne "+M("a")+" und "+M("b")+".",fields:[{l:M("a ="),r:c/x[1],tol:.011},{l:M("b ="),r:c/x[2],tol:.011}],tips:["Das Produkt "+M("x * y")+" ist immer gleich.",M(x[0]+" * "+fk(c/x[0])+" = "+c)+"."],
+    sol:{merk:G_MP,steps:[{t:"Produkt.",m:M("c = "+c)},{t:"Teilen.",m:M("a = {"+c+"/"+x[1]+"} = "+fk(c/x[1]))+", "+M("b = {"+c+"/"+x[2]+"} = "+fk(c/x[2]))}]}};
+}
+G("gl.tab",11,"M","Indirekt proportionale Tabelle",mkGtab);
+T("gl14",11,"M","gl.tab","Das Produkt bleibt gleich",SRC_O,mkGtab);
+
+var GFORM=[["Bewegungsenergie "+M("E = {m * v^2/2}"),M("v"),2,1],["Zylindervolumen "+M("V = π * r^2 * h"),M("r"),2,1],["Kugelvolumen "+M("V = {4/3} * π * r^3"),M("r"),3,1],["Ohmsches Gesetz "+M("I = {U/R}"),M("R"),1,-1],["Lichtstärke im Abstand "+M("r")+": "+M("B = {c/r^2}"),M("r"),2,-1],["Kreisumfang "+M("u = 2 * π * r"),M("r"),1,1]];
+function mkGformel(){
+  var F=pick(GFORM), k=pick([2,3]), w=Math.pow(k,F[2]), N={2:"verdoppelt",3:"verdreifacht",4:"vervierfacht",8:"verachtfacht",9:"verneunfacht",27:"das 27-Fache"}, o=[F[3]>0?"mal "+w:"durch "+w,F[3]>0?"durch "+w:"mal "+w,(F[2]===1?(F[3]>0?"mal ":"durch ")+k*k:(F[3]>0?"mal ":"durch ")+k)];
+  return {fmt:"luecke",q:F[0]+": Alle anderen Größen bleiben gleich. Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Wird "+F[1]+" "+N[k]+", so rechnet man das alte Ergebnis ___, weil "+F[1]+" ___ steht.",
+    gaps:[Object.assign(shGap(o,0),{w:"Setz "+k+" · "+F[1]+" ein und vergleiche."}),Object.assign(shGap([(F[3]>0?"im Zähler":"im Nenner")+" mit Hochzahl "+F[2],(F[3]>0?"im Nenner":"im Zähler")+" mit Hochzahl "+F[2],(F[3]>0?"im Zähler":"im Nenner")+" mit Hochzahl "+(F[2]===1?2:1)],0),{w:"Schau, wo die Größe in der Formel steht und welche Hochzahl sie hat."})],
+    tips:["Welche Hochzahl hat die Größe?","Steht sie oben oder unten im Bruch?"],sol:{merk:"Steht eine Größe mit Hochzahl "+M("n")+" im Zähler, ändert sich das Ergebnis beim "+M("k")+"-Fachen mit dem Faktor "+M("k^n")+". Im Nenner wird durch "+M("k^n")+" dividiert.",steps:[{t:"Hier.",m:M(k+"^"+F[2]+" = "+w)}]}};
+}
+G("gl.formel",11,"M","Formeln deuten",mkGformel);
+T("gl15",11,"M","gl.formel","Was macht die Formel?",SRC_O,mkGformel);
+
+/* ---------- Steigung und Höhenwinkel ---------- */
+function mkGsteig(){
+  var p=pick([6,8,10,14,18,22]), a=pick([5,8,15,20,30]);
+  return {fmt:"input",calc:true,q:"Eine Straße hat "+p+" % Steigung, ein Schihang ist um "+a+"° geneigt. Rechne die Steigung der Straße in Grad um und die Neigung des Hangs in Prozent (jeweils zwei Nachkommastellen).",
+    fields:[{l:"Straße ≈",r:r2(gDeg(p/100)),tol:.011,u:"°"},{l:"Hang ≈",r:r2(gTan(a)*100),tol:.011,u:"%"}],tips:[p+" % heißt: "+M("tan(α) = "+fk(p/100))+".","Vom Winkel zur Steigung: Tangens berechnen und mal 100."],sol:{merk:G_MT,steps:[{t:"Straße.",m:M("α = tan^(-1)("+fk(p/100)+") ≈ "+fk(r2(gDeg(p/100))))+"°"},{t:"Hang.",m:M("tan("+a+"°) ≈ "+fk(r4(gTan(a))))+", also "+num(r2(gTan(a)*100))+" %"}]}};
+}
+G("gl.steig",11,"L","Prozent und Grad",mkGsteig);
+T("gl16",11,"L","gl.steig","Straße und Schihang",SRC_O,mkGsteig);
+
+function mkGturm(){
+  var K=pick([["ein Windrad","des Windrads"],["einen Kirchturm","des Kirchturms"],["einen Sendemast","des Sendemasts"],["eine Fichte","der Fichte"]]), d=ri(8,20)*5, a=ri(24,52), e=pick([1.5,1.6,1.7]), H=d*gTan(a)+e;
+  return {fmt:"input",calc:true,q:"Anna steht auf ebenem Boden "+d+" m vor "+K[0].replace("einen ","einem ").replace("ein W","einem W").replace("eine F","einer F")+". Aus "+num(e)+" m Augenhöhe sieht sie die Spitze unter dem Höhenwinkel "+a+"°. Berechne die Höhe "+K[1]+" (eine Nachkommastelle).",
+    fields:[{l:"Höhe ≈",r:Math.round(H*10)/10,tol:.051,u:"m",w:"Abstand mal Tangens, dann die Augenhöhe dazu."}],tips:["Zeichne ein rechtwinkeliges Dreieck auf Augenhöhe.","Höhe über dem Auge: "+M(d+" * tan("+a+"°)")+"."],
+    sol:{merk:"Höhe = Abstand · tan(Höhenwinkel) + Augenhöhe.",steps:[{t:"Über dem Auge.",m:M(d+" * tan("+a+"°) ≈ "+fk(r2(d*gTan(a))))},{t:"Augenhöhe dazu.",m:M("≈ "+fk(Math.round(H*10)/10))+" m"}]}};
+}
+G("gl.turm",11,"M","Höhe mit dem Höhenwinkel",mkGturm);
+T("gl17",11,"M","gl.turm","Wie hoch ist das?",SRC_O,mkGturm);
+
+function mkGzwei(){
+  var a=ri(22,32), b=a+ri(12,22), d=pick([20,30,40,50]), x=d*gTan(a)/(gTan(b)-gTan(a)), H=x*gTan(b);
+  return {fmt:"input",calc:true,q:"Theo misst den Höhenwinkel zu einer Burgspitze: "+a+"°. Er geht "+d+" m auf ebenem Weg auf die Burg zu und misst dann "+b+"°. Berechne, wie hoch die Spitze über seinem Messgerät liegt und wie weit der zweite Messpunkt waagrecht von ihr entfernt ist (jeweils eine Nachkommastelle).",
+    fields:[{l:"Höhe ≈",r:Math.round(H*10)/10,tol:.11,u:"m"},{l:"Entfernung ≈",r:Math.round(x*10)/10,tol:.11,u:"m"}],tips:["Nenn die Höhe "+M("h")+" und die Entfernung am zweiten Punkt "+M("x")+". Jede Messung ergibt eine Gleichung.",M("h = x * tan("+b+"°)")+" und "+M("h = (x + "+d+") * tan("+a+"°)")+"."],
+    sol:{merk:"Zwei Messungen, zwei Unbekannte: ein Gleichungssystem.",steps:[{t:"Gleichsetzen.",m:M("x * tan("+b+"°) = (x + "+d+") * tan("+a+"°)")},{t:"Entfernung.",m:M("x = {"+d+" * tan("+a+"°)/tan("+b+"°) - tan("+a+"°)} ≈ "+fk(Math.round(x*10)/10))},{t:"Höhe.",m:M("h ≈ "+fk(Math.round(H*10)/10))}]}};
+}
+G("gl.zwei",11,"X","Zwei Messpunkte",mkGzwei);
+T("gl18",11,"X","gl.zwei","Die Burg am Berg",SRC_O,mkGzwei);
+
+/* ---------- Zone 3: die übrigen Antwortformate ---------- */
+function mkGpar(){
+  var k=pick([.5,2,-1,-2,1.5]), c=ri(1,5), e=pick([0,1]), d2=e?c:c+pick([-4,-2,2,3]);
+  return {fmt:"luecke",q:"Gegeben sind zwei Geraden "+M("g: y = "+gT(k,c))+" und "+M("h: y = k * x + d")+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",
+    satz:"Für ___ hat das Gleichungssystem aus "+M("g")+" und "+M("h")+" ___.",
+    gaps:(function(){ var o=[M("k = "+fk(k))+" und "+M("d = "+d2),M("k = "+fk(-k))+" und "+M("d = "+d2),M("k = "+fk(k+1))+" und "+M("d = "+d2)]; return [Object.assign(shGap(o,0),{w:"Bei anderer Steigung gibt es immer genau eine Lösung."}),Object.assign(shGap([e?"unendlich viele Lösungen":"keine Lösung",e?"keine Lösung":"unendlich viele Lösungen","genau zwei Lösungen"],0),{w:e?"Gleiche Steigung und gleicher Abschnitt: dieselbe Gerade.":"Gleiche Steigung, anderer Abschnitt: parallel."})]; })(),
+    tips:["„Genau eine Lösung“ steht nicht zur Wahl. Was heißt das für die Steigungen?","Vergleiche dann die Abschnitte."],sol:{merk:G_MS,steps:["Steigung von "+M("g")+": "+num(k)+", Abschnitt "+num(c)+"."]}};
+}
+G("gl.par",11,"X","Lagebeziehung im Lückentext",mkGpar);
+T("gl19",11,"X","gl.par","Für welche Werte?",SRC_O,mkGpar);
+
+function mkGkzu(){
+  var F=ri(4,12)*50, v=ri(2,6), p=v+ri(3,8), all=[{key:"a",s:M(p+" * x"),o:"der Erlös bei "+M("x")+" verkauften Rucksäcken",w:"Preis mal Stückzahl."},{key:"b",s:M(F+" + "+v+" * x"),o:"die gesamten Kosten für "+M("x")+" Rucksäcke",w:"Fixkosten plus Kosten pro Stück."},{key:"c",s:M((p-v)+" * x - "+F),o:"der Gewinn bei "+M("x")+" verkauften Rucksäcken",w:"Erlös minus Kosten, zusammengefasst."},{key:"d",s:M("{"+F+"/x} + "+v),o:"die durchschnittlichen Kosten pro Rucksack",w:"Gesamte Kosten durch die Stückzahl."}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.s,key:o.key,w:o.w}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Eine Werkstatt näht "+M("x")+" Rucksäcke. Die Fixkosten betragen "+F+" €, das Material "+v+" € pro Stück, der Verkaufspreis "+p+" €. Ordne den beiden Termen jeweils die passende Bedeutung zu.",tips:["Setz "+M("x = 1")+" ein und schau, was entsteht.","Gewinn: "+M(p+" - "+v+" = "+(p-v))+" € pro Stück."],sol:{merk:G_MK,steps:all.map(function(o){ return o.s+": "+o.o+"."; })}});
+}
+G("gl.kzu",11,"X","Terme und ihre Bedeutung",mkGkzu);
+T("gl20",11,"X","gl.kzu","Was rechnet der Term aus?",SRC_O,mkGkzu);
+
+function mkGzei(){
+  var F=pick([20,30,40]), v=pick([2,3]), n=pick([5,10]), p=v+F/n;
+  return {fmt:"konstr",q:"Der Graph zeigt die Kosten "+M("K(x) = "+F+" + "+v+" * x")+" für "+M("x")+" Armbänder. Die Gewinnschwelle soll bei "+n+" Armbändern liegen. Zeichne den Graphen der passenden Erlösfunktion "+M("E")+" ein.",
+    xr:[0,16],yr:[0,100],sx:2,sy:10,snapX:1,snapY:1,xl:"x",yl:"Euro",k:p,d:0,pre:function(P){ P.fn(function(x){ return F+v*x; },"--dy",2.8); P.label(13,F+v*13,"K","--ink-2",{dy:-12}); },
+    tips:["Ohne Verkauf gibt es keinen Erlös: Durch welchen Punkt geht der Graph von "+M("E")+" sicher?","An der Gewinnschwelle schneiden sich die beiden Graphen."],
+    sol:{merk:G_MK,steps:[{t:"Startpunkt.",m:M("E(0) = 0")},{t:"Gewinnschwelle.",m:M("E("+n+") = K("+n+") = "+(F+v*n))},{t:"Preis.",m:M("{"+(F+v*n)+"/"+n+"} = "+fk(p))+", also "+M("E(x) = "+fk(p)+" * x")}]}};
+}
+G("gl.zei",11,"X","Erlös einzeichnen",mkGzei);
+T("gl21",11,"X","gl.zei","Welcher Preis passt?",SRC_O,mkGzei);
+
+function mkGmix(){
+  var a=ri(2,5);
+  return {fmt:"mc",pick:2,q:"Gegeben ist die Gleichung "+M("x^2 + b * x + "+a*a+" = 0")+" mit der Variablen "+M("x")+" und einer reellen Zahl "+M("b")+". Kreuze die beiden zutreffenden Aussagen an.",
+    items:pa2([{s:"Für "+M("b = "+2*a)+" gibt es genau eine reelle Lösung.",w:"Diskriminante "+M(a+"^2 - "+a*a+" = 0")+"."},{s:"Für "+M("b = 0")+" gibt es keine reelle Lösung.",w:M("x^2 = -"+a*a)+" geht nicht."},{s:"Für "+M("b = "+(2*a+1))+" gibt es zwei reelle Lösungen.",w:"Die Diskriminante ist positiv."},{s:"Für "+M("b = "+(-2*a))+" gibt es genau eine reelle Lösung.",w:"Beim Quadrieren fällt das Vorzeichen weg."}],[{s:"Je größer "+M("b")+", desto weniger Lösungen gibt es.",w:"Für große "+M("b")+" gibt es immer zwei."},{s:"Für "+M("b = "+a)+" gibt es zwei reelle Lösungen.",w:M("({"+a+"/2})^2 - "+a*a)+" ist negativ."},{s:"Für jedes "+M("b")+" gibt es mindestens eine reelle Lösung.",w:"Bei "+M("b = 0")+" gibt es keine."},{s:"Für negatives "+M("b")+" gibt es nie eine reelle Lösung.",w:M("b = "+(-2*a))+" ist ein Gegenbeispiel."}]),
+    tips:["Diskriminante: "+M("({b/2})^2 - "+a*a)+".","Was passiert mit dem Vorzeichen von "+M("b")+"?"],sol:{merk:G_MD,steps:["Genau eine Lösung bei "+M("b = "+2*a)+" und "+M("b = "+(-2*a))+". Dazwischen keine, außerhalb zwei."]}};
+}
+G("gl.mix",11,"X","Parameter und Zahl der Lösungen",mkGmix);
+T("gl22",11,"X","gl.mix","Alles hängt an b",SRC_O,mkGmix);
+
+function mkGoffen(){
+  return pick([
+    function(){ return {fmt:"offen",q:"Theo sagt: „Eine Straße mit 100 % Steigung ist senkrecht.“ Erkläre, warum das nicht stimmt, und gib den richtigen Winkel an.",model:"Steigung heißt Höhe durch waagrechte Strecke. 100 % bedeuten, dass es auf 100 m waagrecht auch 100 m hinaufgeht. Das ist ein Winkel von 45°. Eine senkrechte Wand hat keine waagrechte Strecke, man müsste durch 0 dividieren. Deshalb gibt es für 90° gar keine Prozentangabe.",points:["Steigung = Höhe durch waagrechte Strecke","100 % entsprechen 45°","senkrecht ist mit einer Prozentzahl nicht beschreibbar"],tips:["Zeichne das Steigungsdreieck.","Wie lang ist die waagrechte Strecke bei einer Wand?"],sol:{merk:G_MT,steps:[M("tan(45°) = 1")+", das sind 100 %."]}}; },
+    function(){ return {fmt:"offen",q:"Eva behauptet: „Verdoppelt sich beim Taxi der Weg, verdoppelt sich auch der Preis.“ Das Taxi verlangt eine Grundgebühr und einen festen Preis pro Kilometer. Erkläre, warum das nicht stimmt.",model:"Der Preis setzt sich aus der Grundgebühr und dem Betrag für die Kilometer zusammen. Beim doppelten Weg verdoppelt sich nur der zweite Teil, die Grundgebühr zahlt man weiterhin einmal. Bei 4 € Grundgebühr und 2 € pro km kosten 5 km 14 € und 10 km 24 €, nicht 28 €. Der Zusammenhang ist linear, aber nicht direkt proportional.",points:["Grundgebühr fällt nur einmal an","linear, aber nicht direkt proportional","mit einem Zahlenbeispiel belegt"],tips:["Rechne ein Beispiel mit eigenen Zahlen.","Welcher Teil des Preises verdoppelt sich, welcher nicht?"],sol:{merk:G_MP,steps:[M("P(x) = k * x + d")+" mit "+M("d > 0")+": "+M("P(2 * x) = 2 * k * x + d")+", das ist weniger als "+M("2 * P(x)")+"."]}}; }
+  ])();
+}
+G("gl.offen",11,"X","Eine Behauptung prüfen",mkGoffen);
+T("gl23",11,"X","gl.offen","Stimmt das?",SRC_O,mkGoffen);
+
 /* ============ Welche Aufgabenart bekommt welches Werkzeug ============ */
 var HELP={
   "fu.mono":helpMono,"fu.extr":helpGipfel,"fu.eig":helpGipfel,"fu.kruem":helpKruemm,
@@ -10373,10 +10610,37 @@ KNOTEN.push({id:"n28",title:"Die Lichterkette über dem Hauptplatz",sub:"Vektor,
 KCORE.n28=["r.vek","r.skalar","r.gerade"];
 })();
 
+/* ══════════ Knoten zu Linie 11 · Gleichungen und Modelle ══════════ */
+(function(){
+function I(title,marks,note,sp){ return {title:title,marks:marks,note:note,mk:function(){ var s=sp(); if(!s.fmt) s.fmt="input"; if(s.fmt==="input") s.calc=true; return s; }}; }
+function so(m,st){ return {merk:m,steps:st}; }
+KNOTEN.push({id:"n29",title:"Schulball",sub:"Kosten, Erlös, Gewinnschwelle, bester Preis",lines:[11],
+  angabe:"<p>Die 7. Klassen organisieren den Schulball. "+amk("k","Saal und Musik kosten zusammen 3 000 €, dazu kommen 5 € pro Gast für Dekoration und Garderobe.")+" "+amk("p","Eine Karte soll 20 € kosten.")+"</p><p>"+amk("n","Aus Umfragen schätzt das Komitee: Bei einem Kartenpreis von "+M("p")+" Euro kommen "+M("n(p) = 600 - 15 * p")+" Gäste.")+"</p>",parts:[
+  I("Kosten und Erlös",["k","p"],M("K(x) = 3000 + 5 * x")+", "+M("E(x) = 20 * x"),function(){ return {q:"Stell für "+M("x")+" Gäste die Kostenfunktion "+M("K")+" und die Erlösfunktion "+M("E")+" auf.",fields:[{l:M("K(x) ="),kind:"term",r:"3000+5*x",vars:["x"],show:M("3000 + 5 * x")},{l:M("E(x) ="),kind:"term",r:"20*x",vars:["x"],show:M("20 * x")}],tips:["Fixkosten plus Kosten pro Gast.","Erlös: Preis mal Zahl der Gäste."],sol:so(G_MK,[M("K(x) = 3000 + 5 * x"),M("E(x) = 20 * x")])}; }),
+  I("Die Gewinnschwelle",["k","p"],"Gewinnschwelle bei 200 Gästen",function(){ return {q:"Berechne, ab wie vielen Gästen der Ball keinen Verlust macht.",fields:[{l:"Gäste:",r:200}],tips:["Erlös gleich Kosten setzen.","Von jeder Karte bleiben 15 € übrig."],sol:so(G_MK,[M("20 * x = 3000 + 5 * x"),M("15 * x = 3000")+" ⇒ "+M("x = 200")])}; }),
+  I("Ziel: 1 500 €",["k","p"],"mindestens 300 Gäste",function(){ return {fmt:"mc",pick:1,q:"Mindestens 1 500 € Gewinn sollen übrig bleiben. Kreuze die passende Ungleichung mit ihrer Lösung an.",items:shuffle([{s:M("15 * x - 3000 ≥ 1500")+", also "+M("x ≥ 300"),r:1,w:"Gewinn: Erlös minus Kosten."},{s:M("15 * x - 3000 ≤ 1500")+", also "+M("x ≤ 300"),r:0,w:"„Mindestens“ heißt ≥."},{s:M("20 * x ≥ 1500")+", also "+M("x ≥ 75"),r:0,w:"Das ist nur der Erlös, die Kosten fehlen."},{s:M("15 * x + 3000 ≥ 1500")+", also "+M("x ≥ -100"),r:0,w:"Die Fixkosten werden abgezogen."},{s:M("20 * x - 3000 ≥ 1500")+", also "+M("x ≥ 225"),r:0,w:"Die 5 € pro Gast fehlen."}]),tips:["Schreib zuerst den Gewinn als Term.","Mindestens heißt: gleich viel oder mehr."],sol:so(G_MU,[M("G(x) = 20 * x - (3000 + 5 * x) = 15 * x - 3000"),M("15 * x ≥ 4500")+" ⇒ "+M("x ≥ 300")])}; }),
+  I("Wenn der Preis die Gäste bestimmt",["k","n"],M("G(p) = -15 * p^2 + 675 * p - 6000"),function(){ return {q:"Jetzt gilt die Schätzung "+M("n(p)")+". Berechne die Zahl der Gäste und den Gewinn für "+M("p = 20")+" und für "+M("p = 25")+".",fields:[{l:M("n(20) ="),r:300},{l:M("G(20) ="),r:1500,u:"€"},{l:M("n(25) ="),r:225},{l:M("G(25) ="),r:1500,u:"€"}],tips:["Zuerst die Gäste, dann "+M("(p - 5) * n - 3000")+".","Beide Gewinne sind gleich groß. Was heißt das für den Scheitel?"],sol:so("Der Gewinn ist "+M("G(p) = (p - 5) * (600 - 15 * p) - 3000")+".",[M("G(20) = 15 * 300 - 3000 = 1500"),M("G(25) = 20 * 225 - 3000 = 1500")])}; }),
+  I("Der beste Preis",["k","n"],"bester Preis 22,50 €, Gewinn 1 593,75 €",function(){ return {q:"Bestimme den Kartenpreis mit dem größten Gewinn und diesen Gewinn.",fields:[{l:"bester Preis:",r:22.5,tol:.011,u:"€"},{l:"größter Gewinn:",r:1593.75,tol:.011,u:"€"}],tips:["Bei 20 € und 25 € ist der Gewinn gleich groß. Die Parabel ist symmetrisch.","In GeoGebra: Extremum(G)."],sol:so("Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.",[M("{20 + 25/2} = 22,5"),M("G(22,5) = 17,5 * 262,5 - 3000 = 1593,75")])}; }),
+  I("Was das Modell nicht weiß",["n"],"",function(){ return {fmt:"offen",calc:false,q:"Bei 22,50 € sagt das Modell 262,5 Gäste voraus. Erkläre, was daran nicht stimmen kann, und nenne eine Grenze dieses Modells.",model:"Halbe Gäste gibt es nicht, man muss runden. Das Modell nimmt an, dass jeder Euro mehr genau 15 Gäste kostet. Ob das auch bei sehr niedrigen oder sehr hohen Preisen gilt, ist fraglich: Bei 0 € kämen höchstens so viele Gäste, wie in den Saal passen, und ab 40 € sagt es 0 oder sogar negative Zahlen voraus.",points:["Die Zahl der Gäste muss ganz sein","Der lineare Zusammenhang ist nur geschätzt","Grenze genannt, etwa Saalgröße oder ab 40 € keine Gäste"],tips:["Kann ein halber Gast kommen?","Was sagt "+M("n(p)")+" für "+M("p = 45")+"?"],sol:so("Ein Modell gilt nur in einem sinnvollen Bereich.",[M("n(45) = -75")+" hat keine Bedeutung."])}; })
+  ]});
+KCORE.n29=["g.ungl","g.kosten"];
+
+var ZA=gDeg(600/1500), ZL=Math.sqrt(1500*1500+600*600);
+KNOTEN.push({id:"n30",title:"Seilbahn auf den Zirbenkogel",sub:"Steigung, Winkel, System, Ungleichung",lines:[11],
+  angabe:"<p>"+amk("s","Eine Seilbahn überwindet auf 1 500 m waagrechter Strecke 600 m Höhe. Das Seil verläuft annähernd gerade.")+" "+amk("v","Die Gondeln fahren mit 5 m/s entlang des Seils.")+"</p><p>"+amk("t","Eine Bergfahrt kostet 18 € für Erwachsene und 10 € für Kinder. An einem Vormittag fahren 240 Personen, eingenommen werden 3 520 €.")+"</p><p>"+amk("c","Die Saisonkarte kostet 95 € für Erwachsene, damit kosten alle Fahrten nichts mehr.")+"</p>",parts:[
+  I("Steigung und Winkel",["s"],"Steigung 40 %, Winkel ≈ 21,8°",function(){ return {q:"Berechne die Steigung in Prozent und den Steigungswinkel (eine Nachkommastelle).",fields:[{l:"Steigung:",r:40,tol:.011,u:"%"},{l:M("α ≈"),r:21.8,tol:.051,u:"°"}],tips:["Höhe durch waagrechte Strecke.","Der Winkel: "+M("tan^(-1)")+"."],sol:so(G_MT,[M("{600/1500} = 0,4"),M("α = tan^(-1)(0,4) ≈ 21,8")+"°"])}; }),
+  I("Wie lang ist das Seil?",["s","v"],"Seil ≈ "+num(Math.round(ZL))+" m, Fahrzeit ≈ 5,4 min",function(){ return {q:"Berechne die Länge des Seils (ganze Meter) und die Fahrzeit in Minuten (eine Nachkommastelle).",fields:[{l:"Länge ≈",r:Math.round(ZL),tol:1,u:"m"},{l:"Fahrzeit ≈",r:Math.round(ZL/5/60*10)/10,tol:.051,u:"min"}],tips:["Satz des Pythagoras.","Zeit ist Weg durch Geschwindigkeit, dann durch 60."],sol:so("Pythagoras im Steigungsdreieck.",[M("sqrt(1500^2 + 600^2) ≈ "+Math.round(ZL)),M("{"+Math.round(ZL)+"/5} ≈ "+Math.round(ZL/5))+" s ≈ 5,4 min"])}; }),
+  I("Wer fuhr mit?",["t"],"140 Erwachsene, 100 Kinder",function(){ return {q:"Berechne, wie viele Erwachsene und wie viele Kinder an diesem Vormittag gefahren sind.",fields:[{l:"Erwachsene:",r:140},{l:"Kinder:",r:100}],tips:["Eine Gleichung für Personen, eine für Euro.",M("k = 240 - e")+" einsetzen."],sol:so("Zwei Bedingungen, zwei Gleichungen.",[M("e + k = 240")+" und "+M("18 * e + 10 * k = 3520"),M("18 * e + 10 * (240 - e) = 3520")+" ⇒ "+M("8 * e = 1120"),M("e = 140")+", "+M("k = 100")])}; }),
+  I("Lohnt sich die Saisonkarte?",["t","c"],"ab 6 Fahrten",function(){ return {q:"Bestimme, ab wie vielen Bergfahrten sich die Saisonkarte für eine erwachsene Person lohnt.",fields:[{l:"ab:",r:6,u:"Fahrten",w:"95 : 18 ≈ 5,28, also erst bei der sechsten Fahrt."}],tips:[M("18 * x > 95")+".","Es gibt nur ganze Fahrten."],sol:so(G_MU,[M("x > {95/18} ≈ 5,28"),"Ab der sechsten Fahrt."])}; }),
+  I("Doppelt so schnell",["v"],"",function(){ return {fmt:"mc",pick:2,q:"Der Betreiber überlegt, die Geschwindigkeit der Gondeln zu verdoppeln. Kreuze die beiden zutreffenden Aussagen an.",items:pa2([{s:"Die Fahrzeit halbiert sich.",w:"Bei fester Strecke sind Zeit und Geschwindigkeit indirekt proportional."},{s:"Das Produkt aus Geschwindigkeit und Fahrzeit bleibt gleich.",w:"Es ist die Seillänge."}],[{s:"Die Fahrzeit verdoppelt sich.",w:"Schneller heißt kürzer."},{s:"Die Fahrzeit sinkt auf ein Viertel.",w:"Die Geschwindigkeit steht hier nicht im Quadrat."},{s:"Fahrzeit und Geschwindigkeit sind direkt proportional.",w:"Sie sind indirekt proportional."}]),tips:["Zeit gleich Weg durch Geschwindigkeit.","Der Weg ändert sich nicht."],sol:so(G_MP,[M("t = {s/v}")+": doppeltes "+M("v")+", halbes "+M("t")+"."])}; })
+  ]});
+KCORE.n30=["g.steig","g.sys"];
+})();
+
 /* ============ Probeschularbeit ============
    Teil 1: 16 Aufgaben zu 2 Punkten aus den Aufgabenarten der gewählten Linien.
    Teil 2: bis zu zwei Knoten, jeder zu 8 Punkten. Der Fortschritt im Netz bleibt unberührt.
-   Hat ein Unterkapitel eigene Prüfungsaufgaben (PA, PKN in 81 bis 83), kommen nur diese dran, nicht die Aufgaben des Liniennetzes. */
+   Hat ein Unterkapitel eigene Prüfungsaufgaben (PA, PKN in 81 bis 83d), kommen nur diese dran, nicht die Aufgaben des Liniennetzes. */
 var PK=KEY+"-probe";
 var PDEF={top:null,help:false,mode:"end",time:100,notes:false,cut:[87.5,75,62.5,50]};
 var P_N1=16, P_W1=2, P_W2=8;
@@ -10406,11 +10670,12 @@ function pPool(S,ch){ var out=[];
   return out; }
 function pReg(k){ return PA[k]||GEN[k]; }
 function pMake(k){ return PA[k]?PA[k].make():trainMake(k); }
-/* Knoten: eigene Prüfungsknoten; Knoten des Liniennetzes nur noch für Linien ohne eigene */
+/* Knoten: eigene Prüfungsknoten; Knoten des Liniennetzes nur für Linien ohne eigene oder wenn zur Auswahl kein eigener passt */
 function pKnoten(S){
   var on=function(c){ return !!c&&c.every(function(id){ return S.top.indexOf(id)>=0; }); }, own={};
   PKN.forEach(function(K){ K.lines.forEach(function(l){ own[l]=1; }); });
-  return PKN.filter(function(K){ return on(K.core); }).concat(KNOTEN.filter(function(K){ var c=KCORE[K.id]; return on(c)&&c.some(function(id){ return !own[TOP[id].ch]; }); })); }
+  var P=PKN.filter(function(K){ return on(K.core); });
+  return P.concat(KNOTEN.filter(function(K){ var c=KCORE[K.id]; return on(c)&&(!P.length||c.some(function(id){ return !own[TOP[id].ch]; })); })); }
 function pInst(K){ if(!K.make) return K; var I=K.make(); return {id:K.id,title:K.title,sub:K.sub,lines:K.lines,angabe:I.angabe,parts:I.parts}; }
 function pMax(S){ return P_N1*P_W1+Math.min(2,pKnoten(S).length)*P_W2; }
 function pNote(S,pts){ var m=pMax(S);
@@ -10560,7 +10825,7 @@ function probeSetup(){
   drawTree();
   var hist=pHist();
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Probeschularbeit"),
-    h("p",{class:"lead"},"Eine Schularbeit zum Üben unter Prüfungsbedingungen. Teil 1 bringt 16 Aufgaben in den Formaten der Schularbeit: 1 aus 5, 2 aus 5, Zuordnung 2 zu 4, Lückentext, halboffen und grafisch. Punkte gibt es dort nur für die ganz richtige Lösung. Teil 2 besteht aus Knoten mit mehreren Teilaufgaben. Die Aufgaben werden bei jedem Start neu gezogen. Zu Exponentialfunktionen und Vektoren gibt es eigene Prüfungsaufgaben, die im Liniennetz nicht vorkommen."),
+    h("p",{class:"lead"},"Eine Schularbeit zum Üben unter Prüfungsbedingungen. Teil 1 bringt 16 Aufgaben in den Formaten der Schularbeit: 1 aus 5, 2 aus 5, Zuordnung 2 zu 4, Lückentext, halboffen und grafisch. Punkte gibt es dort nur für die ganz richtige Lösung. Teil 2 besteht aus Knoten mit mehreren Teilaufgaben. Die Aufgaben werden bei jedem Start neu gezogen. Die Aufgaben kommen im Liniennetz nicht vor. Ausnahmen sind die Basis e und der Logarithmus."),
     h("section",{class:"pr-set"},
       h("div",{class:"pr-row"},h("h3",{},"Stoff"),h("p",{class:"small"},"Kapitel oder einzelne Unterkapitel anklicken. Zur Auswahl steht, was unter „Stoff wählen“ aktiv ist."),lineBox,warn),
       h("div",{class:"pr-row"},h("h3",{},"Zeit"),seg2([{v:100,t:"100 Minuten"},{v:0,t:"Ohne Zeitlimit"}],S.time,function(v){ S.time=v; pSave(S); upd(); })),
@@ -11563,6 +11828,709 @@ PK({id:"pk8",title:"Zwei Stollen im Bergwerk",sub:"Lage zweier Geraden, Schnittp
 }});
 })();
 
+/* ══════════ Probeschularbeit · eigene Aufgaben · Linie 1 bis 4 (Funktionen, Änderungsmaße, Potenzen, Polynome) ══════════ */
+function pa2(T,F){ return shuffle(sample(T,2).map(function(o){ return {s:o.s,r:1,w:o.w}; }).concat(sample(F,3).map(function(o){ return {s:o.s,r:0,w:o.w}; }))); }
+function pa1(R,F){ return shuffle([{s:R.s,r:1,w:R.w}].concat(sample(F,4).map(function(o){ return {s:o.s,r:0,w:o.w}; }))); }
+/* Aussagenvorrat mit berechnetem Wahrheitswert: genau zwei richtige von fünf */
+function paT(pool){ return pa2(pool.filter(function(o){ return o.r; }),pool.filter(function(o){ return !o.r; })); }
+function paOK(pool){ var t=pool.filter(function(o){ return o.r; }).length; return t>=2&&pool.length-t>=3; }
+function paSg(v){ return v<0?"- "+fk(-v):"+ "+fk(v); }
+function paX(r){ return r===0?"x":"(x "+(r<0?"+ "+fk(-r):"- "+fk(r))+")"; }
+(function(){
+/* ══════════ Linie 1 · Funktionen ══════════ */
+var TAR=[{s:"Eine Taxifahrt kostet {d} € Grundgebühr und {k} € pro gefahrenem Kilometer.",v:"x",f:"K",vu:"km",u:"€",d:[4,4.5,5],k:[1.6,1.8,2,2.2],q:"die Kosten für eine Fahrt über {x} km",r:"wie weit man um {y} € kommt"},
+  {s:"Ein Schwimmbecken enthält {d} m³ Wasser. Pro Stunde fließen {k} m³ dazu.",v:"t",f:"V",vu:"Stunden",u:"m³",d:[20,35,50],k:[4,6,8,12],q:"die Wassermenge nach {x} Stunden",r:"nach wie vielen Stunden {y} m³ im Becken sind"},
+  {s:"Eine Kletterhalle verlangt {d} € Jahresbeitrag und {k} € pro Besuch.",v:"x",f:"K",vu:"Besuche",u:"€",d:[30,45,60],k:[6,7,8,9],q:"die Kosten für {x} Besuche",r:"wie viele Besuche im Jahr zusammen {y} € kosten"}];
+PAdd("pa.f.tarif","f.begriff","L","Funktionswert und Stelle im Sachtext",function(){
+  var b=pick(TAR), d=pick(b.d), k=pick(b.k), x=ri(4,9), z; do{ z=ri(10,20); }while(z===x); var y=r2(d+k*z), T=M(b.f+"("+b.v+") = "+fk(d)+" + "+fk(k)+" * "+b.v);
+  return {fmt:"input",calc:true,q:b.s.replace("{d}",num(d)).replace("{k}",num(k))+" Berechne "+b.q.replace("{x}",x)+" und berechne, "+b.r.replace("{y}",num(y))+".",
+    fields:[{l:M(b.f+"("+x+") ="),r:r2(d+k*x),u:b.u},{l:M(b.v+" ="),r:z,u:b.vu,w:M(fk(d)+" + "+fk(k)+" * "+b.v+" = "+fk(y))+"."}],
+    tips:["Stell zuerst die Funktion auf: "+T+".","Einmal ist die Stelle gegeben (einsetzen), einmal der Funktionswert (Gleichung lösen)."],
+    sol:{merk:"Stelle gegeben: einsetzen. Funktionswert gegeben: Gleichung lösen.",steps:[{t:"Funktion.",m:T},{t:"Einsetzen.",m:M(b.f+"("+x+") = "+fk(r2(d+k*x)))},{t:"Gleichung.",m:M(fk(d)+" + "+fk(k)+" * "+b.v+" = "+fk(y))+" ⇒ "+M(b.v+" = "+z)}]}};
+});
+PAdd("pa.f.kerze","f.begriff","L","Was sagt die Gleichung?",function(){
+  var b=pick([{c:M("h(t)")+" ist die Höhe einer Kerze in cm nach "+M("t")+" Stunden Brenndauer.",f:"h",A:function(x,y){ return "Nach "+x+" Stunden ist die Kerze "+y+" cm hoch."; },B:function(x,y){ return "In den ersten "+x+" Stunden brennt die Kerze um "+y+" cm ab."; }},
+    {c:M("m(t)")+" ist die Masse eines Eisblocks in kg nach "+M("t")+" Stunden in der Sonne.",f:"m",A:function(x,y){ return "Nach "+x+" Stunden hat der Eisblock noch "+y+" kg."; },B:function(x,y){ return "In den ersten "+x+" Stunden schmelzen "+y+" kg."; }}]);
+  var x=ri(2,4), y; do{ y=ri(5,9); }while(y===x);
+  return zuOf([{s:M(b.f+"("+x+") = "+y),key:"a",w:"In der Klammer steht die Zeit, rechts der Wert."},{s:M(b.f+"(0) - "+b.f+"("+x+") = "+y),key:"b",w:"Eine Differenz: So viel ist weniger geworden."}],
+    [{key:"a",s:b.A(x,y)},{key:"b",s:b.B(x,y)},{key:"c",s:b.A(y,x)},{key:"d",s:b.B(y,x)}],
+    {q:b.c+" Ordne den beiden Gleichungen jeweils die passende Aussage aus A bis D zu.",tips:["Was steht in der Klammer: Zeit oder Wert?","Eine Differenz beschreibt eine Veränderung."],
+     sol:{merk:M("f(a) = b")+": An der Stelle "+M("a")+" ist der Wert "+M("b")+".",steps:[M(b.f+"("+x+") = "+y)+": "+b.A(x,y),M(b.f+"(0) - "+b.f+"("+x+") = "+y)+": "+b.B(x,y),"Denkfalle: Stelle und Wert vertauscht ergibt eine ganz andere Aussage."]}});
+});
+PAdd("pa.f.gewinn","f.null","M","Gewinngrenzen berechnen",function(){
+  var a=pick([.5,1,2]), p=ri(2,6)*2, q=p+ri(3,9)*2, c=polyC([p,q],-a), u=(p+q)/2;
+  return {fmt:"input",calc:true,q:"Der Gewinn einer Schülerfirma wird durch "+M("G(x) = "+polyStr(c))+" beschrieben ("+M("x")+" verkaufte T-Shirts, "+M("G(x)")+" in €). Bei den Nullstellen von "+M("G")+" macht die Firma weder Gewinn noch Verlust. Berechne beide Nullstellen.",
+    fields:[{l:"kleinere Nullstelle: "+M("x ="),r:p},{l:"größere Nullstelle: "+M("x ="),r:q}],
+    tips:[M("G(x) = 0")+" ansetzen.","Quadratische Gleichung mit der Lösungsformel oder mit dem CAS lösen."],
+    sol:{merk:"Nullstellen sind die Lösungen der Gleichung "+M("G(x) = 0")+".",steps:[{t:"Gleichung.",m:M(polyStr(c)+" = 0")},{t:"Lösungen.",m:M("x = "+p)+" und "+M("x = "+q)},"Zwischen "+p+" und "+q+" T-Shirts macht die Firma Gewinn, etwa "+M("G("+u+") = "+fk(r4(a*(u-p)*(q-u))))+" €."]}};
+});
+PAdd("pa.f.nullw","f.null","L","Funktion zu gegebenen Nullstellen",function(){
+  var p=nz(-5,5), q; do{ q=nz(-5,5); }while(Math.abs(q)===Math.abs(p)); var a=pick([2,3,-1,-2]);
+  function T(a,r,s){ return M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+paX(r)+" * "+paX(s)); }
+  return {fmt:"mc",pick:1,q:"Kreuze die Funktion an, die genau die Nullstellen "+M(fk(p))+" und "+M(fk(q))+" hat.",
+    items:pa1({s:T(a,p,q),w:"Ein Produkt ist 0, wenn ein Faktor 0 ist."},[{s:T(a,-p,-q),w:"Nullstellen "+num(-p)+" und "+num(-q)+": Vorzeichen vertauscht."},{s:T(a,p,-q),w:"Nullstellen "+num(p)+" und "+num(-q)+"."},{s:T(a,-p,q),w:"Nullstellen "+num(-p)+" und "+num(q)+"."},{s:M("f(x) = "+paX(p)+" + "+paX(q)),w:"Eine Summe ist nicht 0, nur weil ein Summand 0 ist. Diese Funktion ist linear und hat nur eine Nullstelle."}]),
+    tips:["Setz die beiden Zahlen ein: Es muss jeweils 0 herauskommen.","Der Faktor "+M("(x - 3)")+" wird bei "+M("x = 3")+" null."],
+    sol:{merk:"Der Faktor "+M("(x - r)")+" gehört zur Nullstelle "+M("r")+". Ein Faktor "+M("a")+" davor ändert die Nullstellen nicht.",steps:[{t:"Einsetzen.",m:M("f("+fk(p)+") = 0")+" und "+M("f("+fk(q)+") = 0")+" bei "+T(a,p,q)}]}};
+});
+function tempC(){ var C,g=0; do{ C=shiftC(rCurve(),6,0); g++; }while(g<300&&[C.ya,C.yb].concat(C.ext.map(function(e){ return e.y; })).filter(function(v){ return v===C.gmax.y||v===C.gmin.y; }).length!==2); return C; }
+function tempFig(C){ return gfig(560,380,[-.5,12.5],[-7,7],"t in Stunden","T(t) in °C",1,1,function(P){ P.fn(C.f,"--dx",3,{from:C.a,to:C.b}); P.pt(C.a,C.ya,"--dx","",{r:4}); P.pt(C.b,C.yb,"--dx","",{r:4}); }); }
+function tempViz(C,merk){ return {viz:vPlane([-.5,12.5],[-7,7],{W:560,H:380,xl:"t in Stunden",yl:"T(t) in °C",sx:1,sy:1,pre:function(P){ P.fn(C.f,"--ink-3",2.6,{from:C.a,to:C.b}); }}),merk:merk,steps:[
+  {t:"Hoch- und Tiefpunkte.",a:function(V){ C.ext.forEach(function(e,i){ V.Pt(e.x,e.y,e.max?"HP":"TP","--dy",i*.2,{dy:e.max?-10:22}); }); }},{t:"Steigende Abschnitte grün, fallende rot.",a:function(V){ C.pieces.forEach(function(p,i){ V.F(C.f,p.up?"--rise":"--fall",i*.2,{from:p.x1,to:p.x2}); }); }}]}; }
+PAdd("pa.f.temp","f.mono","M","Ein Tag im Winter",function(){
+  var C=tempC(), P=[], e=pick(C.ext), pc=pick(C.pieces), i=ri(0,C.pieces.length-2), a=C.pieces[i], b=C.pieces[i+1];
+  P.push({s:"Zum Zeitpunkt "+M("t = "+num(e.x))+" hat "+M("T")+" ein lokales "+(e.max?"Maximum":"Minimum")+".",r:1,w:"Davor "+(e.max?"steigt":"fällt")+" die Temperatur, danach "+(e.max?"fällt":"steigt")+" sie."});
+  P.push({s:"Im Intervall "+M(iv(pc.x1,pc.x2))+" wird es durchgehend "+(pc.up?"wärmer":"kälter")+".",r:1,w:M("T")+" ist dort streng monoton "+(pc.up?"steigend":"fallend")+"."});
+  P.push({s:"Die höchste Temperatur im gezeigten Zeitraum beträgt "+num(C.gmax.y)+" °C.",r:1,w:"Höchster Punkt bei "+M("t = "+num(C.gmax.x))+"."});
+  P.push({s:"Im Intervall "+M(iv(a.x1,b.x2))+" wird es durchgehend "+(a.up?"wärmer":"kälter")+".",r:0,w:"Bei "+M("t = "+num(a.x2))+" dreht der Verlauf um."});
+  P.push({s:"Zum Zeitpunkt "+M("t = "+num(e.x))+" hat "+M("T")+" ein lokales "+(e.max?"Minimum":"Maximum")+".",r:0,w:"Dort liegt ein "+(e.max?"Hoch":"Tief")+"punkt."});
+  if(C.gmin.x!==C.gmin.y) P.push({s:"Die tiefste Temperatur beträgt "+num(C.gmin.x)+" °C.",r:0,w:num(C.gmin.x)+" ist der Zeitpunkt, die Temperatur ist "+num(C.gmin.y)+" °C."});
+  P.push({s:M("T")+" hat im gezeigten Zeitraum genau "+(C.ext.length+1)+" lokale Extremstellen.",r:0,w:"Es sind "+C.ext.length+". Randpunkte zählen nicht."});
+  return {fmt:"mc",pick:2,q:"Die Abbildung zeigt die Temperatur "+M("T(t)")+" an einem Wintertag, "+M("t")+" Stunden nach 6 Uhr früh. Kreuze die beiden zutreffenden Aussagen an.",fig:tempFig(C),items:paT(P),
+    tips:["Waagrecht steht die Zeit, senkrecht die Temperatur.","Lokale Extremstellen liegen dort, wo der Verlauf umdreht."],sol:tempViz(C,"Extremstelle: der Zeitpunkt. Extremwert: die Temperatur zu diesem Zeitpunkt.")};
+});
+PAdd("pa.f.scheitel","f.mono","M","Hochpunkt oder Tiefpunkt?",function(){
+  var a=pick([1,2,-1,-2,.5,-.5]), u=nz(-5,5), v; do{ v=nz(-6,6); }while(Math.abs(v)===Math.abs(u));
+  function P(k,x,y){ return M("f")+" hat den "+(k?"Tiefpunkt ":"Hochpunkt ")+PT("",[x,y])+"."; }
+  var up=a>0;
+  return {fmt:"mc",pick:1,q:"Gegeben ist "+M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+paX(u)+"^2 "+paSg(v))+". Kreuze die zutreffende Aussage an.",
+    items:pa1({s:P(up,u,v),w:"Das Quadrat ist nie negativ und wird bei "+M("x = "+fk(u))+" null."},[{s:P(!up,u,v),w:"Vor dem Quadrat steht "+num(a)+": Die Parabel ist nach "+(up?"oben":"unten")+" offen."},{s:P(up,-u,v),w:"Die Klammer wird bei "+M("x = "+fk(u))+" null, nicht bei "+num(-u)+"."},{s:P(up,v,u),w:"Koordinaten vertauscht."},{s:P(!up,-u,v),w:"Vorzeichen in der Klammer und Öffnung falsch gedeutet."}]),
+    tips:["Für welches "+M("x")+" ist die Klammer null?","Positiver Faktor: nach oben offen, also Tiefpunkt."],
+    sol:{merk:"Bei "+M("f(x) = a * (x - u)^2 + v")+" liegt der Extrempunkt bei "+M("(u | v)")+": Tiefpunkt für "+M("a > 0")+", Hochpunkt für "+M("a < 0")+".",steps:[{t:"Klammer null.",m:M("x = "+fk(u))},{t:"Wert.",m:M("f("+fk(u)+") = "+fk(v))}]}};
+});
+PAdd("pa.f.krber","f.kruem","M","Krümmungsbereich markieren",function(){
+  var C=tempC(), k=pick(C.krb.filter(function(k){ return k.x2-k.x1>=2; })), s=k.x1+1;
+  return {fmt:"bereich",q:"Die Abbildung zeigt die Temperatur "+M("T(t)")+" ("+M("t")+" in Stunden). Markiere auf der Zeitachse den größten Bereich, in dem "+M("T")+" "+(k.links?"linksgekrümmt (positiv gekrümmt)":"rechtsgekrümmt (negativ gekrümmt)")+" ist und der den Zeitpunkt "+M("t = "+num(s))+" enthält.",
+    W:560,H:380,xr:[-.5,12.5],yr:[-7,7],xl:"t",yl:"T(t)",snap:1,from:k.x1,to:k.x2,pre:function(P){ P.fn(C.f,"--ink",3,{from:C.a,to:C.b}); },
+    tips:[k.links?"Linksgekrümmt: Der Graph sieht aus wie eine Schüssel.":"Rechtsgekrümmt: Der Graph sieht aus wie ein Hügel.","Der Bereich endet an einer Wendestelle oder am Rand. Wendestellen liegen hier genau in der Mitte zwischen Hoch- und Tiefpunkt."],
+    sol:{viz:tempViz(C,"").viz,merk:"An einer Wendestelle wechselt die Krümmung.",steps:[{t:"Wendestellen.",m:C.wende.map(function(w){ return M("t = "+num(w)); }).join(", "),a:function(V){ C.wende.forEach(function(w,i){ V.Pt(w,C.f(w),"WP","--gold",i*.2); }); }},{t:"Gesuchter Bereich.",m:M(iv(k.x1,k.x2)),a:function(V){ V.F(C.f,"--rise",0,{from:k.x1,to:k.x2}); }}]}};
+},"fu.kruem");
+PAdd("pa.f.krzu","f.kruem","M","Schneller und langsamer",function(){
+  var all=[{key:"a",s:["Ein Zug fährt an: Die Geschwindigkeit nimmt zu, aber immer langsamer.","Ein Kind wächst, aber jedes Jahr um weniger Zentimeter."],o:"streng monoton steigend und rechtsgekrümmt",w:"Es geht hinauf, der Graph wird flacher."},
+    {key:"b",s:["Ein Gerücht verbreitet sich: Die Zahl der Eingeweihten nimmt immer schneller zu.","Ein Schneeball rollt los: Seine Masse nimmt zu, und zwar immer schneller."],o:"streng monoton steigend und linksgekrümmt",w:"Es geht hinauf, der Graph wird steiler."},
+    {key:"c",s:["Ein Tee kühlt ab, zuerst rasch, dann immer langsamer.","Der Druck in einem undichten Reifen sinkt, zuerst rasch, dann immer langsamer."],o:"streng monoton fallend und linksgekrümmt",w:"Es geht hinunter, der Graph wird flacher."},
+    {key:"d",s:["Ein Stein fällt von einer Brücke: Seine Höhe nimmt immer schneller ab.","Ein Akku wird alt: Seine Kapazität nimmt von Jahr zu Jahr stärker ab."],o:"streng monoton fallend und rechtsgekrümmt",w:"Es geht hinunter, der Graph wird steiler."}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:pick(o.s),key:o.key,w:o.w}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Ordne den beiden Vorgängen jeweils die passende Beschreibung der zugehörigen Funktion der Zeit aus A bis D zu.",
+    tips:["Zuerst: Nimmt die Größe zu oder ab?","Dann eine Skizze: Wird der Graph steiler oder flacher?"],sol:{merk:"Linksgekrümmt: wie eine Schüssel. Rechtsgekrümmt: wie ein Hügel.",steps:two.map(function(o){ return o.o[0].toUpperCase()+o.o.slice(1)+": "+o.w; })}});
+},"fu.kruem");
+PAdd("pa.f.quadr","f.eig","X","Steckbrief einer Parabel",function(){
+  var P,a,u,v;
+  do{ a=pick([1,2,-1,-2]); u=nz(-4,4); v=nz(-5,5); var up=a>0, n=a*v<0?2:0;
+    P=[{s:M("f")+" hat genau zwei Nullstellen.",r:n===2,w:n===2?"Der Scheitel liegt "+(v>0?"über":"unter")+" der Achse, die Parabel ist nach "+(up?"oben":"unten")+" offen.":"Der Graph trifft die "+M("x")+"-Achse nie."},
+      {s:M("f")+" ist für "+M("x < "+fk(u))+" streng monoton fallend.",r:up,w:"Bis zum Scheitel "+(up?"fällt":"steigt")+" "+M("f")+"."},{s:"Der größte Funktionswert von "+M("f")+" ist "+num(v)+".",r:!up,w:up?num(v)+" ist der kleinste Wert, nach oben gibt es keine Grenze.":"Höher als der Scheitel geht es nicht."},
+      {s:M("f")+" ist überall linksgekrümmt (positiv gekrümmt).",r:up,w:"Nach "+(up?"oben offen: linksgekrümmt.":"unten offen: rechtsgekrümmt.")},{s:M("f")+" hat an der Stelle "+num(-u)+" eine Extremstelle.",r:false,w:"Die Extremstelle ist "+num(u)+"."},
+      {s:M("f")+" hat eine Wendestelle.",r:false,w:"Eine quadratische Funktion ändert ihre Krümmung nie."},{s:M("f("+fk(u)+") = "+fk(v)),r:true,w:"An dieser Stelle ist die Klammer null."}];
+  }while(!paOK(P));
+  return {fmt:"mc",pick:2,q:"Gegeben ist die Funktion "+M("f(x) = "+(a===1?"":a===-1?"-":a+" * ")+paX(u)+"^2 "+paSg(v))+". Kreuze die beiden zutreffenden Aussagen an.",items:paT(P),
+    tips:["Scheitel ablesen, dann eine Skizze machen.","Positiver Faktor: nach oben offen."],sol:{viz:vPlane([-8,8],[-10,10],{W:440,H:440,sx:2,sy:2,pre:function(Q){ Q.fn(function(x){ return a*(x-u)*(x-u)+v; },"--ink-3",2.6); }}),merk:"Aus "+M("a * (x - u)^2 + v")+" liest man Scheitel, Öffnung und damit alle anderen Eigenschaften ab.",steps:[{t:"Scheitel.",m:PT("S",[u,v]),a:function(V){ V.Pt(u,v,"S","--dy",0); }},"Nach "+(a>0?"oben":"unten")+" offen."]}};
+});
+PAdd("pa.f.linlk","f.eig","M","Vorzeichen und Verlauf",function(){
+  var kp=Math.random()<.5, dp=Math.random()<.5, zp=kp!==dp;
+  var g1=shGap(["steigend","fallend","konstant"],kp?0:1), g2=shGap(["positiv","negativ","gleich 0"],zp?0:1); g1.w="Das Vorzeichen von "+M("k")+" bestimmt die Richtung."; g2.w="Nullstelle: "+M("x = -{d/k}")+"."; 
+  return {fmt:"luecke",q:"Für eine lineare Funktion "+M("f(x) = k * x + d")+" gilt "+M("k "+(kp?">":"<")+" 0")+" und "+M("d "+(dp?">":"<")+" 0")+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Die Funktion "+M("f")+" ist streng monoton ___, und ihre Nullstelle ist ___.",gaps:[g1,g2],
+    tips:["Zeichne irgendeine Gerade mit diesen Vorzeichen.","Wo beginnt sie auf der "+M("y")+"-Achse, und auf welcher Seite trifft sie die "+M("x")+"-Achse?"],sol:{merk:"Nullstelle einer linearen Funktion: "+M("x = -{d/k}")+".",steps:["Der Graph schneidet die "+M("y")+"-Achse "+(dp?"über":"unter")+" dem Ursprung und "+(kp?"steigt":"fällt")+".","Also liegt die Nullstelle "+(zp?"rechts":"links")+" vom Ursprung."]}};
+});
+PAdd("pa.f.umk","f.umk","M","Rückwärts rechnen",function(){
+  var b=pick([{s:"Eine Temperatur "+M("C")+" in Grad Celsius rechnet man mit "+M("F = 1,8 * C + 32")+" in Grad Fahrenheit um.",a:"C",y:"F",k:1.8,d:32,x:[10,15,20,25,30],ua:"°C",uy:"°F",kx:"18",m:"{F - 32/1,8}",r:"(F-32)*10/18"},
+    {s:"Eine Druckerei verlangt für "+M("n")+" Plakate "+M("P = 3 * n + 45")+" Euro.",a:"n",y:"P",k:3,d:45,x:[20,35,40,60],ua:"Plakate",uy:"€",m:"{P - 45/3}",r:"(P-45)/3"},
+    {s:"Ein Stausee hat bei Trockenheit nach "+M("t")+" Tagen den Wasserstand "+M("h = 180 - 4 * t")+" (in cm).",a:"t",y:"h",k:-4,d:180,x:[5,10,15,25],ua:"Tage",uy:"cm",m:"{180 - h/4}",r:"(180-h)/4"}]);
+  var x=pick(b.x), y=r2(b.k*x+b.d);
+  return {fmt:"input",calc:true,q:b.s+" Gib einen Term an, mit dem man umgekehrt "+M(b.a)+" aus "+M(b.y)+" berechnet, und berechne "+M(b.a)+" für "+M(b.y+" = "+fk(y))+".",
+    fields:[{l:M(b.a+" ="),kind:"term",r:b.r,vars:[b.y],show:M(b.m)},{l:"für "+M(b.y+" = "+fk(y))+": "+M(b.a+" ="),r:x,u:b.ua}],
+    tips:["Löse die Gleichung nach "+M(b.a)+" auf.","Zuerst die Zahl ohne Variable auf die andere Seite, dann dividieren."],sol:{merk:"Umkehrfunktion: Gleichung nach der anderen Variablen auflösen.",steps:[{t:"Aufgelöst.",m:M(b.a+" = "+b.m)},{t:"Einsetzen.",m:M(b.a+" = "+x)}]}};
+});
+PAdd("pa.f.umkpt","f.umk","L","Ein Punkt der Umkehrfunktion",function(){
+  var a=nz(-6,6), b; do{ b=nz(-6,6); }while(Math.abs(a)===Math.abs(b));
+  function P(x,y){ return PT("",[x,y]); }
+  return {fmt:"mc",pick:1,q:"Die Funktion "+M("f")+" ist umkehrbar, und "+P(a,b)+" liegt auf ihrem Graphen. Kreuze den Punkt an, der sicher auf dem Graphen der Umkehrfunktion "+M("f^(-1)")+" liegt.",
+    items:pa1({s:P(b,a),w:"Aus "+M("f("+fk(a)+") = "+fk(b))+" folgt "+M("f^(-1)("+fk(b)+") = "+fk(a))+"."},[{s:P(-a,-b),w:"Das ist am Ursprung gespiegelt."},{s:P(a,-b),w:"Das ist an der "+M("x")+"-Achse gespiegelt."},{s:P(-a,b),w:"Das ist an der "+M("y")+"-Achse gespiegelt."},{s:P(-b,-a),w:"Vertauscht, aber zusätzlich mit falschen Vorzeichen."}]),
+    tips:["Die Umkehrfunktion macht aus dem Wert wieder die Stelle.","Koordinaten tauschen."],sol:{merk:"Der Graph der Umkehrfunktion ist an der Geraden "+M("y = x")+" gespiegelt: Die Koordinaten tauschen die Plätze.",steps:[{t:"",m:M("f("+fk(a)+") = "+fk(b))+" ⇒ "+M("f^(-1)("+fk(b)+") = "+fk(a))}]}};
+});
+
+/* ══════════ Linie 2 · Änderungsmaße ══════════ */
+var AMK="Absolut: neu minus alt. Relativ: Änderung durch den alten Wert. Mittlere Änderungsrate: Änderung durch die Länge des Intervalls.";
+PAdd("pa.a.jacke","a.grund","M","Teurer, dann billiger",function(){
+  var c=pick([80,120,150,200,240]), p=pick([10,15,20,25]), q=pick([10,20,25,30]), fa=(1+p/100)*(1-q/100), e=c*fa, rel=(fa-1)*100;
+  if(Math.abs(rel)<.01){ q=30; fa=(1+p/100)*.7; e=c*fa; rel=(fa-1)*100; }
+  return {fmt:"input",calc:true,q:"Eine Jacke kostet "+c+" €. Im Herbst wird sie um "+p+" % teurer, im Winterschlussverkauf wird der neue Preis um "+q+" % gesenkt. Berechne den Endpreis und die gesamte relative Änderung in Prozent (bei einer Abnahme mit Minus).",
+    fields:[{l:"Endpreis:",r:r2(e),tol:.011,u:"€"},{l:"relative Änderung:",r:r2(rel),tol:.011,u:"%"}],tips:["Mit Faktoren rechnen: "+M(fk(1+p/100))+" und "+M(fk(1-q/100))+".","Der zweite Prozentsatz bezieht sich auf den erhöhten Preis."],
+    sol:{merk:"Aufeinanderfolgende Prozentänderungen: Faktoren multiplizieren.",steps:[{t:"Faktor.",m:M(fk(1+p/100)+" * "+fk(1-q/100)+" = "+fk(r4(fa)))},{t:"Preis.",m:M(c+" * "+fk(r4(fa))+" = "+fk(r2(e)))+" €"},{t:"Änderung.",m:M(fk(r4(fa))+" - 1 = "+fk(r4(fa-1)))+", also "+num(r2(rel))+" %"},"Denkfalle: "+p+" % und "+q+" % darf man nicht einfach verrechnen."]}};
+},"am.fakt");
+PAdd("pa.a.fzu","a.grund","L","Zwei Schritte, ein Faktor",function(){
+  var p=pick([5,10,20]), q; do{ q=pick([10,20,30,40]); }while(q===p); var P=p/100,Q=q/100;
+  return zuOf([{s:"Ein Wert steigt zuerst um "+p+" % und dann um "+q+" %.",key:"a",w:M(fk(1+P)+" * "+fk(1+Q))+"."},{s:"Ein Wert steigt zuerst um "+p+" % und sinkt dann um "+q+" %.",key:"b",w:M(fk(1+P)+" * "+fk(1-Q))+"."}],
+    [{key:"a",s:M("w * "+fk(1+P)+" * "+fk(1+Q))},{key:"b",s:M("w * "+fk(1+P)+" * "+fk(1-Q))},{key:"c",s:M("w * (1 + "+fk(P)+" + "+fk(Q)+")")},{key:"d",s:M("w * "+fk(P)+" * "+fk(Q))}],
+    {q:"Ein Anfangswert "+M("w")+" ändert sich in zwei Schritten. Ordne den beiden Beschreibungen jeweils den passenden Term für den Endwert aus A bis D zu.",tips:["Plus "+M("p")+" %: mal "+M("(1 + {p/100})")+".","Der zweite Schritt rechnet mit dem schon geänderten Wert weiter."],sol:{merk:"Prozentsätze werden nicht addiert, ihre Faktoren werden multipliziert.",steps:["Denkfalle: "+M("1 + "+fk(P)+" + "+fk(Q))+" lässt weg, dass sich der zweite Prozentsatz auf den neuen Wert bezieht."]}});
+},"am.fakt");
+PAdd("pa.a.vorher","a.grund","M","Was war es vorher?",function(){
+  var c=pick([40,60,80,120,250,400]), p=pick([10,15,20,25,30]), up=Math.random()<.5, f=up?1+p/100:1-p/100, e=r2(c*f), b=pick(["Ein Fahrradhelm","Ein Paar Kopfhörer","Eine Jahreskarte fürs Museum"]);
+  return {fmt:"input",calc:true,q:b+" kostet "+num(e)+" €, nachdem der Preis um "+p+" % "+(up?"erhöht":"gesenkt")+" wurde. Berechne den ursprünglichen Preis und die absolute Änderung (bei einer Abnahme mit Minus).",
+    fields:[{l:"ursprünglicher Preis:",r:c,tol:.011,u:"€"},{l:"absolute Änderung:",r:r2(e-c),tol:.011,u:"€"}],tips:["Alter Preis mal "+M(fk(f))+" ergibt den neuen.","Also durch "+M(fk(f))+" dividieren."],
+    sol:{merk:"Rückwärts: durch den Faktor dividieren.",steps:[{t:"",m:M("{"+fk(e)+"/"+fk(f)+"} = "+c)+" €"},{t:"Änderung.",m:M(fk(e)+" - "+c+" = "+fk(r2(e-c)))+" €"},"Denkfalle: "+p+" % von "+num(e)+" € wären "+num(r2(e*p/100))+" €. Der Prozentsatz gehört aber zum alten Preis."]}};
+},"am.fakt");
+PAdd("pa.a.see","a.mar","M","Mittlere Änderungsrate aus dem Term",function(){
+  var b=pick([{s:"Ein Rückhaltebecken füllt sich nach einem Gewitter. Das Wasservolumen wird durch {F} beschrieben ({f} in m³, {t} in Stunden).",f:"V",u:"m³ pro Stunde",c:[-2,24,10]},{s:"Eine Modellrakete steigt auf. Ihre Höhe wird durch {F} beschrieben ({f} in m, {t} in Sekunden).",f:"h",u:"m pro Sekunde",c:[-5,40,0]},{s:"Ein Heizkörper wird aufgedreht. Seine Temperatur wird durch {F} beschrieben ({f} in °C, {t} in Minuten).",f:"T",u:"°C pro Minute",c:[-.1,3.5,20]}]);
+  var a=ri(0,2), e=a+pick([2,3,4]), f=pEval(b.c), r=(f(e)-f(a))/(e-a);
+  return {fmt:"input",calc:true,q:b.s.replace("{F}",M(b.f+"(t) = "+polyStr(b.c,"t"))).replace("{f}",M(b.f+"(t)")).replace("{t}",M("t"))+" Berechne die absolute Änderung und die mittlere Änderungsrate im Intervall "+M(iv(a,e))+".",
+    fields:[{l:"absolute Änderung:",r:r4(f(e)-f(a)),tol:.011,u:b.u.split(" ")[0]},{l:"mittlere Änderungsrate:",r:r4(r),tol:.011,u:b.u}],tips:["Zuerst "+M(b.f+"("+a+")")+" und "+M(b.f+"("+e+")")+" berechnen.","Die Differenz durch die Länge des Intervalls dividieren."],
+    sol:{merk:AMK,steps:[{t:"Werte.",m:M(b.f+"("+a+") = "+fk(f(a))+", "+b.f+"("+e+") = "+fk(f(e)))},{t:"Differenz.",m:M(fk(r4(f(e)-f(a))))},{t:"Rate.",m:M("{"+fk(r4(f(e)-f(a)))+"/"+(e-a)+"} = "+fk(r4(r)))}]}};
+},"am.mar");
+PAdd("pa.a.etappe","a.mar","M","Wo geht es am schnellsten?",function(){
+  var T=[0,1,2,4,5,7], S,R,g=0,L=[[0,1],[1,2],[2,3],[3,4],[4,5]];
+  do{ S=[0]; for(var i=1;i<6;i++) S.push(S[i-1]+(T[i]-T[i-1])*pick([12,14,15,16,18,20,22,24])); R=L.map(function(l){ return (S[l[1]]-S[l[0]])/(T[l[1]]-T[l[0]]); }); var m=Math.max.apply(null,R), im=R.indexOf(m), D=L.map(function(l){ return S[l[1]]-S[l[0]]; }), id=D.indexOf(Math.max.apply(null,D)); g++; }while((R.filter(function(v){ return v===m; }).length>1||id===im)&&g<999);
+  return {fmt:"mc",pick:1,calc:true,q:"Bei einer Radtour wird immer wieder der zurückgelegte Weg notiert."+tblHTML(["Zeit in h","Weg in km"],[T,S])+"Kreuze das Intervall an, in dem die mittlere Geschwindigkeit am größten ist.",
+    items:L.map(function(l,i){ return {s:"von "+T[l[0]]+" h bis "+T[l[1]]+" h",r:i===im?1:0,w:num(D[i])+" km in "+(T[l[1]]-T[l[0]])+" h: "+num(R[i])+" km/h."}; }),
+    tips:["Achtung, die Intervalle sind verschieden lang.","Mittlere Geschwindigkeit: Weg durch Zeit in jedem Intervall."],sol:{merk:"Mittlere Geschwindigkeit ist die mittlere Änderungsrate des Wegs.",steps:L.map(function(l,i){ return "["+T[l[0]]+"; "+T[l[1]]+"]: "+num(R[i])+" km/h"; }).concat(["Denkfalle: Der längste Weg gehört zum längeren Intervall, nicht zur größten Geschwindigkeit."])}};
+},"am.mar");
+PAdd("pa.a.fakten","a.mar","X","Zwei Werte, viele Aussagen",function(){
+  var a=ri(0,3), n=pick([4,5]), e=a+n, y1=pick([10,20,40]), r=pick([2,4,6]), y2=y1+n*r, p=n*r/y1*100;
+  var T=[{s:"Die mittlere Änderungsrate von "+M("f")+" in "+M(iv(a,e))+" ist "+r+".",w:M("{"+y2+" - "+y1+"/"+n+"} = "+r)+"."},{s:"Die relative Änderung in "+M(iv(a,e))+" beträgt "+num(r2(p))+" %.",w:M("{"+(y2-y1)+"/"+y1+"} = "+fk(r4(p/100)))+"."},{s:"Die Gerade durch "+PT("",[a,y1])+" und "+PT("",[e,y2])+" hat die Steigung "+r+".",w:"Das ist die Sekante, ihre Steigung ist die mittlere Änderungsrate."}];
+  var F=[{s:M("f")+" ist in "+M(iv(a,e))+" streng monoton steigend.",w:"Zwischen den beiden Stellen könnte "+M("f")+" auch einmal fallen."},{s:"Die mittlere Änderungsrate von "+M("f")+" in "+M(iv(a,e))+" ist "+(n*r)+".",w:"Das ist die absolute Änderung."},{s:"Es gilt sicher "+M("f("+(a+1)+") = "+(y1+r))+".",w:"Das wäre nur bei einer linearen Funktion sicher."},{s:"Die relative Änderung in "+M(iv(a,e))+" beträgt "+num(r2(n*r/y2*100))+" %.",w:"Hier wurde durch den neuen statt durch den alten Wert dividiert."}];
+  return {fmt:"mc",pick:2,calc:true,q:"Von einer Funktion "+M("f")+" kennt man nur "+M("f("+a+") = "+y1)+" und "+M("f("+e+") = "+y2)+". Kreuze die beiden Aussagen an, die sicher zutreffen.",items:pa2(T,F),
+    tips:["Berechne absolute Änderung, relative Änderung und mittlere Änderungsrate.","Über die Werte dazwischen weiß man nichts."],sol:{merk:AMK,steps:[{t:"Absolut.",m:M(y2+" - "+y1+" = "+(y2-y1))},{t:"Rate.",m:M("= "+r)},{t:"Relativ.",m:num(r2(p))+" %"}]}};
+},"am.mar");
+PAdd("pa.a.einheit","a.deut","L","Welche Einheit?",function(){
+  var b=pick([{s:M("V(t)")+" ist das Wasservolumen in einem Tank in Litern nach "+M("t")+" Minuten.",f:"V",r:"Liter pro Minute",x:["Liter","Minuten","Minuten pro Liter","Prozent"]},{s:M("v(t)")+" ist die Geschwindigkeit eines Zugs in m/s nach "+M("t")+" Sekunden.",f:"v",r:"m/s pro Sekunde",x:["m/s","Meter","Sekunden","Prozent"]},{s:M("K(x)")+" sind die Kosten in Euro für "+M("x")+" Kilogramm Kirschen.",f:"K",r:"Euro pro Kilogramm",x:["Euro","Kilogramm","Kilogramm pro Euro","Prozent"]},{s:M("T(h)")+" ist die Lufttemperatur in °C in der Höhe "+M("h")+" (in km).",f:"T",r:"°C pro Kilometer",x:["°C","Kilometer","Kilometer pro °C","Prozent"]}]), a=ri(1,3), e=a+ri(2,5);
+  return {fmt:"mc",pick:1,q:b.s+" Kreuze die Einheit von "+M("{"+b.f+"("+e+") - "+b.f+"("+a+")/"+e+" - "+a+"}")+" an.",items:pa1({s:b.r,w:"Oben die Einheit der Werte, unten die Einheit der Stellen."},b.x.map(function(x){ return {s:x,w:"Zähler und Nenner haben verschiedene Einheiten, es bleibt „… pro …“."}; })),
+    tips:["Welche Einheit hat der Zähler, welche der Nenner?","Dividieren heißt „pro“."],sol:{merk:"Mittlere Änderungsrate: Einheit der Funktionswerte pro Einheit der Stellen.",steps:[b.r[0].toUpperCase()+b.r.slice(1)+"."]}};
+},"am.deut");
+PAdd("pa.a.deutzu","a.deut","M","Quotient oder Differenzenquotient",function(){
+  var b=pick([{s:M("N(t)")+" ist die Zahl der Bienen in einem Stock nach "+M("t")+" Wochen.",f:"N",w:"die Zahl der Bienen",u:"Bienen",z:"Woche",zz:"Wochen"},{s:M("m(t)")+" ist die Masse eines Kalbs in kg nach "+M("t")+" Wochen.",f:"m",w:"die Masse",u:"kg",z:"Woche",zz:"Wochen"}]), n=pick([4,6,8]), k=pick([2,3]);
+  var W=b.w[0].toUpperCase()+b.w.slice(1);
+  return zuOf([{s:M("{"+b.f+"("+n+")/"+b.f+"(0)} = "+k),key:"a",w:"Neuer durch alter Wert: ein Faktor."},{s:M("{"+b.f+"("+n+") - "+b.f+"(0)/"+n+"} = "+k),key:"b",w:"Änderung durch Zeit: eine Rate."}],
+    [{key:"a",s:W+" ist nach "+n+" "+b.zz+" "+k+"-mal so groß wie am Anfang."},{key:"b",s:W+" nimmt in den ersten "+n+" "+b.zz+" im Mittel um "+k+" "+b.u+" pro "+b.z+" zu."},{key:"c",s:W+" nimmt in den ersten "+n+" "+b.zz+" insgesamt um "+k+" "+b.u+" zu."},{key:"d",s:W+" nimmt in den ersten "+n+" "+b.zz+" um "+k+" % zu."}],
+    {q:b.s+" Ordne den beiden Gleichungen jeweils die passende Deutung aus A bis D zu.",tips:["Steht im Zähler eine Differenz oder ein Wert?","Wodurch wird dividiert: durch den alten Wert oder durch die Zeit?"],sol:{merk:AMK,steps:["Quotient der Werte: Änderungsfaktor.","Differenz durch Zeit: mittlere Änderungsrate."]}});
+},"am.deut");
+PAdd("pa.a.lk","a.deut","M","Vorzeichen der Änderungsrate",function(){
+  var i=ri(0,2), sg=["positiv","negativ","gleich 0"][i], g1=shGap(["größer als","kleiner als","gleich groß wie"],i), g2=shGap(["steigt","fällt","ist waagrecht"],i); g1.w="Der Nenner "+M("b - a")+" ist positiv, also entscheidet der Zähler."; g2.w="Die Steigung der Sekante ist die mittlere Änderungsrate.";
+  return {fmt:"luecke",q:"Die mittlere Änderungsrate einer Funktion "+M("f")+" im Intervall "+M("[a; b]")+" ist "+sg+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Dann ist "+M("f(b)")+" ___ "+M("f(a)")+", und die Gerade durch die beiden Randpunkte des Graphen ___.",gaps:[g1,g2],
+    tips:["Schreib die mittlere Änderungsrate als Bruch auf.","Welches Vorzeichen hat der Zähler?"],sol:{merk:"Mittlere Änderungsrate: "+M("{f(b) - f(a)/b - a}")+", die Steigung der Sekante.",steps:["Sie sagt nichts darüber, was zwischen "+M("a")+" und "+M("b")+" passiert."]}};
+},"am.deut");
+
+/* ══════════ Linie 3 · Potenzen ══════════ */
+PAdd("pa.p.regel2","p.regel","M","Welche Umformung stimmt?",function(){
+  var m=ri(3,6), n; do{ n=ri(2,5); }while(n===m||m*n===m+n);
+  var T=[{s:M("a^"+m+" * a^"+n+" = a^"+(m+n)),w:"Hochzahlen addieren."},{s:M("(a^"+m+")^"+n+" = a^"+(m*n)),w:"Hochzahlen multiplizieren."},{s:M("{a^"+m+"/a^"+n+"} = a^("+(m-n)+")"),w:"Hochzahlen subtrahieren."},{s:M("(2 * a)^"+n+" = "+Math.pow(2,n)+" * a^"+n),w:"Jeder Faktor wird potenziert."},{s:M("a^(-"+n+") = {1/a^"+n+"}"),w:"Negative Hochzahl: Kehrwert."}];
+  var F=[{s:M("a^"+m+" * a^"+n+" = a^"+(m*n)),w:"Beim Multiplizieren werden Hochzahlen addiert."},{s:M("a^"+m+" + a^"+n+" = a^"+(m+n)),w:"Für Summen gibt es keine solche Regel."},{s:M("(2 * a)^"+n+" = 2 * a^"+n),w:"Auch die 2 wird potenziert."},{s:M("a^(-"+n+") = -a^"+n),w:"Negative Hochzahl heißt Kehrwert, nicht Minus."},{s:M("(a^"+m+")^"+n+" = a^"+(m+n)),w:"Beim Potenzieren werden Hochzahlen multipliziert."}];
+  return {fmt:"mc",pick:2,q:"Kreuze die beiden Gleichungen an, die für alle reellen Zahlen "+M("a > 0")+" gelten.",items:pa2(T,F),tips:["Schreib die Potenzen als Produkte aus.","Prüf mit "+M("a = 2")+"."],sol:{merk:PO_MERK,steps:["Mit "+M("a = 2")+" lässt sich jede falsche Gleichung widerlegen."]}};
+},"po.regel");
+PAdd("pa.p.hochz","p.regel","M","Fehlende Hochzahlen",function(){
+  var a=ri(2,6), b=nz(-5,5), c=nz(-3,4), p=pick([2,3,-1,-2]), q=ri(2,5), d=nz(-6,6);
+  return {fmt:"input",q:"Schreib als eine einzige Potenz von "+M("x")+" ("+M("x > 0")+") und gib jeweils die Hochzahl an.",
+    fields:[{l:M("{x^"+a+" * x^("+b+")/x^("+c+")} = x^n")+", "+M("n ="),r:a+b-c,w:M(a+" + "+pzq(b)+" - "+pzq(c)+" = "+(a+b-c))+"."},{l:M("(x^("+p+"))^"+q+" * x^("+d+") = x^k")+", "+M("k ="),r:p*q+d,w:M(pzq(p)+" * "+q+" + "+pzq(d)+" = "+(p*q+d))+"."}],
+    tips:["Multiplizieren: Hochzahlen addieren. Dividieren: subtrahieren.","Potenz einer Potenz: Hochzahlen multiplizieren."],sol:{merk:PO_MERK,steps:[{t:"n.",m:M(a+" + "+pzq(b)+" - "+pzq(c)+" = "+(a+b-c))},{t:"k.",m:M(pzq(p)+" * "+q+" + "+pzq(d)+" = "+(p*q+d))}]}};
+},"po.regel");
+function pzq(v){ return v<0?"("+v+")":String(v); }
+PAdd("pa.p.negzu","p.regel","L","Negative Hochzahlen",function(){
+  var n=pick([2,3]), k=pick([2,3,5]), K=Math.pow(k,n);
+  return zuOf([{s:M("("+k+"x)^(-"+n+")"),key:"a",w:"Die ganze Klammer kommt in den Nenner."},{s:M(k+"x^(-"+n+")"),key:"b",w:"Die Hochzahl gehört nur zu "+M("x")+"."}],
+    [{key:"a",s:M("{1/"+K+"x^"+n+"}")},{key:"b",s:M("{"+k+"/x^"+n+"}")},{key:"c",s:M("-"+K+"x^"+n)},{key:"d",s:M("{1/"+k+"x^"+n+"}")}],{q:"Ordne den beiden Termen jeweils den gleichwertigen Term aus A bis D zu ("+M("x > 0")+").",
+     tips:["Negative Hochzahl: Kehrwert.","Worauf bezieht sich die Hochzahl: auf die Klammer oder nur auf "+M("x")+"?"],sol:{merk:PO_MERK,steps:[{t:"",m:M("("+k+"x)^(-"+n+") = {1/("+k+"x)^"+n+"} = {1/"+K+"x^"+n+"}")},{t:"",m:M(k+"x^(-"+n+") = "+k+" * {1/x^"+n+"} = {"+k+"/x^"+n+"}")}]}});
+},"po.regel");
+PAdd("pa.p.wuerfel","p.wurzel","M","Vom Volumen zur Oberfläche",function(){
+  var V=pick([50,100,200,300,500,750]), a=Math.cbrt(V), O=6*a*a;
+  return {fmt:"input",calc:true,q:"Eine würfelförmige Verpackung hat das Volumen "+V+" cm³. Berechne die Kantenlänge und den Oberflächeninhalt (zwei Nachkommastellen).",
+    fields:[{l:"Kantenlänge ≈",r:r2(a),tol:.011,u:"cm",w:M("root(3,"+V+")")+"."},{l:"Oberfläche ≈",r:r2(O),tol:Math.abs(6*r2(a)*r2(a)-O)+.011,u:"cm²",w:M("6 * "+V+"^({2/3})")+"."}],
+    tips:[M("a^3 = "+V)+".","Oberfläche: sechs Quadrate."],sol:{merk:M("root(n,x) = x^({1/n})")+", "+M("root(n,x^m) = x^({m/n})")+".",steps:[{t:"Kante.",m:M("a = "+V+"^({1/3}) ≈ "+fk(r2(a)))},{t:"Oberfläche.",m:M("O = 6 * a^2 = 6 * "+V+"^({2/3}) ≈ "+fk(r2(O)))}]}};
+},"po.wurzel");
+PAdd("pa.p.wurz1","p.wurzel","L","Wurzel mit negativer Hochzahl",function(){
+  var n=pick([3,4,5]), m=pick([2,3,4].filter(function(v){ return v!==n&&gcd(v,n)===1; }));
+  return {fmt:"mc",pick:1,q:"Kreuze den Term an, der für alle "+M("x > 0")+" gleich "+M("{1/root("+n+",x^"+m+")}")+" ist.",
+    items:pa1({s:M("x^(-{"+m+"/"+n+"})"),w:"Wurzel: Nenner der Hochzahl. Kehrwert: Minus."},[{s:M("x^({"+m+"/"+n+"})"),w:"Der Kehrwert fehlt."},{s:M("x^(-{"+n+"/"+m+"})"),w:"Zähler und Nenner vertauscht."},{s:M("x^({"+n+"/"+m+"})"),w:"Zähler und Nenner vertauscht, der Kehrwert fehlt."},{s:M("-x^({"+m+"/"+n+"})"),w:"Kehrwert heißt nicht Minus vor dem Term."}]),
+    tips:["Zuerst die Wurzel als Potenz schreiben.","Dann den Kehrwert."],sol:{merk:M("root(n,x^m) = x^({m/n})")+", "+M("{1/x^k} = x^(-k)")+".",steps:[{t:"",m:M("root("+n+",x^"+m+") = x^({"+m+"/"+n+"})")},{t:"Kehrwert.",m:M("x^(-{"+m+"/"+n+"})")}]}};
+},"po.wurzel");
+PAdd("pa.p.licht","p.sci","M","Unterwegs mit Lichtgeschwindigkeit",function(){
+  var b=pick([{n:"vom Mars zur Erde",a:[2.25,1.2,1.8,3],e:8},{n:"vom Jupiter zur Erde",a:[6.3,7.5,8.1,9],e:8},{n:"vom Saturn zur Erde",a:[1.2,1.35,1.5],e:9}]), a=pick(b.a), d=a*Math.pow(10,b.e), t=d/3e5, ex=Math.floor(Math.log10(t)+1e-9), mt=r4(t/Math.pow(10,ex));
+  return {fmt:"input",calc:true,q:"Ein Funksignal legt pro Sekunde "+M("3 * 10^5")+" km zurück. Der Weg "+b.n+" beträgt an einem bestimmten Tag "+M(fk(a)+" * 10^"+b.e)+" km. Gib die Laufzeit des Signals in Sekunden in Gleitkommadarstellung "+M("m * 10^k")+" mit "+M("1 <= m < 10")+" an.",
+    fields:[{l:M("m ="),r:mt,tol:.0051},{l:M("k ="),r:ex}],tips:["Zeit = Weg : Geschwindigkeit.","Zahlen dividieren, Hochzahlen subtrahieren, dann die Mantisse in den Bereich von 1 bis 10 bringen."],
+    sol:{merk:"Gleitkommadarstellung: eine Zahl zwischen 1 und 10 mal eine Zehnerpotenz.",steps:[{t:"Dividieren.",m:M("{"+fk(a)+" * 10^"+b.e+"/3 * 10^5} = "+fk(r4(a/3))+" * 10^"+(b.e-5))},{t:"Anpassen.",m:M(fk(mt)+" * 10^"+ex)+" Sekunden, das sind "+num(r2(t/60))+" Minuten."}]}};
+},"po.sci");
+PAdd("pa.p.klein","p.sci","L","Winzige Längen",function(){
+  var b=pick(["Ein Virus","Ein Staubkorn","Eine Bakterie","Ein Pollenkorn"]), m=pick([1.2,2.5,3.6,4.8,7.5]), k=ri(3,6), z=(m*Math.pow(10,-k)).toFixed(k+1).replace(".",",");
+  function T(a,e){ return M(fk(a)+" * 10^("+e+")")+" m"; }
+  return {fmt:"mc",pick:1,q:b+" ist "+z+" m groß. Kreuze die richtige Gleitkommadarstellung an.",items:pa1({s:T(m,-k),w:"Das Komma wandert um "+k+" Stellen nach rechts."},[{s:T(m,-(k-1)),w:"Eine Stelle zu wenig gezählt."},{s:T(m,-(k+1)),w:"Eine Stelle zu viel gezählt."},{s:T(m,k),w:"Eine positive Hochzahl ergibt eine große Zahl."},{s:T(m*10,-k),w:"Zehnmal zu groß, außerdem liegt "+num(m*10)+" nicht zwischen 1 und 10."}]),
+    tips:["Wie viele Stellen muss das Komma wandern, bis eine Zahl zwischen 1 und 10 entsteht?","Kleine Zahlen haben eine negative Hochzahl."],sol:{merk:"Komma um "+M("k")+" Stellen nach rechts: Hochzahl "+M("-k")+".",steps:[{t:"",m:z+" = "+M(fk(m)+" * 10^(-"+k+")")}]}};
+},"po.sci");
+PAdd("pa.p.mwf","p.mwf","M","Mittlerer Wachstumsfaktor aus drei Jahren",function(){
+  var p,g; do{ p=[pick([2,4,5,8]),pick([-6,-3,3,6]),pick([7,9,10,12])]; }while(p[0]===p[2]); g=p.map(function(x){ return 1+x/100; }); var pr=g[0]*g[1]*g[2], q=Math.pow(pr,1/3);
+  return {fmt:"input",calc:true,q:"Die Zahl der Mitglieder eines Vereins änderte sich in drei aufeinanderfolgenden Jahren um "+p.map(function(x){ return (x>0?"+":"−")+Math.abs(x)+" %"; }).join(", ")+". Berechne den mittleren jährlichen Wachstumsfaktor (vier Nachkommastellen) und die mittlere jährliche Zunahme in Prozent (zwei Nachkommastellen).",
+    fields:[{l:"Faktor ≈",r:r4(q),tol:.00011},{l:"Zunahme pro Jahr ≈",r:r2((q-1)*100),tol:.011,u:"%"}],tips:["Aus jedem Prozentsatz einen Faktor machen und multiplizieren.","Dann die dritte Wurzel ziehen."],
+    sol:{merk:"Mittlerer Wachstumsfaktor über "+M("n")+" Jahre: "+M("n")+"-te Wurzel aus dem Gesamtfaktor.",steps:[{t:"Gesamtfaktor.",m:M(g.map(fk).join(" * ")+" ≈ "+fk(Math.round(pr*1e5)/1e5))},{t:"Dritte Wurzel.",m:M("≈ "+num(q,4))},"Denkfalle: Der Durchschnitt der Prozentsätze ("+num(r2((p[0]+p[1]+p[2])/3))+" %) ist nicht dasselbe."]}};
+},"po.mwf");
+PAdd("pa.p.mwf2","p.mwf","X","Gesamtwachstum und mittleres Wachstum",function(){
+  var n=pick([5,8,10]), P=pick([40,50,60,80]), G=1+P/100, q=Math.pow(G,1/n);
+  var T=[{s:"Der mittlere jährliche Wachstumsfaktor ist "+M("root("+n+","+fk(G)+")")+".",w:"Er muss "+n+"-mal hintereinander "+M(fk(G))+" ergeben."},{s:"Die mittlere jährliche Zunahme ist kleiner als "+num(P/n)+" %.",w:"Genau etwa "+num(r2((q-1)*100))+" %, weil die Zunahme mitwächst."},{s:"Der Endwert ist das "+num(G)+"-Fache des Anfangswerts.",w:"100 % + "+P+" % = "+(100+P)+" %."}];
+  var F=[{s:"Die mittlere jährliche Zunahme beträgt genau "+num(P/n)+" %.",w:M(fk(1+P/n/100)+"^"+n+" ≈ "+fk(r2(Math.pow(1+P/n/100,n))))+", das wäre zu viel."},{s:"Der mittlere jährliche Wachstumsfaktor ist "+M("{"+fk(G)+"/"+n+"}")+".",w:"Faktoren werden multipliziert, deshalb Wurzel statt Division."},{s:"Nach weiteren "+n+" Jahren mit demselben mittleren Faktor wäre der Wert um "+2*P+" % höher als am Anfang.",w:M(fk(G)+"^2 = "+fk(r4(G*G)))+", also +"+num(r2((G*G-1)*100))+" %."},{s:"Der Wert ist in jedem einzelnen Jahr gleich stark gewachsen.",w:"Der Mittelwert sagt nichts über die einzelnen Jahre."}];
+  return {fmt:"mc",pick:2,calc:true,q:"Die Zahl der Radfahrten in einer Stadt ist in "+n+" Jahren insgesamt um "+P+" % gestiegen. Kreuze die beiden zutreffenden Aussagen an.",items:pa2(T,F),
+    tips:["Gesamtfaktor aufschreiben.","Der mittlere Faktor, "+n+"-mal multipliziert, ergibt den Gesamtfaktor."],sol:{merk:"Mittlerer Wachstumsfaktor: "+M("n")+"-te Wurzel aus dem Gesamtfaktor.",steps:[{t:"",m:M("root("+n+","+fk(G)+") ≈ "+num(q,4))}]}};
+},"po.mwf");
+
+/* ══════════ Linie 4 · Potenz- und Polynomfunktionen ══════════ */
+PAdd("pa.y.skal","y.pot","M","Alles wird größer",function(){
+  var k=pick([2,3,4,1.5]), b=pick(["Ein Modell eines Turms","Eine Kugel aus Schokolade","Ein würfelförmiger Tank"]);
+  return {fmt:"input",calc:true,q:b+" wird in einer größeren Ausführung gebaut: Alle Längen werden mit dem Faktor "+num(k)+" multipliziert. Gib an, mit welchem Faktor sich der Oberflächeninhalt und das Volumen ändern.",
+    fields:[{l:"Oberfläche: Faktor",r:k*k,tol:.0011},{l:"Volumen: Faktor",r:k*k*k,tol:.0011}],tips:["Flächen hängen vom Quadrat der Länge ab.","Volumen hängen von der dritten Potenz ab."],sol:{merk:"Potenzfunktion "+M("f(x) = c * x^n")+": Wird "+M("x")+" mit "+M("k")+" multipliziert, wird der Wert mit "+M("k^n")+" multipliziert.",steps:[{t:"Fläche.",m:M(fk(k)+"^2 = "+fk(k*k))},{t:"Volumen.",m:M(fk(k)+"^3 = "+fk(k*k*k))}]}};
+},"pf.param");
+PAdd("pa.y.quad","y.pot","L","Wo verläuft der Graph?",function(){
+  var c=pick([2,3,.5]), C=fk(c), all=[{key:"a",d:"Der Graph geht durch den Ursprung und liegt sonst nur oberhalb der "+M("x")+"-Achse.",s:M("f(x) = "+C+" * x^2")},{key:"b",d:"Der Graph geht durch den Ursprung und verläuft von links unten nach rechts oben.",s:M("f(x) = "+C+" * x^3")},{key:"c",d:"Der Graph besteht aus zwei Ästen, einer liegt über und einer unter der "+M("x")+"-Achse.",s:M("f(x) = "+C+" * x^(-1)")},{key:"d",d:"Der Graph besteht aus zwei Ästen, beide liegen über der "+M("x")+"-Achse.",s:M("f(x) = "+C+" * x^(-2)")}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.d,key:o.key,w:o.s+"."}; }),all.map(function(o){ return {key:o.key,s:o.s}; }),{q:"Ordne den beiden Beschreibungen jeweils die passende Potenzfunktion aus A bis D zu.",tips:["Negative Hochzahl: "+M("x = 0")+" ist nicht erlaubt, es entstehen zwei Äste.","Gerade oder ungerade Hochzahl: Was passiert mit dem Vorzeichen negativer Zahlen?"],
+    sol:{merk:PF_MERK,steps:two.map(function(o){ return o.s+": "+o.d; })}});
+},"pf.typ");
+PAdd("pa.y.param","y.pot","X","Parameter aus zwei Punkten",function(){
+  var z=pick([2,3,-1]), a=nz(-3,4), b=nz(-5,5), x1=1, x2=2, f=function(x){ return a*Math.pow(x,z)+b; };
+  return {fmt:"input",calc:true,q:"Der Graph der Funktion "+M("f(x) = a * x^("+z+") + b")+" geht durch die Punkte "+PT("P",[x1,f(x1)])+" und "+PT("Q",[x2,f(x2)])+". Berechne "+M("a")+" und "+M("b")+".",fields:[{l:M("a ="),r:a},{l:M("b ="),r:b}],
+    tips:["Beide Punkte einsetzen: zwei Gleichungen.","Subtrahieren, dann fällt "+M("b")+" weg."],sol:{merk:"Zwei Unbekannte, zwei Punkte: Gleichungssystem.",steps:[{t:"P einsetzen.",m:M("a + b = "+fk(f(x1)))},{t:"Q einsetzen.",m:M(fk(Math.pow(2,z))+" * a + b = "+fk(f(x2)))},{t:"Lösung.",m:M("a = "+a+", b = "+b)}]}};
+},"pf.param");
+PAdd("pa.y.wind","y.pot","M","Doppelt so viel Wind",function(){
+  var b=pick([{s:"Die Leistung eines Windrads ist proportional zur dritten Potenz der Windgeschwindigkeit.",x:"die Windgeschwindigkeit",y:"die Leistung",n:3},{s:"Der Bremsweg eines Autos ist proportional zum Quadrat der Geschwindigkeit.",x:"die Geschwindigkeit",y:"der Bremsweg",n:2},{s:"Die Wohnfläche auf einem Plan ist proportional zum Quadrat der Seitenlängen.",x:"jede Seitenlänge",y:"die Fläche",n:2}]), k=pick([2,3]), F=Math.pow(k,b.n), wo=k===2?"verdoppelt":"verdreifacht";
+  var o=[F,k*b.n,k,Math.pow(k,b.n+1),Math.pow(b.n,k),k+b.n,F*2,F+1,F+2].filter(function(v,i,a){ return a.indexOf(v)===i; });
+  return {fmt:"mc",pick:1,q:b.s+" Kreuze an, was passiert, wenn sich "+b.x+" "+wo+".",items:pa1({s:b.y[0].toUpperCase()+b.y.slice(1)+" wird "+F+"-mal so groß.",w:M(k+"^"+b.n+" = "+F)+"."},o.slice(1,5).map(function(v){ return {s:b.y[0].toUpperCase()+b.y.slice(1)+" wird "+v+"-mal so groß.",w:"Richtig ist "+M(k+"^"+b.n+" = "+F)+"."}; })),
+    tips:["Schreib die Funktion auf: "+M("y = c * x^"+b.n)+".","Ersetze "+M("x")+" durch "+M(k+"x")+"."],sol:{merk:"Der Faktor wird mitpotenziert: "+M("c * (k * x)^n = k^n * c * x^n")+".",steps:[{t:"",m:M("("+k+"x)^"+b.n+" = "+F+" * x^"+b.n)}]}};
+},"pf.param");
+function paPoly(){ var r,a,f,mx,g=0; do{ r=sample([-4,-3,-2,-1,0,1,2,3,4],3).sort(function(x,y){ return x-y; }); f=fromRoots(1,r); mx=0; for(var x=r[0];x<=r[2];x+=.1) mx=Math.max(mx,Math.abs(f(x))); g++; }while((r.map(function(v){ return -v; }).sort(function(x,y){ return x-y; }).join()===r.join()||mx<2||mx>24)&&g<999);
+  a=pick([1,-1])*(mx>12?.25:mx>5?.5:1); return {r:r,a:a,f:fromRoots(a,r)}; }
+function pyFig(p){ return gfig(480,380,[-5.5,5.5],[-6.5,6.5],"x","f(x)",1,1,function(P){ P.fn(p.f,"--dx",3); p.r.forEach(function(r){ P.pt(r,0,"--dx","",{r:4.5}); }); }); }
+PAdd("pa.y.term","y.poly","M","Welcher Term gehört zum Graphen?",function(){
+  var p=paPoly(), r=p.r, a=p.a; function T(a,r){ return M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+r.map(paX).join(" * ")); }
+  var n=r.map(function(v){ return -v; }), c=[{s:T(-a,r),w:"Falsches Vorzeichen: Der Graph käme von der anderen Seite."},{s:T(a,n),w:"Nullstellen mit falschem Vorzeichen."},{s:T(-a,n),w:"Nullstellen und Vorzeichen falsch."},{s:T(a,[r[0],r[2]]),w:"Grad 2, die Nullstelle "+num(r[1])+" fehlt."}];
+  return {fmt:"mc",pick:1,q:"Die Abbildung zeigt den Graphen einer Polynomfunktion "+M("f")+" mit ganzzahligen Nullstellen. Kreuze den passenden Funktionsterm an.",fig:pyFig(p),items:pa1({s:T(a,r),w:"Nullstellen "+r.map(function(v){ return num(v); }).join(", ")+", der Graph "+(a>0?"steigt":"fällt")+" rechts außen."},c),
+    tips:["Nullstellen ablesen: Zur Nullstelle "+M("r")+" gehört der Faktor "+M("(x - r)")+".","Positives Vorzeichen bei Grad 3: Der Graph kommt von links unten."],sol:{merk:"Produktform: Jede Nullstelle "+M("r")+" liefert einen Faktor "+M("(x - r)")+". Das Vorzeichen davor bestimmt die Richtung.",steps:[{t:"Nullstellen.",m:r.map(function(v){ return M(fk(v)); }).join(", ")},{t:"Term.",m:T(a,r)}]}};
+},"py.grad");
+PAdd("pa.y.fakten","y.poly","X","Grad und Anzahlen",function(){
+  var p=paPoly(), up=p.a>0;
+  var P=[{s:"Der Grad von "+M("f")+" ist mindestens 3.",r:1,w:"Drei Nullstellen verlangen mindestens Grad 3."},{s:M("f")+" hat im gezeigten Bereich genau eine Wendestelle.",r:1,w:"Die Krümmung wechselt einmal, zwischen Hoch- und Tiefpunkt."},{s:M("f")+" hat im gezeigten Bereich genau zwei lokale Extremstellen.",r:1,w:"Ein Hoch- und ein Tiefpunkt."},{s:"Rechts von der größten Nullstelle sind die gezeigten Funktionswerte "+(up?"positiv":"negativ")+".",r:1,w:"Dort liegt der Graph "+(up?"über":"unter")+" der Achse."},
+    {s:M("f")+" kann eine Polynomfunktion vom Grad 2 sein.",r:0,w:"Grad 2 hat höchstens zwei Nullstellen."},{s:M("f")+" hat im gezeigten Bereich genau drei lokale Extremstellen.",r:0,w:"Drei sind die Nullstellen, Extremstellen gibt es zwei."},{s:M("f(0) = "+fk(r2(p.f(0)+1))),r:0,w:"Abgelesen: "+M("f(0) = "+fk(r2(p.f(0))))+"."},{s:M("f")+" ist im Intervall "+M(iv(p.r[0],p.r[2]))+" monoton.",r:0,w:"Dazwischen dreht der Graph zweimal um."}];
+  return {fmt:"mc",pick:2,q:"Die Abbildung zeigt den Graphen einer Polynomfunktion "+M("f")+". Alle Nullstellen im gezeigten Bereich sind markiert. Kreuze die beiden zutreffenden Aussagen an.",fig:pyFig(p),items:paT(P),
+    tips:["Zähl Nullstellen, Hoch- und Tiefpunkte.","Grad "+M("n")+": höchstens "+M("n")+" Nullstellen und "+M("n - 1")+" Extremstellen."],sol:{merk:PY_MERK,steps:["3 Nullstellen, 2 Extremstellen, 1 Wendestelle."]}};
+},"py.grad");
+PAdd("pa.y.bed","y.poly","M","Streckfaktor bestimmen",function(){
+  var r,a,x0,g=0; do{ r=sample([-4,-3,-2,-1,1,2,3,4],3); a=pick([.5,2,-1,-2,-.5]); g++; }while(r[0]+r[1]===0||r[0]+r[2]===0||r[1]+r[2]===0); r.sort(function(x,y){ return x-y; }); x0=0; var y=fromRoots(a,r)(0), pr=fromRoots(1,r)(0);
+  return {fmt:"input",calc:true,q:"Eine Polynomfunktion dritten Grades hat die Nullstellen "+r.map(function(v){ return M(fk(v)); }).join(", ")+" und geht durch den Punkt "+PT("P",[0,y])+". Sie hat die Form "+M("f(x) = a * "+r.map(paX).join(" * "))+". Berechne "+M("a")+" und "+M("f(5)")+".",
+    fields:[{l:M("a ="),r:a},{l:M("f(5) ="),r:fromRoots(a,r)(5),tol:.011}],tips:["Den Punkt einsetzen: "+M("f(0) = "+fk(y))+".","Die drei Klammern bei "+M("x = 0")+" ausrechnen."],sol:{merk:"Nullstellen legen die Funktion bis auf den Faktor "+M("a")+" fest. Ein weiterer Punkt liefert "+M("a")+".",steps:[{t:"",m:M("a * ("+fk(pr)+") = "+fk(y))+" ⇒ "+M("a = "+fk(a))},{t:"",m:M("f(5) = "+fk(fromRoots(a,r)(5)))}]}};
+},"py.grad");
+PAdd("pa.y.lk","y.poly","L","Höchstzahlen",function(){
+  var n=pick([3,4,5]), g1=shGap([String(n-1),String(n),String(n+1)],1), g2=shGap([String(n-2),String(n-1),String(n)],1); g1.w="Höchstens so viele wie der Grad."; g2.w="Höchstens eine weniger als der Grad.";
+  return {fmt:"luecke",q:"Gegeben ist eine Polynomfunktion "+M("f")+" vom Grad "+n+". Ergänze den Satz so, dass eine richtige Aussage mit der jeweils kleinstmöglichen Zahl entsteht.",satz:M("f")+" hat höchstens ___ Nullstellen und höchstens ___ lokale Extremstellen.",gaps:[g1,g2],tips:["Denk an eine Parabel: Grad 2, höchstens zwei Nullstellen, eine Extremstelle.","Mit jedem Grad kommt höchstens eine dazu."],sol:{merk:PY_MERK,steps:["Grad "+n+": höchstens "+n+" Nullstellen, "+(n-1)+" Extremstellen, "+(n-2)+" Wendestellen."]}};
+},"py.grad");
+function bahn(){ var C,g=0; do{ C=shiftC(rCurve(),6,8); g++; }while(g<500&&(!bergOK(C)||C.ext.length<2)); return C; }
+function baFig(C){ return gfig(580,360,[-.5,12.5],[0,15],"x in 10 m","h in m",1,2,function(P){ P.fn(C.f,"--dx",3,{from:C.a,to:C.b}); }); }
+PAdd("pa.y.bahn","y.berg","M","Die Achterbahn",function(){
+  var C=bahn(), e=pick(C.ext), q=pick(C.pieces), mx=C.ext.filter(function(x){ return x.max; }).length, i=ri(0,C.pieces.length-2), a=C.pieces[i], b=C.pieces[i+1], inn=C.ext.some(function(x){ return x.x===C.gmax.x; });
+  var P=[{s:"Von "+M("x = "+q.x1)+" bis "+M("x = "+q.x2)+" geht es durchgehend "+(q.up?"bergauf":"bergab")+".",r:1,w:M("h")+" ist dort streng monoton "+(q.up?"steigend":"fallend")+"."},{s:"Der höchste Punkt der gezeigten Strecke liegt "+num(C.gmax.y)+" m hoch.",r:1,w:"Bei "+M("x = "+num(C.gmax.x))+"."},{s:"Bei "+M("x = "+e.x)+" liegt ein lokaler "+(e.max?"Hoch":"Tief")+"punkt.",r:1,w:"Dort dreht die Strecke um."},
+    {s:"Der höchste Punkt der gezeigten Strecke liegt "+(inn?"am Rand.":"im Inneren der Strecke."),r:0,w:"Er liegt bei "+M("x = "+num(C.gmax.x))+"."},{s:"Von "+M("x = "+a.x1)+" bis "+M("x = "+b.x2)+" geht es durchgehend "+(a.up?"bergauf":"bergab")+".",r:0,w:"Bei "+M("x = "+a.x2)+" dreht die Strecke um."},{s:"Die Strecke hat im Inneren genau "+(mx+1)+" Hochpunkte.",r:0,w:"Es "+(mx===1?"ist einer":"sind "+mx)+"."},{s:"Bei "+M("x = "+e.x)+" liegt eine Wendestelle.",r:0,w:"Dort liegt ein "+(e.max?"Hoch":"Tief")+"punkt, die Krümmung bleibt gleich."}];
+  return {fmt:"mc",pick:2,q:"Die Abbildung zeigt einen Abschnitt einer Achterbahn: "+M("h(x)")+" ist die Höhe in Metern, "+M("x")+" die waagrechte Entfernung in 10 m. Kreuze die beiden zutreffenden Aussagen an.",fig:baFig(C),items:paT(P),
+    tips:["Hoch- und Tiefpunkte zuerst markieren.","Der höchste Punkt kann auch am Rand liegen."],sol:{merk:"Lokal: höher als die Umgebung. Global: am höchsten von allen, der Rand zählt mit.",steps:["Umkehrpunkte: "+C.ext.map(function(x){ return M("x = "+x.x); }).join(", ")+"."]}};
+},"py.berg");
+PAdd("pa.y.pkt","y.berg","M","Tiefpunkte und Hochpunkte setzen",function(){
+  var C=bahn(), mx=C.ext.filter(function(e){ return e.max; }), mn=C.ext.filter(function(e){ return e.min; }), w=mx.length&&(Math.random()<.5||!mn.length), S=(w?mx:mn).map(function(e){ return e.x; });
+  return {fmt:"graphpt",q:"Die Abbildung zeigt einen Abschnitt einer Achterbahn (Höhe in m, "+M("x")+" in 10 m). Setz auf den Graphen einen Punkt an jede lokale "+(w?"Maximum":"Minimum")+"stelle.",W:580,H:360,xr:[-.5,12.5],yr:[0,15],sy:2,xl:"x",yl:"h",snap:1,xs:S,fx:C.f,pre:function(P){ P.fn(C.f,"--ink",3,{from:C.a,to:C.b}); },
+    miss:"Richtig wäre: "+S.map(function(x){ return M("x = "+x); }).join(" und ")+".",tips:["Gesucht sind Stellen im Inneren, nicht am Rand.",w?"Davor bergauf, danach bergab.":"Davor bergab, danach bergauf."],sol:{merk:"Lokale "+(w?"Maximum":"Minimum")+"stelle: Der Graph wechselt von "+(w?"steigend zu fallend":"fallend zu steigend")+".",steps:["Stellen: "+S.map(function(x){ return M("x = "+x); }).join(", ")+"."]}};
+},"py.berg");
+PAdd("pa.y.krzu","y.berg","L","Berg, Tal und Kurve",function(){
+  var all=[{key:"a",s:"Vor der Stelle geht es bergauf, danach bergab.",o:"lokale Maximumstelle"},{key:"b",s:"Vor der Stelle geht es bergab, danach bergauf.",o:"lokale Minimumstelle"},{key:"c",s:"An der Stelle wechselt die Krümmung von rechtsgekrümmt zu linksgekrümmt.",o:"Wendestelle"},{key:"d",s:"An der Stelle ist die Höhe gleich 0.",o:"Nullstelle"}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.s,key:o.key,w:o.o+"."}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Eine Funktion beschreibt die Höhe einer Straße. Ordne den beiden Beschreibungen einer Stelle jeweils den passenden Begriff aus A bis D zu.",tips:["Richtung, Krümmung oder Höhe: Was ändert sich?","Mach eine kleine Skizze."],sol:{merk:"Monotoniewechsel: Extremstelle. Krümmungswechsel: Wendestelle.",steps:two.map(function(o){ return o.o[0].toUpperCase()+o.o.slice(1)+": "+o.s; })}});
+},"py.berg");
+})();
+
+/* ══════════ Probeschularbeit · eigene Aufgaben · Linie 9 und 10 (Daten und Zufall, Sinus und Cosinus) ══════════ */
+(function(){
+/* ══════════ Linie 9 ══════════ */
+PAdd("pa.d.sektor","d.daten","L","Vom Winkel zur Anzahl",function(){
+  var N=pick([72,90,120,180,240]), k=ri(2,8), w=k*15, n; while((N*w)%360){ k=ri(2,8); w=k*15; } n=N*w/360;
+  return {fmt:"input",calc:true,q:"In einem Kreisdiagramm zu einer Umfrage mit "+N+" Personen hat der Sektor „"+pick(["Schifahren","Schwimmen","Lesen","Gaming"])+"“ einen Winkel von "+w+"°. Berechne, wie viele Personen das sind und welchem Prozentsatz das entspricht (zwei Nachkommastellen).",
+    fields:[{l:"Personen:",r:n},{l:"Anteil:",r:r2(w/3.6),tol:.011,u:"%"}],tips:["360° entsprechen allen "+N+" Personen.","Anteil: Winkel durch 360°."],sol:{merk:"Anteil = Winkel : 360°.",steps:[{t:"Anteil.",m:M("{"+w+"/360} ≈ "+fk(r4(w/360)))},{t:"Personen.",m:M(N+" * {"+w+"/360} = "+n)}]}};
+},"z.kreis");
+PAdd("pa.d.diagr","d.daten","L","Das passende Diagramm",function(){
+  var all=[{key:"a",o:"Liniendiagramm",s:["der Verlauf der Temperatur über 24 Stunden","der Kurs einer Aktie über ein Jahr"]},{key:"b",o:"Kreisdiagramm",s:["die Anteile der einzelnen Energieträger an der gesamten Stromerzeugung","die Aufteilung eines Monatsbudgets auf Miete, Essen und Freizeit"]},{key:"c",o:"Boxplot",s:["Minimum, Quartile, Median und Maximum einer Datenliste","in welchem Bereich die mittleren 50 % der Laufzeiten liegen"]},{key:"d",o:"Histogramm",s:["wie viele Personen in die Größenklassen 150–160 cm, 160–170 cm und 170–180 cm fallen","wie sich gemessene Reaktionszeiten auf gleich breite Zeitklassen verteilen"]}], two=sample(all,2);
+  return zuOf(two.map(function(o){ var s=pick(o.s); return {s:s[0].toUpperCase()+s.slice(1),key:o.key,w:o.o+"."}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Ordne den beiden Darstellungszielen jeweils das am besten geeignete Diagramm aus A bis D zu.",tips:["Zeitverlauf, Anteile am Ganzen, Klassen oder Kennzahlen?","Ein Kreis zeigt Teile eines Ganzen."],sol:{merk:"Verlauf: Linie. Anteile eines Ganzen: Kreis. Klassen: Histogramm. Quartile: Boxplot.",steps:two.map(function(o){ return o.o+"."; })}});
+},"z.kreis");
+PAdd("pa.d.achse","d.daten","M","Balken mit Tücken",function(){
+  var a=pick([90,92,94]), A=a+2, k=pick([3,4]), B=a+2*k, hi=a+10, p=(B-A)/A*100, X=pick(["Bäckerei","Pizzeria","Gärtnerei"]);
+  var T=[{s:X+" B hat um etwa "+num(r2(p))+" % mehr Punkte als "+X+" A.",w:M("{"+(B-A)+"/"+A+"} ≈ "+fk(r4(p/100)))+"."},{s:"Der Balken von B ist "+k+"-mal so hoch gezeichnet wie der von A.",w:"Ab "+a+" gezeichnet: "+(B-a)+" gegen "+(A-a)+"."},{s:"Würde die Achse bei 0 beginnen, wären die Balken fast gleich hoch.",w:A+" und "+B+" unterscheiden sich nur wenig."}];
+  var F=[{s:X+" B hat "+k+"-mal so viele Punkte wie "+X+" A.",w:"Nur die Balken wirken so. Es sind "+B+" gegen "+A+" Punkte."},{s:X+" B hat um "+(k-1)*100+" % mehr Punkte als "+X+" A.",w:"So wirken nur die Balken. Es sind etwa "+num(r2(p))+" %."},{s:"Die abgelesenen Werte im Diagramm sind falsch.",w:"Die Werte stimmen, nur die Achse beginnt nicht bei 0."},{s:X+" A hat weniger als halb so viele Punkte wie "+X+" B.",w:"Die Hälfte von "+B+" ist "+B/2+"."}];
+  return {fmt:"mc",pick:2,calc:true,q:"In einer Kundenumfrage erreicht "+X+" A "+A+" Punkte und "+X+" B "+B+" Punkte. "+X+" B wirbt mit dieser Abbildung. Kreuze die beiden zutreffenden Aussagen an.",
+    fig:function(){ var P=plane(420,300,[0,10],[a,hi],{pb:40}); for(var y=a;y<=hi;y+=2){ P.seg(0,y,10,y,"--grid",1); P.label(0,y,String(y),"--ink-3",{dx:-8,dy:5,anchor:"end",fs:13}); } [[2,A,"A"],[6,B,"B"]].forEach(function(o){ for(var i=0;i<=40;i++) P.seg(o[0]+i*.05,a,o[0]+i*.05,o[1],o[2]==="A"?"--ink-3":"--dx",5); P.label(o[0]+1,a,X+" "+o[2],"--ink",{anchor:"middle",dy:24,fs:14}); }); return figOf(P); },items:pa2(T,F),
+    tips:["Schau, bei welchem Wert die senkrechte Achse beginnt.","Vergleiche die Zahlen, nicht die Balken."],sol:{merk:"Beginnt die Achse nicht bei 0, wirken Unterschiede größer, als sie sind.",steps:["Achse ab "+a+", Werte "+A+" und "+B+"."]}};
+},"z.kreis");
+PAdd("pa.d.fehlt","d.kenn","M","Der fehlende Wert",function(){
+  var n=pick([5,6]), a,x,m,S,g=0; do{ a=[]; for(var i=0;i<n-1;i++) a.push(ri(8,24)); m=ri(12,20); x=m*n-a.reduce(function(s,v){ return s+v; },0); g++; }while((x<5||x>28)&&g<999); S=a.reduce(function(s,v){ return s+v; },0);
+  return {fmt:"input",calc:true,q:"Bei "+n+" Tests hat Anna im Mittel "+m+" Punkte erreicht. "+(n-1)+" Ergebnisse kennt sie noch: "+zList(a)+". Berechne das fehlende Ergebnis und den Median aller "+n+" Ergebnisse.",fields:[{l:"fehlendes Ergebnis:",r:x,u:"Punkte"},{l:"Median:",r:zMed(a.concat([x])),tol:.011,u:"Punkte"}],
+    tips:["Mittelwert mal Anzahl ergibt die Summe.","Für den Median alle Werte der Größe nach ordnen."],sol:{merk:Z_MERK_MITTE,steps:[{t:"Summe.",m:M(n+" * "+m+" = "+n*m)},{t:"Fehlt.",m:M(n*m+" - "+S+" = "+x)},{t:"Geordnet.",m:zList(zSort(a.concat([x])))+", Median "+num(zMed(a.concat([x])))}]}};
+},"z.mw");
+PAdd("pa.d.tipp","d.kenn","M","Ein Tippfehler in der Liste",function(){
+  var a=[],i,g=0; do{ a=[]; for(i=0;i<9;i++) a.push(ri(41,69)); a=zSort(a); g++; }while((a[8]<60||a[8]===a[7]||a[8]%11===0)&&g<999); var x=a[8], y=x*10;
+  return {fmt:"mc",pick:1,q:"Neun Jugendliche haben ihre Lernzeit an einem Tag notiert (in Minuten, schon geordnet): "+zList(a)+". Beim Abtippen wird aus dem letzten Wert "+x+" irrtümlich "+y+". Kreuze die zutreffende Aussage an.",
+    items:pa1({s:"Der Mittelwert steigt, der Median bleibt gleich.",w:"Der größte Wert bleibt der größte, die Mitte der Liste ändert sich nicht."},[{s:"Mittelwert und Median steigen.",w:"Der mittlere Wert "+a[4]+" bleibt in der Mitte."},{s:"Der Median steigt, der Mittelwert bleibt gleich.",w:"Umgekehrt: Die Summe wird größer."},{s:"Mittelwert und Median bleiben gleich.",w:"Die Summe wird um "+(y-x)+" größer."},{s:"Die Spannweite bleibt gleich.",w:"Das Maximum wird größer, also auch die Spannweite."}]),
+    tips:["Welche Kennzahl benutzt alle Werte, welche nur die Mitte?","Bleibt der falsche Wert der größte?"],sol:{merk:Z_MERK_MITTE,steps:["Mittelwert vorher "+num(r2(zMean(a)))+", nachher "+num(r2(zMean(a)+(y-x)/9))+". Median in beiden Fällen "+a[4]+"."]}};
+},"z.ausr");
+PAdd("pa.d.hauf","d.kenn","M","Kennzahlen aus einer Häufigkeitstabelle",function(){
+  var h=[ri(2,5),ri(5,9),ri(4,8),ri(1,4),ri(0,2)], N=h.reduce(function(s,v){ return s+v; },0), L=[]; h.forEach(function(v,i){ for(var j=0;j<v;j++) L.push(i); }); var m=zMean(L);
+  return {fmt:"input",calc:true,q:"Eine Klasse wurde nach der Anzahl der Haustiere gefragt."+tblHTML(["Haustiere","Personen"],[[0,1,2,3,4],h])+"Berechne den Mittelwert (zwei Nachkommastellen) und den Median der Anzahl der Haustiere.",fields:[{l:"Mittelwert ≈",r:r2(m),tol:.011},{l:"Median:",r:zMed(L),tol:.011}],
+    tips:["Jeder Wert zählt so oft, wie er vorkommt.","Für den Median die "+N+" Antworten geordnet vorstellen und die Mitte suchen."],sol:{merk:"Mittelwert aus einer Tabelle: Werte mal Häufigkeiten addieren, durch die Gesamtzahl dividieren.",steps:[{t:"Summe.",m:M(h.map(function(v,i){ return i+" * "+v; }).join(" + ")+" = "+L.reduce(function(s,v){ return s+v; },0))},{t:"Mittelwert.",m:M("≈ "+fk(r2(m)))},{t:"Median.",m:num(zMed(L))},"Denkfalle: Durch "+N+" Personen dividieren, nicht durch 5 Spalten."]}};
+},"z.gew");
+PAdd("pa.d.boxzu","d.streu","M","Zahlen aus dem Boxplot",function(){
+  var q; do{ q=zQ(); }while(!distinct([q.q3-q.q1,q.max-q.min,q.q2,q.q3,q.q1])); 
+  var all=[{key:"a",s:"der Quartilsabstand",v:q.q3-q.q1,w:M("q_3 - q_1")+"."},{key:"b",s:"die Spannweite",v:q.max-q.min,w:"Maximum minus Minimum."},{key:"c",s:"der Wert, der die geordneten Daten in zwei gleich große Hälften teilt",v:q.q2,w:"Median."},{key:"d",s:"die kleinste Zahl der Box, höchstens ein Viertel der Daten liegt darunter",v:q.q1,w:"Unteres Quartil."}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.s[0].toUpperCase()+o.s.slice(1),key:o.key,w:o.w}; }),all.map(function(o){ return {key:o.key,s:num(o.v)+" Minuten"}; }),{q:"Der Boxplot zeigt, wie viele Minuten Jugendliche pro Tag Sport treiben. Ordne den beiden Beschreibungen jeweils den passenden Wert aus A bis D zu.",fig:function(){ return zBoxFig(q,[0,50],5,"Minuten"); },tips:["Zuerst alle fünf Kennzahlen ablesen.","Abstände sind Differenzen."],
+    sol:{merk:Z_MERK_BOX,steps:["Abgelesen: "+[q.min,q.q1,q.q2,q.q3,q.max].join(", ")+"."]}});
+},"z.box");
+PAdd("pa.d.quart","d.streu","M","Quartile bestimmen",function(){
+  var n=pick([8,12]), a=zSort(zData(n,12,48)), q=zQuart(a), b=shuffle(a), t=pick(["die Wartezeiten beim Arzt (in Minuten)","die Seitenzahlen von Referaten","die Punkte bei einem Geschicklichkeitsspiel"]);
+  return {fmt:"input",calc:true,q:"Notiert wurden "+t+": "+zList(b)+". Bestimme das untere Quartil, den Median und das obere Quartil.",fields:[{l:M("q_1 ="),r:q.q1,tol:.011},{l:"Median =",r:q.q2,tol:.011},{l:M("q_3 ="),r:q.q3,tol:.011}],
+    tips:["Zuerst der Größe nach ordnen.","Die geordnete Liste halbieren. Die Quartile sind die Mediane der beiden Hälften."],sol:{merk:Z_MERK_BOX,steps:[{t:"Geordnet.",m:zList(a)},{t:"Untere Hälfte.",m:zList(a.slice(0,n/2))+": "+num(q.q1)},{t:"Obere Hälfte.",m:zList(a.slice(n/2))+": "+num(q.q3)},{t:"Median.",m:num(q.q2)}]}};
+},"z.spann");
+PAdd("pa.d.masch","d.streu","X","Gleicher Mittelwert, andere Streuung",function(){
+  var m=pick([250,500,750]), e=pick([1,2]), f=e*pick([3,4]), A=[m-e,m-e,m,m,m+e,m+e], B=[m-f,m-e,m,m,m+e,m+f];
+  var T=[{s:"Beide Maschinen haben denselben Mittelwert.",w:"Die Abweichungen nach oben und unten gleichen sich aus."},{s:"Die Standardabweichung ist bei Maschine B größer.",w:"Etwa "+num(r2(zSd(B)))+" g gegen "+num(r2(zSd(A)))+" g."},{s:"Die Mediane der beiden Listen sind gleich.",w:"Beide Male "+m+" g."},{s:"Die Spannweite ist bei Maschine B "+f/e+"-mal so groß wie bei Maschine A.",w:2*f+" g gegen "+2*e+" g."}];
+  var F=[{s:"Maschine A füllt im Mittel weniger ein.",w:"Beide Mittelwerte sind "+m+" g."},{s:"Die Standardabweichung ist bei beiden gleich, weil die Mittelwerte gleich sind.",w:"Die Standardabweichung misst die Streuung, nicht die Lage."},{s:"Die Standardabweichung von Maschine A ist 0.",w:"Dann müssten alle Werte gleich sein."},{s:"Maschine B arbeitet gleichmäßiger.",w:"Ihre Werte liegen weiter auseinander."}];
+  return {fmt:"mc",pick:2,calc:true,q:"Zwei Maschinen sollen Packungen mit "+m+" g füllen. Bei je sechs Kontrollen wurden gemessen:"+tblHTML(["Maschine A (in g)","Maschine B (in g)"],[A,B])+"Kreuze die beiden zutreffenden Aussagen an.",items:pa2(T,F),
+    tips:["Schau zuerst auf die Abweichungen von "+m+" g.","Streuung: Wie weit liegen die Werte vom Mittelwert weg?"],sol:{merk:"Mittelwert und Median beschreiben die Lage, Spannweite und Standardabweichung die Streuung.",steps:["Standardabweichung A ≈ "+num(r2(zSd(A)))+" g, B ≈ "+num(r2(zSd(B)))+" g."]}};
+},"z.sd");
+PAdd("pa.d.karten","d.lap","M","Eine Karte ziehen",function(){
+  var b=pick([{q:"ein Ass oder eine Herzkarte",g:11,w:"4 Asse und 8 Herzkarten, das Herz-Ass zählt nur einmal."},{q:"ein König oder eine Dame",g:8,w:"4 Könige und 4 Damen."},{q:"eine Herzkarte, aber kein Ass",g:7,w:"8 Herzkarten ohne das Herz-Ass."},{q:"weder ein Ass noch ein König",g:24,w:"32 minus 8."}]);
+  return {fmt:"input",calc:true,q:"Ein Kartenspiel hat 32 Karten: vier Farben (Herz, Karo, Pik, Kreuz) zu je acht Karten (7, 8, 9, 10, Bub, Dame, König, Ass). Eine Karte wird zufällig gezogen. Gib an, wie viele Karten für „"+b.q+"“ günstig sind, und berechne die Wahrscheinlichkeit (vier Nachkommastellen).",
+    fields:[{l:"günstige Karten:",r:b.g,w:b.w},{l:"P =",r:r4(b.g/32),tol:.00051}],tips:["Zähl die günstigen Karten einzeln ab.","Passt eine Karte zu beiden Bedingungen, darf sie nur einmal gezählt werden."],sol:{merk:Z_MERK_LAP,steps:[{t:"Günstig.",m:b.w},{t:"",m:M("{"+b.g+"/32} ≈ "+fk(r4(b.g/32)))}]}};
+},"z.lap");
+PAdd("pa.d.pasch","d.lap","M","Zwei Würfel",function(){
+  var E=[{s:"beide Würfel dieselbe Zahl zeigen",g:6},{s:"die Augensumme höchstens 4 ist",g:6},{s:"die Augensumme mindestens 10 ist",g:6},{s:"mindestens ein Würfel eine 6 zeigt",g:11},{s:"das Produkt der Augenzahlen ungerade ist",g:9},{s:"kein Würfel eine 6 zeigt",g:25}], e=pick(E), o=sample([1,2,3,4,5,6,8,9,10,11,12,18,25].filter(function(v){ return v!==e.g; }),4);
+  return {fmt:"mc",pick:1,q:"Zwei faire Würfel werden geworfen. Kreuze die Wahrscheinlichkeit dafür an, dass "+e.s+".",items:pa1({s:M("{"+e.g+"/36}"),w:e.g+" von 36 Paaren sind günstig."},o.map(function(v){ return {s:M("{"+v+"/36}"),w:"Günstig sind "+e.g+" Paare, nicht "+v+"."}; })),
+    tips:["Es gibt 36 gleich wahrscheinliche Paare.","Schreib die günstigen Paare in eine 6-mal-6-Tabelle."],sol:{merk:Z_MERK_LAP,steps:["Günstige Paare zählen: "+e.g+"."]}};
+},"z.lap");
+PAdd("pa.d.gegenzu","d.lap","M","Ereignis und Gegenereignis",function(){
+  var n=pick([3,4,5]), all=[{key:"a",s:"mindestens ein Treffer",o:"kein Treffer"},{key:"b",s:"lauter Treffer",o:"mindestens ein Fehlwurf"},{key:"c",s:"höchstens ein Treffer",o:"mindestens zwei Treffer"},{key:"d",s:"genau ein Treffer",o:"kein Treffer oder mindestens zwei Treffer"}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.s[0].toUpperCase()+o.s.slice(1),key:o.key,w:"Gegenereignis: "+o.o+"."}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Beim Basketball wird "+n+"-mal auf den Korb geworfen. Ordne den beiden Ereignissen jeweils das Gegenereignis aus A bis D zu.",tips:["Das Gegenereignis enthält genau die Fälle, die fehlen.","Schreib alle möglichen Trefferzahlen von 0 bis "+n+" auf und streich die günstigen."],sol:{merk:"Ereignis und Gegenereignis ergänzen einander zu allen Möglichkeiten: "+M("P(E) + P(nicht E) = 1")+".",steps:two.map(function(o){ return "„"+o.s+"“ – „"+o.o+"“."; })}});
+},"z.gegen");
+PAdd("pa.d.ampel","d.baum","M","Zwei Ampeln am Schulweg",function(){
+  var p=pick([.3,.4,.6]), q=pick([.2,.5,.7]), o=pick([["Ampeln","steht die erste Ampel auf Grün","steht die zweite auf Grün","beide Ampeln auf Grün stehen","genau eine der beiden auf Grün steht"],["Bus und Zug","ist der Bus pünktlich","ist der Zug pünktlich","beide pünktlich sind","genau eines der beiden pünktlich ist"]]);
+  var b=p*q, e=p*(1-q)+(1-p)*q;
+  return {fmt:"input",calc:true,q:"Auf Theos Schulweg "+o[1]+" mit der Wahrscheinlichkeit "+num(p)+", unabhängig davon "+o[2]+" mit der Wahrscheinlichkeit "+num(q)+". Berechne die Wahrscheinlichkeit, dass "+o[3]+", und die Wahrscheinlichkeit, dass "+o[4]+".",
+    fields:[{l:"beide: P =",r:r4(b),tol:.0011},{l:"genau eines: P =",r:r4(e),tol:.0011}],tips:["Zeichne ein Baumdiagramm mit zwei Stufen.","„Genau eines“ besteht aus zwei Pfaden."],sol:{merk:Z_MERK_BAUM,steps:[{t:"Beide.",m:M(fk(p)+" * "+fk(q)+" = "+fk(r4(b)))},{t:"Genau eines.",m:M(fk(p)+" * "+fk(r2(1-q))+" + "+fk(r2(1-p))+" * "+fk(q)+" = "+fk(r4(e)))}]}};
+},"z.baum");
+PAdd("pa.d.term","d.baum","X","Welcher Term passt?",function(){
+  var r=ri(3,6), g=ri(2,5); if(g===r) g=r+1; var N=r+g, w=pick([1,0]); function B(a,b){ return "{"+a+"/"+b+"}"; }
+  var R=w?{s:M("2 * "+B(r,N)+" * "+B(g,N-1)),w:"Zwei Pfade: rot-grün und grün-rot, ohne Zurücklegen."}:{s:M(B(r,N)+" * "+B(r-1,N-1)),w:"Beim zweiten Zug fehlt eine rote."};
+  var F=[{s:M(B(r,N)+" * "+B(r,N)),w:"Das wäre zweimal rot mit Zurücklegen."},{s:M("2 * "+B(r,N)+" * "+B(g,N)),w:"Der zweite Nenner müsste "+(N-1)+" sein."},{s:M(B(r,N)+" + "+B(g,N-1)),w:"Entlang eines Pfads wird multipliziert."},{s:w?M(B(r,N)+" * "+B(r-1,N-1)):M("2 * "+B(r,N)+" * "+B(g,N-1)),w:w?"Das ist zweimal rot.":"Das ist genau einmal rot."}];
+  return {fmt:"mc",pick:1,q:"In einem Sack sind "+r+" rote und "+g+" grüne Äpfel. Zwei Äpfel werden zufällig herausgenommen und nicht zurückgelegt. Kreuze den Term für die Wahrscheinlichkeit an, dass "+(w?"einer rot und einer grün ist":"beide rot sind")+".",items:pa1(R,F),
+    tips:["Beim zweiten Apfel sind nur noch "+(N-1)+" im Sack.","Wie viele Pfade gehören zum Ereignis?"],sol:{merk:Z_MERK_BAUM,steps:[{t:"",m:R.s},R.w]}};
+},"z.pfade");
+PAdd("pa.d.baumf","d.baum","M","Aussagen zu zwei Zügen",function(){
+  var r=ri(3,6), b; do{ b=ri(2,6); }while(b===r); var N=r+b, rr=r*(r-1)/(N*(N-1)), bb=b*(b-1)/(N*(N-1));
+  var P=[{s:"Die Wahrscheinlichkeit, dass die erste Kugel rot ist, beträgt "+M("{"+r+"/"+N+"}")+".",r:1,w:"Günstige durch mögliche."},{s:"Ist die erste Kugel rot, dann sind für den zweiten Zug noch "+(r-1)+" rote unter "+(N-1)+" Kugeln.",r:1,w:"Eine rote ist weg."},{s:"Die Wahrscheinlichkeiten für „beide rot“, „beide blau“ und „verschiedene Farben“ ergeben zusammen 1.",r:1,w:"Eines davon passiert sicher."},
+    {s:"Die Wahrscheinlichkeit für „beide rot“ ist "+M("({"+r+"/"+N+"})^2")+".",r:0,w:"Das gilt nur mit Zurücklegen."},{s:"„Beide rot“ und „beide blau“ sind gleich wahrscheinlich.",r:0,w:"Es gibt verschieden viele rote und blaue Kugeln: "+num(r4(rr))+" gegen "+num(r4(bb))+"."},{s:"Das Gegenereignis von „beide rot“ ist „beide blau“.",r:0,w:"Es fehlen die Fälle mit verschiedenen Farben."},{s:"Beim zweiten Zug sind die Wahrscheinlichkeiten dieselben wie beim ersten, egal was gezogen wurde.",r:0,w:"Ohne Zurücklegen ändert sich der Inhalt der Urne."}];
+  return {fmt:"mc",pick:2,q:"In einer Urne liegen "+r+" rote und "+b+" blaue Kugeln. Zwei Kugeln werden ohne Zurücklegen gezogen. Kreuze die beiden zutreffenden Aussagen an.",items:paT(P),tips:["Zeichne das Baumdiagramm mit allen Brüchen.","Ohne Zurücklegen ändert sich der zweite Zug."],sol:{merk:Z_MERK_BAUM,steps:["Beide rot: "+M("{"+r+"/"+N+"} * {"+(r-1)+"/"+(N-1)+"} ≈ "+fk(r4(rr)))+"."]}};
+},"z.baum");
+
+/* ══════════ Linie 10 · Sinus und Cosinus ══════════ */
+PAdd("pa.w.bogzu","w.kreis","L","Winkel in Grad und Bogenmaß",function(){
+  var g=sample([30,45,60,90,120,135,150,180,210,240,270,300],4);
+  return zuOf(g.slice(0,2).map(function(x){ return {s:x+"°",key:"k"+x,w:M("{"+x+" * π/180}")+" = "+wPi(x*W_DEG)+"."}; }),g.map(function(x){ return {key:"k"+x,s:wPi(x*W_DEG)}; }),{q:"Ordne den beiden Winkeln jeweils das Bogenmaß aus A bis D zu.",tips:["180° entsprechen π.","Welcher Teil von 180° ist der Winkel?"],sol:{merk:"Bogenmaß = Winkel · π : 180.",steps:g.slice(0,2).map(function(x){ return x+"° = "+wPi(x*W_DEG); })}});
+},"w.bogen");
+PAdd("pa.w.zweite","w.kreis","M","Die zweite Lösung",function(){
+  var a=pick([25,35,50,65,75]), b; do{ b=pick([20,40,55,70]); }while(b===a);
+  return {fmt:"input",calc:true,q:"Für welche weiteren Winkel zwischen 0° und 360° gilt dasselbe? Gib jeweils den zweiten Winkel an.",fields:[{l:M("sin(α) = sin("+a+"°)")+": "+M("α ="),r:180-a,u:"°",w:M("180° - "+a+"°")+"."},{l:M("cos(β) = cos("+b+"°)")+": "+M("β ="),r:360-b,u:"°",w:M("360° - "+b+"°")+"."}],
+    tips:["Sinus: gleiche Höhe am Einheitskreis.","Cosinus: gleich weit rechts oder links."],sol:{merk:M("sin(180° - α) = sin(α)")+" und "+M("cos(360° - α) = cos(α)")+".",steps:[{t:"Sinus.",m:(180-a)+"°"},{t:"Cosinus.",m:(360-b)+"°"}]}};
+},"w.zwei");
+PAdd("pa.w.viertel","w.kreis","L","In welchem Viertel?",function(){
+  var q=ri(1,4), s=q<3?1:-1, c=q===1||q===4?1:-1, W=[[35,50,70],[110,130,160],[200,225,250],[290,310,340]], a=pick(W[q-1]), F=[]; W.forEach(function(w,i){ if(i!==q-1) F.push(w[0],w[2]); }); F=sample(F,4);
+  return {fmt:"mc",pick:1,q:"Für einen Winkel "+M("α")+" gilt "+M("sin(α) "+(s>0?">":"<")+" 0")+" und "+M("cos(α) "+(c>0?">":"<")+" 0")+". Kreuze den Winkel an, der dazu passt.",items:pa1({s:a+"°",w:"Der Punkt liegt "+(c>0?"rechts":"links")+" "+(s>0?"oben":"unten")+"."},F.map(function(x){ return {s:x+"°",w:"Sinus "+(x<180?"positiv":"negativ")+", Cosinus "+(x<90||x>270?"positiv":"negativ")+"."}; })),
+    tips:["Sinus ist die Höhe, Cosinus die Position rechts oder links.","Such zuerst das passende Viertel."],sol:{merk:W_MERK_KREIS,steps:["Gesucht: "+(c>0?"rechts":"links")+" "+(s>0?"oben":"unten")+", also zwischen "+(q-1)*90+"° und "+q*90+"°."]}};
+},"w.vorz");
+PAdd("pa.w.fakten","w.graph","M","Sinus und Cosinus im Vergleich",function(){
+  var T=[{s:M("sin(x + 2π) = sin(x)")+" für alle "+M("x")+".",w:"Nach einer Runde ist alles gleich."},{s:M("cos(0) = 1"),w:"Ganz rechts am Einheitskreis."},{s:"Beide Funktionen haben den größten Wert 1.",w:"Radius 1."},{s:M("(sin(x))^2 + (cos(x))^2 = 1")+" für alle "+M("x")+".",w:"Pythagoras am Einheitskreis."},{s:"Die Sinusfunktion ist in "+M("[{π/2}; {3π/2}]")+" streng monoton fallend.",w:"Vom Hochpunkt zum Tiefpunkt."}];
+  var F=[{s:M("sin(0) = 1"),w:M("sin(0) = 0")+"."},{s:"Die Cosinusfunktion hat an der Stelle "+M("π")+" eine Nullstelle.",w:M("cos(π) = -1")+"."},{s:"Die Sinusfunktion hat die kleinste Periode "+M("π")+".",w:"Die Periode ist "+M("2π")+"."},{s:"Der kleinste Wert der Cosinusfunktion ist 0.",w:"Der kleinste Wert ist −1."},{s:"Die Sinusfunktion hat an der Stelle "+M("π")+" ein lokales Maximum.",w:"Bei "+M("π")+" liegt eine Nullstelle, das Maximum bei "+M("{π/2}")+"."},{s:"Die Cosinusfunktion ist in "+M("[0; π]")+" streng monoton steigend.",w:"Sie fällt von 1 auf −1."}];
+  return {fmt:"mc",pick:2,q:"Kreuze die beiden zutreffenden Aussagen über "+M("y = sin(x)")+" und "+M("y = cos(x)")+" an.",items:pa2(T,F),tips:["Skizziere beide Graphen von 0 bis "+M("2π")+".","Werte bei 0, "+M("{π/2}")+", "+M("π")+" und "+M("{3π/2}")+" eintragen."],sol:{merk:"Sinus startet bei 0 und steigt, Cosinus startet beim Hochpunkt 1. Beide haben die Periode "+M("2π")+".",steps:["Mit den Werten am Einheitskreis lässt sich jede Aussage prüfen."]}};
+},"w.eig");
+PAdd("pa.w.stellen","w.graph","M","Besondere Stellen",function(){
+  var A=[{l:"kleinste positive Nullstelle von "+M("cos(x)"),r:W_PI/2,w:M("{π/2}")},{l:"kleinste positive Nullstelle von "+M("sin(x)"),r:W_PI,w:M("π")},{l:"Minimumstelle von "+M("cos(x)")+" in "+M("[0; 2π]"),r:W_PI,w:M("π")},{l:"Minimumstelle von "+M("sin(x)")+" in "+M("[0; 2π]"),r:1.5*W_PI,w:M("{3π/2}")},{l:"Maximumstelle von "+M("sin(x)")+" in "+M("[0; 2π]"),r:W_PI/2,w:M("{π/2}")}], t; do{ t=sample(A,2); }while(t[0].r===t[1].r);
+  return {fmt:"input",calc:true,q:"Bestimme die beiden Stellen im Bogenmaß (zwei Nachkommastellen).",fields:t.map(function(o){ return {l:o.l+":",r:r2(o.r),tol:.011,w:o.w+"."}; }),tips:["Skizziere den Graphen.","Die besonderen Stellen liegen bei Vielfachen von "+M("{π/2} ≈ 1,57")+"."],sol:{merk:"Nullstellen, Hoch- und Tiefpunkte von Sinus und Cosinus liegen bei Vielfachen von "+M("{π/2}")+".",steps:t.map(function(o){ return {t:o.l[0].toUpperCase()+o.l.slice(1)+".",m:o.w+" ≈ "+num(r2(o.r))}; })}};
+},"w.eig");
+PAdd("pa.w.grzu","w.graph","M","Funktionswerte zuordnen",function(){
+  var A=sample([{s:"sin({π/2})",v:1},{s:"cos(π)",v:-1},{s:"sin(π)",v:0},{s:"cos({π/3})",v:.5},{s:"sin({3π/2})",v:-1},{s:"cos(0)",v:1},{s:"cos({π/2})",v:0},{s:"sin({π/6})",v:.5}],8), a=A[0], b=A.filter(function(o){ return o.v!==a.v; })[0];
+  return zuOf([a,b].map(function(o){ return {s:M(o.s),key:"k"+o.v,w:"Der Wert ist "+num(o.v)+"."}; }),[1,0,-1,.5].map(function(v){ return {key:"k"+v,s:M(fk(v))}; }),{q:"Ordne den beiden Ausdrücken jeweils den Wert aus A bis D zu (Winkel im Bogenmaß).",tips:["Übersetze ins Gradmaß: "+M("π")+" sind 180°.","Sinus ist die Höhe, Cosinus die waagrechte Position."],sol:{merk:W_MERK_KREIS,steps:[a,b].map(function(o){ return M(o.s+" = "+fk(o.v)); })}});
+},"w.kreis");
+PAdd("pa.w.text","w.param","M","Vom Text zum Term",function(){
+  var a=pick([2,3,5,.5]), b=pick([2,3,4,.5]), p=wPi(2*W_PI/b);
+  function T(x,y){ return M("f(x) = "+wSin(x,y)); } var P=2*W_PI/b, wr=[{s:T(a,1/b),w:"Die Periode wäre "+wPi(2*W_PI*b)+"."},{s:T(b,a),w:"Amplitude und "+M("b")+" vertauscht."},{s:T(2*a,b),w:"Die Amplitude ist der Abstand von der Mittellinie, nicht der ganze Unterschied."},{s:T(a,2*b),w:"Die Periode wäre nur "+wPi(W_PI/b)+"."},{s:M("f(x) = "+fk(a)+" + sin("+fk(b)+" * x)"),w:"Das verschiebt nach oben, statt zu strecken."}];
+  if(a===b) wr.splice(1,1);
+  return {fmt:"mc",pick:1,q:"Eine Schwingung beginnt bei "+PT("",[0,0])+" nach oben, ihre Werte liegen zwischen "+num(-a)+" und "+num(a)+", und nach "+p+" wiederholt sie sich zum ersten Mal. Kreuze den passenden Funktionsterm an.",items:pa1({s:T(a,b),w:"Amplitude "+num(a)+", Periode "+M("{2π/"+fk(b)+"}")+" = "+p+"."},wr),
+    tips:["Die Amplitude steht vor dem Sinus.","Periode "+M("p = {2π/b}")+", also "+M("b = {2π/p}")+"."],sol:{merk:W_MERK_PAR,steps:[{t:"",m:M("a = "+fk(a))},{t:"",m:M("b = {2π/p} = "+fk(b))}]}};
+},"w.per");
+PAdd("pa.w.ton","w.param","M","Eine Schwingung ablesen",function(){
+  var a=pick([1.5,2,2.5,3]), p=pick([2,4,5,8]), b=2*W_PI/p, xm=p*1.5;
+  return {fmt:"input",calc:true,q:"Ein Messgerät zeichnet eine Schwingung auf. Sie wird durch "+M("f(t) = a * sin(b * t)")+" beschrieben ("+M("t")+" in Millisekunden). Lies die Amplitude "+M("a")+" und die Periode "+M("p")+" ab und berechne "+M("b")+" (zwei Nachkommastellen).",
+    fig:gfig(540,320,[0,xm],[-3.5,3.5],"t in ms","f(t)",xm>8?1:.5,.5,function(P){ P.fn(function(t){ return a*Math.sin(b*t); },"--dx",3); }),fields:[{l:M("a ="),r:a,tol:.051},{l:M("p ="),r:p,tol:.051,u:"ms"},{l:M("b ≈"),r:r2(b),tol:.011}],
+    tips:["Amplitude: höchster Wert über der Mittellinie.","Periode: Länge einer ganzen Welle, Berg und Tal. Dann "+M("b = {2π/p}")+"."],sol:{merk:W_MERK_PAR,steps:[{t:"",m:M("a = "+fk(a)+", p = "+p)},{t:"",m:M("b = {2π/"+p+"} ≈ "+fk(r2(b)))},"Denkfalle: "+M("b")+" ist nicht die Periode."]}};
+},"w.ablesen");
+PAdd("pa.w.lk","w.param","M","Was sich ändert",function(){
+  var k=pick([2,3,4]), g1=shGap([k+"-mal so groß","gleich groß","nur noch ein "+["","","halb so groß","Drittel so groß","Viertel so groß"][k]].map(function(s,i){ return i===2&&k===2?"halb so groß":s; }),0), g2=shGap(["länger","kürzer","gleich lang"],1); g1.w="Der Faktor vor dem Sinus streckt in "+M("y")+"-Richtung."; g2.w="Größeres "+M("b")+": mehr Wellen auf derselben Strecke.";
+  return {fmt:"luecke",q:"Die Funktion "+M("f(x) = sin(x)")+" wird zu "+M("g(x) = "+k+" * sin("+k+" * x)")+" verändert. Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Die Amplitude von "+M("g")+" ist im Vergleich zu "+M("f")+" ___, und die Periode von "+M("g")+" ist ___.",gaps:[g1,g2],tips:["Welche Zahl steht vor dem Sinus, welche vor "+M("x")+"?","Periode: "+M("{2π/b}")+"."],sol:{merk:W_MERK_PAR,steps:["Amplitude "+k+" statt 1, Periode "+wPi(2*W_PI/k)+" statt 2π."]}};
+},"w.wirk");
+PAdd("pa.w.neg","w.param","X","Schwingung mit Spiegelung",function(){
+  var a=pick([2,3,4]), b=pick([2,.5]), neg=Math.random()<.6, A=neg?-a:a, p=wPi(2*W_PI/b);
+  var P=[{s:"Die Funktionswerte liegen zwischen "+num(-a)+" und "+a+".",r:1,w:"Amplitude "+a+"."},{s:"Die kleinste Periode ist "+p+".",r:1,w:M("{2π/"+fk(b)+"}")+"."},{s:"Rechts neben "+M("x = 0")+" sind die Funktionswerte zuerst "+(neg?"negativ":"positiv")+".",r:1,w:"Das Vorzeichen vor dem Sinus ist "+(neg?"negativ":"positiv")+"."},
+    {s:M("f(0) = "+A),r:0,w:M("sin(0) = 0")+"."},{s:"Die kleinste Periode ist "+wPi(2*W_PI*b)+".",r:0,w:"Durch "+num(b)+" dividieren, nicht multiplizieren."},{s:"Der größte Funktionswert ist 1.",r:0,w:"Er ist "+a+"."},{s:"Der Graph ist gegenüber "+M("y = sin(x)")+" um "+a+" nach oben verschoben.",r:0,w:"Multiplizieren streckt, addieren verschiebt."}];
+  return {fmt:"mc",pick:2,q:"Gegeben ist "+M("f(x) = "+wSin(A,b))+". Kreuze die beiden zutreffenden Aussagen an.",items:paT(P),tips:["Amplitude: Betrag der Zahl vor dem Sinus.","Periode: "+M("{2π/b}")+"."],sol:{merk:W_MERK_PAR,steps:["Amplitude "+a+", Periode "+p+(neg?", an der "+M("x")+"-Achse gespiegelt.":".")]}};
+},"w.prop");
+PAdd("pa.w.puls","w.mod","X","Der Blutdruck",function(){
+  var d=pick([95,100,105]), a=pick([15,20,25]), T=pick([.8,1,1.2]);
+  return {fmt:"input",calc:true,q:"Der Blutdruck einer Person wird vereinfacht durch "+M("B(t) = "+d+" + "+a+" * sin({2π/"+fk(T)+"} * t)")+" beschrieben ("+M("t")+" in Sekunden, "+M("B(t)")+" in mmHg). Gib den größten und den kleinsten Blutdruck an und berechne, wie viele Herzschläge (Perioden) pro Minute das sind.",
+    fields:[{l:"größter Wert:",r:d+a,u:"mmHg"},{l:"kleinster Wert:",r:d-a,u:"mmHg"},{l:"Herzschläge pro Minute:",r:60/T,tol:.011}],tips:["Der Sinus liegt zwischen −1 und 1.","Eine Periode dauert "+num(T)+" s."],sol:{merk:"Bei "+M("d + a * sin({2π/p} * t)")+": Mittellinie "+M("d")+", Amplitude "+M("a")+", Periode "+M("p")+".",steps:[{t:"",m:M(d+" + "+a+" = "+(d+a)+", "+d+" - "+a+" = "+(d-a))},{t:"",m:M("{60/"+fk(T)+"} = "+fk(r2(60/T)))}]}};
+},"w.mod");
+PAdd("pa.w.boje","w.mod","M","Eine Boje im Wasser",function(){
+  var m=pick([2,3,4]), a=pick([.5,1,1.5]), T=pick([6,8,10,12]), all=[{key:"a",s:"größte Höhe der Boje",o:num(m+a)+" Meter",w:"Mittellinie plus Amplitude."},{key:"b",s:"kleinste Höhe der Boje",o:num(m-a)+" Meter",w:"Mittellinie minus Amplitude."},{key:"c",s:"Zeit von einem Hochpunkt zum nächsten",o:T+" Sekunden",w:"Eine Periode."},{key:"d",s:"Zeit von einem Hochpunkt zum nächsten Tiefpunkt",o:T/2+" Sekunden",w:"Eine halbe Periode."}], two=sample(all,2);
+  return zuOf(two.map(function(o){ return {s:o.s[0].toUpperCase()+o.s.slice(1),key:o.key,w:o.w}; }),all.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Die Höhe einer Boje über dem Seegrund wird durch "+M("h(t) = "+m+" + "+(a===1?"":fk(a)+" * ")+"sin({2π/"+T+"} * t)")+" beschrieben ("+M("t")+" in Sekunden, "+M("h(t)")+" in m). Ordne den beiden Größen jeweils den passenden Wert aus A bis D zu.",tips:["Der Sinus schwankt zwischen −1 und 1.","Die Zahl im Nenner unter "+M("2π")+" ist die Periode."],sol:{merk:"Mittellinie plus und minus Amplitude ergeben die Extremwerte.",steps:two.map(function(o){ return o.s[0].toUpperCase()+o.s.slice(1)+": "+o.o; })}});
+},"w.mod");
+PAdd("pa.w.modell","w.mod","M","Das passende Modell",function(){
+  var lo=pick([2,4,6]), a=pick([3,4,5]), hi=lo+2*a, T=pick([12,24]), m=lo+a;
+  function F(d,a,T){ return M("T(t) = "+d+" + "+a+" * sin({2π/"+T+"} * t)"); }
+  return {fmt:"mc",pick:1,q:"Die Temperatur in einem Glashaus schwankt regelmäßig zwischen "+lo+" °C und "+hi+" °C. Von einem Höchstwert zum nächsten vergehen "+T+" Stunden. Kreuze das passende Modell an ("+M("t")+" in Stunden).",items:pa1({s:F(m,a,T),w:"Mitte "+m+", Amplitude "+a+", Periode "+T+"."},[{s:F(m,2*a,T),w:"Die Amplitude ist der halbe Unterschied, also "+a+"."},{s:F(lo,2*a,T),w:"Dieses Modell würde bis "+(lo-2*a)+" °C fallen."},{s:F(m,a,T/2),w:"Die Periode wäre nur "+T/2+" Stunden."},{s:F(hi,a,T),w:"Die Mittellinie liegt bei "+m+", nicht beim Höchstwert."}]),
+    tips:["Mittellinie: Mittelwert aus Höchst- und Tiefstwert.","Amplitude: halber Unterschied."],sol:{merk:"Mittellinie "+M("{max + min/2}")+", Amplitude "+M("{max - min/2}")+".",steps:[{t:"",m:M("{"+hi+" + "+lo+"/2} = "+m+", {"+hi+" - "+lo+"/2} = "+a)}]}};
+},"w.mod");
+})();
+
+/* ══════════ Probeschularbeit · eigene Teil-2-Aufgaben · Linie 1 bis 4, 9 und 10 ══════════ */
+(function(){
+function K(id,title,sub,l,core,make){ PKN.push({id:id,title:title,sub:sub,lines:[l],core:core,make:make}); }
+function pm(k,t){ return amk(k,t); }
+function I(title,marks,note,sp){ return {title:title,marks:marks,note:note,mk:function(){ var s=sp(); if(!s.fmt) s.fmt="input"; if(s.fmt==="input") s.calc=true; return s; }}; }
+function so(merk,steps){ return {merk:merk,steps:steps}; }
+
+K("pk9","Der Springbrunnen","quadratische Funktion deuten: Startwert, Nullstelle, höchster Punkt",1,["f.null","f.mono"],function(){
+  var a=pick([.25,.5]), p=pick([1,2]), q=p+pick([4,6]), u=(q-p)/2, f=function(x){ return -a*(x+p)*(x-q); }, c=polyC([-p,q],-a), h0=f(0), H=f(u);
+  return {angabe:"<p>"+pm("f","Der Wasserstrahl eines Springbrunnens wird durch "+M("h(x) = "+polyStr(c))+" beschrieben.")+" Dabei ist "+M("x")+" die waagrechte Entfernung von der Düse und "+M("h(x)")+" die Höhe des Strahls, beides in Metern. "+pm("d","Die Düse befindet sich bei "+M("x = 0")+".")+" Das Wasser landet bei "+M("h(x) = 0")+".</p>",parts:[
+    I("Die Düse",["f","d"],"Düse in "+num(h0)+" m Höhe, Strahl in 1 m Entfernung "+num(r4(f(1)))+" m hoch",function(){ return {q:"Gib an, in welcher Höhe sich die Düse befindet, und berechne die Höhe des Strahls in 1 m Entfernung.",fields:[{l:"Höhe der Düse:",r:h0,tol:.0051,u:"m"},{l:M("h(1) ="),r:r4(f(1)),tol:.0051,u:"m"}],tips:["Bei der Düse ist "+M("x = 0")+".","Dann "+M("x = 1")+" einsetzen."],sol:so("Funktionswert: Stelle in den Term einsetzen.",[M("h(0) = "+fk(h0)),M("h(1) = "+fk(r4(f(1))))])}; }),
+    I("Wo landet das Wasser?",["f"],"Landung "+q+" m von der Düse entfernt",function(){ return {q:"Berechne, in welcher Entfernung von der Düse das Wasser auf dem Boden landet.",fields:[{l:"Entfernung:",r:q,u:"m",w:"Die andere Lösung "+num(-p)+" liegt hinter der Düse und passt nicht."}],tips:[M("h(x) = 0")+" ansetzen.","Nur eine der beiden Lösungen passt zum Sachverhalt."],sol:so("Nullstelle berechnen, dann prüfen, welche Lösung sinnvoll ist.",[{t:"Gleichung.",m:M(polyStr(c)+" = 0")},{t:"Lösungen.",m:M("x = -"+p)+" und "+M("x = "+q)},"Denkfalle: Eine negative Entfernung hat hier keinen Sinn."])}; }),
+    I("Der höchste Punkt",["f"],"höchster Punkt "+PT("",[u,r4(H)]),function(){ return {q:"Bestimme die Entfernung "+M("x")+", bei der der Strahl am höchsten ist, und die größte Höhe (zwei Nachkommastellen).",fields:[{l:M("x ="),r:u,tol:.0051,u:"m"},{l:"größte Höhe ≈",r:r2(H),tol:.011,u:"m"}],tips:["Eine Parabel ist symmetrisch: Der Scheitel liegt genau zwischen den Nullstellen.","In GeoGebra: Extremum(h)."],sol:{viz:vPlane([-p-1,q+1],[-1,Math.ceil(H)+1],{W:500,H:340,xl:"x",yl:"h(x)",sx:1,sy:1,pre:function(P){ P.fn(f,"--ink-3",2.6); }}),merk:"Der Scheitel liegt in der Mitte zwischen den Nullstellen.",steps:[{t:"Mitte.",m:M("{-"+p+" + "+q+"/2} = "+fk(u))},{t:"Höhe.",m:M("h("+fk(u)+") ≈ "+fk(r2(H))),a:function(V){ V.Pt(u,H,"","--dy",0); }}]}}; }),
+    I("Eigenschaften des Strahls",["f"],"",function(){ return {fmt:"mc",pick:2,q:"Kreuze die beiden Aussagen an, die für die Funktion "+M("h")+" im Bereich von "+M("x = 0")+" bis "+M("x = "+q)+" zutreffen.",items:pa2([{s:M("h")+" ist im ganzen Bereich rechtsgekrümmt (negativ gekrümmt).",w:"Die Parabel ist nach unten offen."},{s:M("h")+" ist im Intervall "+M(iv(u,q))+" streng monoton fallend.",w:"Nach dem höchsten Punkt geht es nur noch hinunter."}],[{s:M("h")+" ist im ganzen Bereich streng monoton fallend.",w:"Bis "+M("x = "+fk(u))+" steigt der Strahl."},{s:"Der Strahl steigt gleich weit, wie er fällt.",w:"Er beginnt in "+num(h0)+" m Höhe und endet am Boden."},{s:M("h")+" hat im Bereich zwei lokale Extremstellen.",w:"Es gibt nur den höchsten Punkt."},{s:"Bei "+M("x = "+fk(u))+" wechselt "+M("h")+" die Krümmung.",w:"Dort ist der Hochpunkt, die Krümmung bleibt gleich."}]),tips:["Skizziere den Strahl.","Nach unten offen: Hügel."],sol:so("Eine quadratische Funktion hat genau eine Extremstelle und keine Wendestelle.",["Steigend bis "+M("x = "+fk(u))+", danach fallend."])}; })]};
+});
+
+K("pk10","Das Aquarium läuft aus","lineare Funktion aufstellen, umkehren und deuten",1,["f.begriff","f.umk"],function(){
+  var V0,k; do{ V0=pick([120,150,180,240]); k=pick([4,5,6,8]); }while(V0/k<20); var t1=ri(5,10), t2=ri(12,18), v2=V0-k*t2;
+  return {angabe:"<p>"+pm("v","Ein Aquarium enthält "+V0+" Liter Wasser. Zum Reinigen wird es ausgepumpt, pro Minute fließen gleichmäßig "+k+" Liter ab.")+" "+pm("f","Die Funktion "+M("V")+" beschreibt die Wassermenge "+M("V(t)")+" in Litern nach "+M("t")+" Minuten.")+"</p>",parts:[
+    I("Die Funktion aufstellen",["v","f"],M("V(t) = "+V0+" - "+k+" * t"),function(){ return {q:"Stell den Funktionsterm "+M("V(t)")+" auf und berechne die Wassermenge nach "+t1+" Minuten.",fields:[{l:M("V(t) ="),kind:"term",r:V0+" - "+k+"*t",vars:["t"],show:M(V0+" - "+k+" * t")},{l:M("V("+t1+") ="),r:V0-k*t1,u:"Liter"}],tips:["Startwert und Änderung pro Minute.","Es fließt Wasser ab, die Steigung ist negativ."],sol:so("Lineare Funktion: Startwert plus Änderung pro Minute mal Zeit.",[M("V(t) = "+V0+" - "+k+" * t"),M("V("+t1+") = "+(V0-k*t1))])}; }),
+    I("Die Umkehrfunktion",["f"],M("t(V) = {"+V0+" - V/"+k+"}"),function(){ return {q:"Gib einen Term an, mit dem man aus der Wassermenge "+M("V")+" die vergangene Zeit "+M("t")+" berechnet. Berechne damit, nach wie vielen Minuten noch "+v2+" Liter im Aquarium sind.",fields:[{l:M("t ="),kind:"term",r:"("+V0+" - V)/"+k,vars:["V"],show:M("{"+V0+" - V/"+k+"}")},{l:"Zeit für "+v2+" Liter:",r:t2,u:"min"}],tips:["Löse "+M("V = "+V0+" - "+k+" * t")+" nach "+M("t")+" auf.","Dann "+M("V = "+v2)+" einsetzen."],sol:so("Umkehrfunktion: Gleichung nach der anderen Größe auflösen.",[M("t = {"+V0+" - V/"+k+"}"),M("t = {"+V0+" - "+v2+"/"+k+"} = "+t2)])}; }),
+    I("Wann ist es leer?",["v"],"leer nach "+num(V0/k)+" Minuten",function(){ return {q:"Berechne, nach wie vielen Minuten das Aquarium leer ist.",fields:[{l:"Zeit:",r:V0/k,tol:.011,u:"min"}],tips:[M("V(t) = 0")+".","Startmenge durch Abfluss pro Minute."],sol:so("Leer heißt Funktionswert 0: Nullstelle.",[M(V0+" - "+k+" * t = 0")+" ⇒ "+M("t = "+fk(V0/k))])}; }),
+    I("Was bedeutet das?",["f"],"",function(){ return {fmt:"mc",pick:1,q:"Kreuze die richtige Deutung von "+M("V("+t1+") - V("+(t1+3)+") = "+3*k)+" an.",items:pa1({s:"Zwischen der "+t1+". und der "+(t1+3)+". Minute fließen "+3*k+" Liter ab.",w:"Eine Differenz von Wassermengen."},[{s:"Nach "+3*k+" Minuten sind noch 3 Liter im Aquarium.",w:"Zeit und Menge vertauscht."},{s:"Pro Minute fließen "+3*k+" Liter ab.",w:"Das ist die Menge in 3 Minuten."},{s:"Nach "+(t1+3)+" Minuten sind noch "+3*k+" Liter im Aquarium.",w:"Das wäre "+M("V("+(t1+3)+") = "+3*k)+"."},{s:"Nach "+t1+" Minuten sind "+3*k+" Liter abgeflossen.",w:"Bis dahin sind "+k*t1+" Liter abgeflossen."}]),tips:["Was bedeutet jeder der beiden Werte?","Die Differenz ist die Menge, die in dieser Zeit weggeflossen ist."],sol:so("Differenz zweier Funktionswerte: absolute Änderung.",["Drei Minuten mal "+k+" Liter pro Minute."])}; })]};
+});
+
+K("pk11","Mit dem Rad an den Neusiedler See","Weg-Zeit-Tabelle, mittlere Geschwindigkeit, Deutung",2,["a.mar","a.deut"],function(){
+  var v=[pick([18,20,22]),pick([12,14]),pick([24,26]),pick([15,16])], T=[0,1,2.5,3,5], S=[0]; for(var i=0;i<4;i++) S.push(S[i]+v[i]*(T[i+1]-T[i])); var ges=S[4]/5;
+  return {angabe:"<p>"+pm("t","Eva fährt mit dem Rad zum Neusiedler See. "+M("s(t)")+" ist der zurückgelegte Weg in km nach "+M("t")+" Stunden.")+"</p>"+tblHTML([M("t")+" in h",M("s(t)")+" in km"],[T,S]),parts:[
+    I("Die ganze Fahrt",["t"],"im Mittel "+num(r2(ges))+" km/h",function(){ return {q:"Berechne die mittlere Geschwindigkeit für die ganze Fahrt.",fields:[{l:"mittlere Geschwindigkeit:",r:r2(ges),tol:.011,u:"km/h"}],tips:["Gesamter Weg durch gesamte Zeit.","Nicht den Durchschnitt der Teilgeschwindigkeiten nehmen."],sol:so("Mittlere Geschwindigkeit: "+M("{s(b) - s(a)/b - a}")+".",[M("{"+fk(S[4])+"/5} = "+fk(r2(ges)))])}; }),
+    I("Zwei Abschnitte",["t"],num(v[1])+" km/h und "+num(v[2])+" km/h",function(){ return {q:"Berechne die mittleren Änderungsraten von "+M("s")+" in "+M("[1; 2,5]")+" und in "+M("[2,5; 3]")+".",fields:[{l:M("[1; 2,5]")+":",r:v[1],tol:.011,u:"km/h"},{l:M("[2,5; 3]")+":",r:v[2],tol:.011,u:"km/h"}],tips:["Differenz der Wege durch Differenz der Zeiten.","Die Intervalle sind 1,5 Stunden und 0,5 Stunden lang."],sol:so("Die Länge des Intervalls gehört in den Nenner.",[M("{"+fk(S[2])+" - "+fk(S[1])+"/1,5} = "+v[1]),M("{"+fk(S[3])+" - "+fk(S[2])+"/0,5} = "+v[2]),"Denkfalle: Im zweiten Abschnitt ist der Weg kürzer, die Geschwindigkeit aber größer."])}; }),
+    I("Relative Änderung",["t"],"",function(){ var r=(S[4]-S[2])/S[2]*100; return {q:"Berechne die relative Änderung des zurückgelegten Wegs von "+M("t = 2,5")+" bis "+M("t = 5")+" in Prozent (zwei Nachkommastellen).",fields:[{l:"relative Änderung ≈",r:r2(r),tol:.011,u:"%"}],tips:["Differenz durch den alten Wert.","Der alte Wert ist "+M("s(2,5)")+"."],sol:so("Relative Änderung: Differenz durch Anfangswert.",[M("{"+fk(S[4])+" - "+fk(S[2])+"/"+fk(S[2])+"} ≈ "+fk(r4(r/100)))])}; }),
+    I("Was weiß man sicher?",["t"],"",function(){ return {fmt:"mc",pick:1,q:"Kreuze die Aussage an, die aus der Tabelle sicher folgt.",items:pa1({s:"In der ersten Stunde ist Eva im Mittel "+v[0]+" km/h gefahren.",w:"Weg durch Zeit im ersten Abschnitt."},[{s:"In der ersten Stunde ist Eva immer genau "+v[0]+" km/h gefahren.",w:"Die mittlere Geschwindigkeit sagt nichts über einzelne Zeitpunkte."},{s:"Eva hat nie eine Pause gemacht.",w:"Eine kurze Pause wäre in der Tabelle nicht zu sehen."},{s:"Nach 4 Stunden war Eva genau "+num(S[3]+v[3])+" km weit.",w:"Das stimmt nur, wenn sie gleichmäßig gefahren ist."},{s:"Eva war nie schneller als "+v[2]+" km/h.",w:"Das ist nur der größte Mittelwert eines Abschnitts."}]),tips:["Die Tabelle kennt nur fünf Zeitpunkte.","Was könnte dazwischen passiert sein?"],sol:so("Mittlere Änderungsraten beschreiben nur Anfang und Ende eines Intervalls.",["Über den Verlauf dazwischen weiß man nichts."])}; })]};
+});
+
+K("pk12","Der Strompreis","absolute und relative Änderung, Faktoren, Rückrechnung",2,["a.grund"],function(){
+  var c=pick([20,24,25,30]), p=pick([20,30,40]), q=pick([10,15,25]), P1=r4(c*(1+p/100)), P2=r4(P1*(1-q/100)), g=(P2/c-1)*100, back=(1-c/P2)*100;
+  if(P2<=c){ q=10; P2=r4(P1*.9); g=(P2/c-1)*100; back=(1-c/P2)*100; }
+  return {angabe:"<p>"+pm("a","Eine Kilowattstunde Strom kostete im ersten Jahr "+c+" Cent.")+" "+pm("b","Im zweiten Jahr stieg der Preis um "+p+" %,")+" "+pm("c","im dritten Jahr sank er gegenüber dem zweiten Jahr um "+q+" %.")+"</p>",parts:[
+    I("Preis im dritten Jahr",["a","b","c"],"drittes Jahr: "+num(P2)+" Cent",function(){ return {q:"Berechne den Preis pro Kilowattstunde im zweiten und im dritten Jahr.",fields:[{l:"zweites Jahr:",r:P1,tol:.0051,u:"Cent"},{l:"drittes Jahr:",r:P2,tol:.0051,u:"Cent"}],tips:["Faktoren "+M(fk(1+p/100))+" und "+M(fk(1-q/100))+".","Der zweite Prozentsatz bezieht sich auf das zweite Jahr."],sol:so("Prozentänderung als Faktor schreiben.",[M(c+" * "+fk(1+p/100)+" = "+fk(P1)),M(fk(P1)+" * "+fk(1-q/100)+" = "+fk(P2))])}; }),
+    I("Vom ersten zum dritten Jahr",["a","c"],"insgesamt etwa +"+num(r2(g))+" %",function(){ return {q:"Berechne die absolute und die relative Änderung des Preises vom ersten zum dritten Jahr.",fields:[{l:"absolute Änderung:",r:r4(P2-c),tol:.0051,u:"Cent"},{l:"relative Änderung ≈",r:r2(g),tol:.011,u:"%"}],tips:["Neu minus alt.","Relativ: durch den Preis im ersten Jahr."],sol:so("Relativ: Änderung durch den alten Wert.",[M(fk(P2)+" - "+c+" = "+fk(r4(P2-c))),M("{"+fk(r4(P2-c))+"/"+c+"} = "+fk(r4(g/100))),"Denkfalle: Es sind nicht "+p+" − "+q+" = "+(p-q)+" %."])}; }),
+    I("Zurück zum alten Preis",["a"],"Senkung um etwa "+num(r2(back))+" %",function(){ return {q:"Berechne, um wie viel Prozent der Preis des dritten Jahres sinken müsste, damit er wieder so hoch ist wie im ersten Jahr (zwei Nachkommastellen).",fields:[{l:"Senkung um ≈",r:r2(back),tol:.011,u:"%"}],tips:["Jetzt ist der Preis im dritten Jahr der alte Wert.",M("{"+c+"/"+fk(P2)+"}")+" ist der nötige Faktor."],sol:so("Der Grundwert hat gewechselt: Eine Zunahme um "+M("p")+" % macht man nicht mit einer Abnahme um "+M("p")+" % rückgängig.",[M("{"+c+"/"+fk(P2)+"} ≈ "+fk(r4(c/P2))),M("1 - "+fk(r4(c/P2))+" ≈ "+fk(r4(back/100)))])}; }),
+    I("Prozent oder Prozentpunkte?",[],"",function(){ var a=pick([20,40,50]), b=a+a/10*pick([1,2]), d=b-a; return {fmt:"luecke",q:"Der Anteil des Stroms aus Sonnenenergie steigt in einer Gemeinde von "+a+" % auf "+b+" %. Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Der Anteil steigt um ___ Prozentpunkte, das ist eine relative Zunahme um ___.",gaps:[(function(){ var g=shGap([String(d),num(r2(d/a*100)),String(b)],0); g.w="Differenz der Prozentsätze."; return g; })(),(function(){ var g=shGap([num(r2(d/a*100))+" %",d+" %",b+" %"],0); g.w="Durch den alten Anteil dividiert."; return g; })()],tips:["Prozentpunkte: Differenz zweier Prozentsätze.","Relativ: durch "+a+" dividieren."],sol:so("Prozentpunkte sind eine absolute, Prozent eine relative Angabe.",[M(b+" - "+a+" = "+d),M("{"+d+"/"+a+"} = "+fk(r4(d/a)))])}; })]};
+});
+
+K("pk13","Sandkörner und Festplatten","Gleitkommadarstellung und Rechenregeln",3,["p.sci","p.regel"],function(){
+  var m=pick([1.5,2,2.5,4]);
+  var S=pick([2,4,8]), F=pick([2,4,5]), cnt=S*1e12/(F*1e6), ce=Math.floor(Math.log10(cnt)+1e-9), cm=r4(cnt/Math.pow(10,ce));
+  var mass=pick([5,6,8]), tot=mass*1e3/(m*1e-3), te=Math.floor(Math.log10(tot)+1e-9), tm=tot/Math.pow(10,te), br=pick([2,3,4]), len=tot*br*1e-4, L=len/1000;
+  return {angabe:"<p>"+pm("s","Ein Sandkorn hat eine Masse von etwa "+M(fk(m)+" * 10^(-3)")+" g und ist etwa "+M(br+" * 10^(-4)")+" m breit.")+" "+pm("k","In einem Kübel sind "+mass+" kg Sand.")+" "+pm("d","Eine Festplatte speichert "+M(S+" * 10^12")+" Byte, ein Foto braucht "+M(F+" * 10^6")+" Byte.")+"</p>",parts:[
+    I("Sandkörner im Kübel",["s","k"],"etwa "+M(fk(r2(tm))+" * 10^"+te)+" Sandkörner",function(){ return {q:"Berechne die Anzahl der Sandkörner im Kübel. Gib sie in der Form "+M("m * 10^k")+" mit "+M("1 <= m < 10")+" an ("+M("m")+" auf zwei Nachkommastellen).",fields:[{l:M("m ≈"),r:r2(tm),tol:.011},{l:M("k ="),r:te}],tips:[mass+" kg sind "+M(mass+" * 10^3")+" g.","Gesamtmasse durch Masse eines Korns: Hochzahlen subtrahieren."],sol:so("Potenzen dividieren: Hochzahlen subtrahieren, "+M("3 - (-3) = 6")+".",[M("{"+mass+" * 10^3/"+fk(m)+" * 10^(-3)} ≈ "+fk(r4(mass/m))+" * 10^6"),M("≈ "+fk(r2(tm))+" * 10^"+te)])}; }),
+    I("Eine Kette aus Sand",["s"],"Kette etwa "+num(r2(L))+" km",function(){ return {q:"Alle Sandkörner des Kübels werden in einer Reihe aneinandergelegt. Berechne die Länge der Kette in Kilometern (zwei Nachkommastellen).",fields:[{l:"Länge ≈",r:r2(L),tol:L*.006+.011,u:"km"}],tips:["Anzahl mal Breite eines Korns.","1 km = "+M("10^3")+" m."],sol:so("Potenzen multiplizieren: Hochzahlen addieren.",[M(fk(r2(tm))+" * 10^"+te+" * "+br+" * 10^(-4)")+" m ≈ "+num(r2(L))+" km"])}; }),
+    I("Fotos auf der Festplatte",["d"],"etwa "+M(fk(cm)+" * 10^"+ce)+" Fotos",function(){ return {q:"Berechne, wie viele Fotos auf die Festplatte passen. Gib die Anzahl in Gleitkommadarstellung "+M("m * 10^k")+" mit "+M("1 <= m < 10")+" an.",fields:[{l:M("m ="),r:cm,tol:.011},{l:M("k ="),r:ce}],tips:["Speicher durch Größe eines Fotos.","Die Mantisse muss zwischen 1 und 10 liegen."],sol:so("Mantisse anpassen heißt Hochzahl anpassen.",[M("{"+S+" * 10^12/"+F+" * 10^6} = "+fk(S/F)+" * 10^6 = "+fk(cm)+" * 10^"+ce)])}; }),
+    I("Die Rechenregel dahinter",[],"",function(){ return {fmt:"mc",pick:1,q:"Kreuze den Term an, der für alle ganzen Zahlen "+M("a")+" und "+M("b")+" gleich "+M("{6 * 10^a/2 * 10^b}")+" ist.",items:pa1({s:M("3 * 10^(a - b)"),w:"Zahlen dividieren, Hochzahlen subtrahieren."},[{s:M("4 * 10^(a - b)"),w:"6 durch 2 ist 3, nicht 6 minus 2."},{s:M("3 * 10^({a/b})"),w:"Hochzahlen werden subtrahiert, nicht dividiert."},{s:M("3 * 10^(a + b)"),w:"Addiert wird beim Multiplizieren."},{s:M("3 * 1^(a - b)"),w:"Die Basis 10 bleibt."}]),tips:["Zahlen und Zehnerpotenzen getrennt behandeln.","Prüf mit "+M("a = 3, b = 1")+"."],sol:so(PO_MERK,[M("{6/2} * {10^a/10^b} = 3 * 10^(a - b)")])}; })]};
+});
+
+K("pk14","Miete und Teuerung","Gesamtfaktor, mittlerer Wachstumsfaktor, Wurzeln",3,["p.mwf","p.wurzel"],function(){
+  var m=pick([600,700,800]), P=[pick([3,4]),pick([8,9,10]),pick([5,6]),pick([2,3])], G=P.reduce(function(s,p){ return s*(1+p/100); },1), q=Math.pow(G,.25), E=m*G, n=pick([8,10,12]), Z=pick([1.5,1.6,2]), z=Math.pow(Z,1/n);
+  return {angabe:"<p>"+pm("m","Eine Wohnung kostet "+m+" € Miete im Monat.")+" "+pm("p","In vier aufeinanderfolgenden Jahren steigt die Miete um "+P.map(function(x){ return x+" %"; }).join(", ").replace(/, ([^,]*)$/," und $1")+".")+"</p>",parts:[
+    I("Die Miete nach vier Jahren",["m","p"],"Miete danach "+num(r2(E))+" €, Gesamtfaktor etwa "+num(r4(G)),function(){ return {q:"Berechne den Gesamtfaktor (vier Nachkommastellen) und die Miete nach den vier Jahren (auf Cent genau).",fields:[{l:"Gesamtfaktor ≈",r:r4(G),tol:.00011},{l:"Miete ≈",r:r2(E),tol:.1,u:"€"}],tips:["Aus jedem Prozentsatz einen Faktor machen.","Alle vier Faktoren multiplizieren."],sol:so("Aufeinanderfolgende Änderungen: Faktoren multiplizieren.",[M(P.map(function(x){ return fk(1+x/100); }).join(" * ")+" ≈ "+fk(r4(G))),M(m+" * "+fk(r4(G))+" ≈ "+fk(r2(E)))])}; }),
+    I("Das mittlere Jahr",["p"],"im Mittel etwa "+num(r2((q-1)*100))+" % pro Jahr",function(){ return {q:"Berechne die mittlere jährliche Zunahme in Prozent (zwei Nachkommastellen).",fields:[{l:"mittlere Zunahme ≈",r:r2((q-1)*100),tol:.011,u:"%"}],tips:["Gesucht ist ein Faktor, der viermal hintereinander den Gesamtfaktor ergibt.","Vierte Wurzel."],sol:so("Mittlerer Wachstumsfaktor: "+M("root(n,G)")+".",[M("root(4,"+fk(r4(G))+") ≈ "+num(q,4)),"Denkfalle: Der Durchschnitt der Prozentsätze ("+num((P[0]+P[1]+P[2]+P[3])/4)+" %) ist etwas zu groß."])}; }),
+    I("Als Potenz geschrieben",[],"",function(){ return {fmt:"mc",pick:1,q:"Eine andere Miete wird in "+n+" Jahren auf das "+num(Z)+"-Fache steigen. Kreuze den Term für den mittleren jährlichen Wachstumsfaktor an.",items:pa1({s:M(fk(Z)+"^({1/"+n+"})"),w:"Das ist "+M("root("+n+","+fk(Z)+")")+"."},[{s:M("{"+fk(Z)+"/"+n+"}"),w:"Faktoren werden multipliziert, nicht addiert."},{s:M(fk(Z)+"^"+n),w:"Das wäre das Wachstum in "+n+" solchen Zeiträumen."},{s:M(fk(Z)+"^(-"+n+")"),w:"Negative Hochzahl heißt Kehrwert."},{s:M("1 + {"+fk(r2(Z-1))+"/"+n+"}"),w:"Das verteilt die Zunahme gleichmäßig in Euro, nicht in Prozent."}]),tips:["Der Faktor, "+n+"-mal multipliziert, muss "+num(Z)+" ergeben.","Wurzel als Potenz schreiben."],sol:so(M("root(n,x) = x^({1/n})")+".",[M(fk(Z)+"^({1/"+n+"}) ≈ "+num(z,4))])}; }),
+    I("Von Jahren zu Monaten",[],"",function(){ var j=pick([3,6,9,12]), f=Math.pow(1+j/100,1/12); return {q:"Eine Zahlung wächst um "+j+" % pro Jahr. Berechne den gleichwertigen Faktor pro Monat (fünf Nachkommastellen).",fields:[{l:"Faktor pro Monat ≈",r:Math.round(f*1e5)/1e5,tol:.000011}],tips:["Zwölf gleiche Monatsfaktoren ergeben "+M(fk(1+j/100))+".","Zwölfte Wurzel."],sol:so("Kürzerer Zeitraum: Wurzel ziehen.",[M("root(12,"+fk(1+j/100)+") ≈ "+num(f,5))])}; })]};
+});
+
+K("pk15","Die Schachtel ohne Deckel","Polynomfunktion dritten Grades im Sachzusammenhang",4,["y.poly"],function(){
+  var a,b; do{ a=pick([20,24,30]); b=pick([10,12,16]); }while(a<=b); var V=function(x){ return x*(a-2*x)*(b-2*x); }, xm=((a+b)-Math.sqrt(a*a+b*b-a*b))/6, c=[4,-2*(a+b),a*b,0], x0=pick([1,2,3]);
+  return {angabe:"<p>"+pm("k","Aus einem Karton mit "+a+" cm Länge und "+b+" cm Breite werden an den vier Ecken gleich große Quadrate mit der Seitenlänge "+M("x")+" (in cm) ausgeschnitten.")+" "+pm("v","Der Rest wird zu einer Schachtel ohne Deckel aufgebogen. Ihr Volumen in cm³ ist "+M("V(x) = x * ("+a+" - 2x) * ("+b+" - 2x)")+".")+"</p>",parts:[
+    I("Ein erstes Beispiel",["v"],M("V("+x0+") = "+V(x0))+" cm³",function(){ return {q:"Berechne das Volumen für "+M("x = "+x0)+".",fields:[{l:M("V("+x0+") ="),r:V(x0),u:"cm³"}],tips:["Einsetzen.","Länge, Breite und Höhe der Schachtel getrennt ausrechnen."],sol:so("Volumen: Länge mal Breite mal Höhe.",[M(x0+" * "+(a-2*x0)+" * "+(b-2*x0)+" = "+V(x0))])}; }),
+    I("Welche x sind möglich?",["k"],"sinnvoll für "+M("0 < x < "+b/2),function(){ return {q:"Gib alle Nullstellen von "+M("V")+" der Größe nach an. Überleg dabei, welche Werte für "+M("x")+" bei der Schachtel sinnvoll sind.",fields:[{l:"kleinste Nullstelle:",r:0},{l:"mittlere Nullstelle:",r:b/2,w:"Größer darf "+M("x")+" nicht werden, sonst bleibt von der Breite nichts übrig."},{l:"größte Nullstelle:",r:a/2,w:"Diese Nullstelle gehört zum Term, passt aber nicht mehr zum Karton."}],tips:["Ein Produkt ist 0, wenn einer der Faktoren 0 ist.","Drei Faktoren, drei Nullstellen."],sol:so("Produktform: Nullstellen direkt ablesen.",[M("x = 0")+", "+M(b+" - 2x = 0")+", "+M(a+" - 2x = 0"),"Für die Schachtel zählt nur "+M("0 < x < "+b/2)+"."])}; }),
+    I("Das größte Volumen",["v"],"größtes Volumen bei "+M("x ≈ "+fk(r2(xm)))+" cm: etwa "+num(r2(V(xm)))+" cm³",function(){ return {q:"Bestimme mit Technologie die Seitenlänge "+M("x")+", bei der das Volumen am größten ist, und dieses Volumen (jeweils zwei Nachkommastellen).",fields:[{l:M("x ≈"),r:r2(xm),tol:.011,u:"cm"},{l:"größtes Volumen ≈",r:r2(V(xm)),tol:.06,u:"cm³"}],tips:["In GeoGebra: V(x) eingeben und Extremum(V) verwenden.","Nur der Hochpunkt zwischen 0 und "+b/2+" passt."],sol:{viz:vPlane([0,b/2+1],[0,Math.ceil(V(xm)/100)*100+100],{W:520,H:340,xl:"x",yl:"V(x)",sx:1,sy:Math.ceil(V(xm)/500)*100,pad:{pl:56},pre:function(P){ P.fn(V,"--ink-3",2.6,{from:0,to:b/2}); }}),merk:"Das größte Volumen gehört zum Hochpunkt im sinnvollen Bereich.",steps:[{t:"Hochpunkt.",m:M("("+fk(r2(xm))+" | "+fk(r2(V(xm)))+")"),a:function(Q){ Q.Pt(xm,V(xm),"","--dy",0); }}]}}; }),
+    I("Der Grad",["v"],"",function(){ return {fmt:"mc",pick:2,q:"Kreuze die beiden zutreffenden Aussagen über die Funktion "+M("V")+" (für alle reellen "+M("x")+") an.",items:pa2([{s:M("V")+" ist eine Polynomfunktion vom Grad 3.",w:"Dreimal "+M("x")+" multipliziert: "+M(polyStr(c))+"."},{s:M("V")+" hat genau eine Wendestelle.",w:"Jede Polynomfunktion dritten Grades hat genau eine."},{s:M("V")+" hat drei verschiedene Nullstellen.",w:"0, "+b/2+" und "+a/2+"."}],[{s:M("V")+" ist eine Polynomfunktion vom Grad 2.",w:"Auch der erste Faktor "+M("x")+" zählt."},{s:M("V")+" hat drei lokale Extremstellen.",w:"Grad 3: höchstens zwei."},{s:M("V")+" hat keine Nullstelle.",w:"Es sind drei."},{s:"Der Koeffizient von "+M("x^3")+" ist −4.",w:M("x * (-2x) * (-2x) = 4x^3")+"."}]),tips:["Ausmultiplizieren.","Grad 3: höchstens 3 Nullstellen, 2 Extremstellen, 1 Wendestelle."],sol:so(PY_MERK,[M("V(x) = "+polyStr(c))])}; })]};
+});
+
+K("pk16","Das Windrad","Potenzfunktion mit Hochzahl 3: Parameter, Werte, Umkehrung",4,["y.pot"],function(){
+  var c=pick([2,2.5,4]), v0=pick([4,5,6]), P0=c*v0*v0*v0, v1=pick([8,9,11]), P2=pick([1500,2000,3000]), v2=Math.cbrt(P2/c);
+  return {angabe:"<p>"+pm("p","Die Leistung eines Windrads ist proportional zur dritten Potenz der Windgeschwindigkeit: "+M("P(v) = c * v^3")+" ("+M("v")+" in m/s, "+M("P(v)")+" in kW).")+" "+pm("w","Bei "+v0+" m/s liefert das Windrad "+num(P0)+" kW.")+"</p>",parts:[
+    I("Der Parameter c",["p","w"],M("P(v) = "+fk(c)+" * v^3"),function(){ return {q:"Berechne den Parameter "+M("c")+".",fields:[{l:M("c ="),r:c,tol:.0011}],tips:["Das Wertepaar einsetzen.",M(fk(P0)+" = c * "+v0+"^3")+"."],sol:so("Ein Wertepaar legt den Faktor einer Potenzfunktion fest.",[M("c = {"+fk(P0)+"/"+v0*v0*v0+"} = "+fk(c))])}; }),
+    I("Mehr Wind",["p"],M("P("+v1+") = "+fk(c*v1*v1*v1))+" kW",function(){ return {q:"Berechne die Leistung bei "+v1+" m/s.",fields:[{l:M("P("+v1+") ="),r:r2(c*v1*v1*v1),tol:.011,u:"kW"}],tips:["Einsetzen.","Zuerst potenzieren, dann multiplizieren."],sol:so("Vorrang: Potenz vor Punktrechnung.",[M(fk(c)+" * "+v1+"^3 = "+fk(c*v1*v1*v1))])}; }),
+    I("Welcher Wind ist nötig?",["p"],"etwa "+num(r2(v2))+" m/s für "+num(P2)+" kW",function(){ return {q:"Berechne, bei welcher Windgeschwindigkeit das Windrad "+num(P2)+" kW liefert (zwei Nachkommastellen).",fields:[{l:M("v ≈"),r:r2(v2),tol:.011,u:"m/s"}],tips:[M(fk(c)+" * v^3 = "+P2)+".","Durch "+num(c)+" dividieren, dann dritte Wurzel."],sol:so("Umkehrung der dritten Potenz: dritte Wurzel.",[M("v = root(3,{"+P2+"/"+fk(c)+"}) ≈ "+fk(r2(v2)))])}; }),
+    I("Halber Wind",["p"],"",function(){ var k=pick([[.5,"halbiert","{1/8}"],[2,"verdoppelt","8"],[3,"verdreifacht","27"]]); var F=k[0]===.5?["{1/2}","{1/6}","{1/4}","{1/3}"]:k[0]===2?["2","4","6","9"]:["3","6","9","12"]; return {fmt:"mc",pick:1,q:"Die Windgeschwindigkeit "+(k[0]===.5?"halbiert":k[1])+" sich. Kreuze an, mit welchem Faktor sich die Leistung ändert.",items:pa1({s:"mit dem Faktor "+M(k[2]),w:M("("+fk(k[0])+")^3")+"."},F.map(function(x){ return {s:"mit dem Faktor "+M(x),w:"Der Faktor wird mit 3 potenziert."}; })),tips:["Ersetz "+M("v")+" durch "+M(fk(k[0])+" * v")+".","Der Faktor wird mitpotenziert."],sol:so(M("c * (k * v)^3 = k^3 * c * v^3")+".",[M("("+fk(k[0])+")^3 = "+fk(k[0]*k[0]*k[0]))])}; })]};
+});
+
+K("pk17","Laufzeiten beim Schulsporttag","Mittelwert, Median, Quartile, Ausreißer",9,["d.kenn","d.streu"],function(){
+  var a,q,g=0; do{ a=zSort(zData(12,190,260)); q=zQuart(a); g++; }while((q.q2===Math.round(zMean(a))||!distinct([q.q1,q.q2,q.q3,q.q3-q.q1]))&&g<999); var m=zMean(a), x=pick([420,480,540]), b=a.concat([x]);
+  return {angabe:"<p>"+pm("l","Zwölf Jugendliche laufen 1000 Meter. Ihre Zeiten in Sekunden:")+"</p><p class='mono'>"+zList(shuffle(a))+"</p>",parts:[
+    I("Mittelwert und Median",["l"],"Mittelwert "+num(r2(m))+" s, Median "+num(q.q2)+" s",function(){ return {q:"Berechne den Mittelwert (zwei Nachkommastellen) und den Median.",fields:[{l:"Mittelwert ≈",r:r2(m),tol:.011,u:"s"},{l:"Median =",r:q.q2,tol:.011,u:"s"}],tips:["Mittelwert: Summe durch 12.","Median: ordnen, dann die beiden mittleren Werte."],sol:so(Z_MERK_MITTE,[{t:"Geordnet.",m:zList(a)},M("{"+fk(m*12)+"/12} ≈ "+fk(r2(m))),"Median "+num(q.q2)])}; }),
+    I("Quartile und Quartilsabstand",["l"],M("q_1 = "+fk(q.q1)+", q_3 = "+fk(q.q3)),function(){ return {q:"Bestimme das untere Quartil, das obere Quartil und den Quartilsabstand.",fields:[{l:M("q_1 ="),r:q.q1,tol:.011},{l:M("q_3 ="),r:q.q3,tol:.011},{l:"Quartilsabstand =",r:q.q3-q.q1,tol:.011,u:"s"}],tips:["Untere und obere Hälfte haben je sechs Werte.","Quartile sind die Mediane der Hälften."],sol:so(Z_MERK_BOX,[zList(a.slice(0,6))+": "+num(q.q1),zList(a.slice(6))+": "+num(q.q3)])}; }),
+    I("Ein Nachzügler",["l"],"",function(){ return {q:"Eine dreizehnte Person muss wegen Seitenstechens gehen und braucht "+x+" Sekunden. Berechne, um wie viele Sekunden der Mittelwert dadurch steigt (zwei Nachkommastellen), und gib den neuen Median an.",fields:[{l:"Mittelwert steigt um ≈",r:r2(zMean(b)-m),tol:.021,u:"s"},{l:"neuer Median =",r:zMed(b),tol:.011,u:"s"}],tips:["Neue Summe durch 13.","Bei 13 Werten ist der 7. Wert der Median."],sol:so(Z_MERK_MITTE,[M("{"+fk(zMean(b)*13)+"/13} ≈ "+fk(r2(zMean(b)))),"Siebter Wert der geordneten Liste: "+num(zMed(b))+"."])}; }),
+    I("Welche Kennzahl passt?",[],"",function(){ return {fmt:"mc",pick:1,q:"Mit dem Nachzügler soll eine Kennzahl eine typische Laufzeit der Gruppe beschreiben. Kreuze die beste Wahl mit richtiger Begründung an.",items:pa1({s:"Der Median, weil ihn ein einzelner sehr großer Wert kaum verändert.",w:"Der Median schaut nur auf die Mitte."},[{s:"Der Mittelwert, weil ihn ein einzelner sehr großer Wert kaum verändert.",w:"Der Mittelwert reagiert stark auf Ausreißer."},{s:"Das Maximum, weil es alle Werte berücksichtigt.",w:"Das Maximum ist nur ein einziger Wert."},{s:"Die Spannweite, weil sie in der Mitte der Werte liegt.",w:"Die Spannweite misst Streuung, keine Lage."},{s:"Der Median, weil er immer größer als der Mittelwert ist.",w:"Hier ist er sogar kleiner, und eine solche Regel gibt es nicht."}]),tips:["Welche Kennzahl ist robust gegen Ausreißer?","Prüf auch die Begründung."],sol:so(Z_MERK_MITTE,["Mittelwert "+num(r2(zMean(b)))+" s, Median "+num(zMed(b))+" s."])}; })]};
+});
+
+K("pk18","Die Tombola","Laplace, Ziehen ohne Zurücklegen, mindestens ein Gewinn",9,["d.lap","d.baum"],function(){
+  var N=pick([40,50,60]), h=pick([2,3,4]), t=pick([8,10,12]), w=h+t, n=N-w, p1=w/N, bb=n/N*(n-1)/(N-1), ge=2*w/N*n/(N-1), pr=pick([5,6]), E=pick([2,3]);
+  return {angabe:"<p>"+pm("n","In einer Trommel sind "+N+" Lose:")+" "+pm("g",h+" Hauptpreise, "+t+" Trostpreise und "+n+" Nieten.")+" "+pm("z","Anna zieht als Erste zwei Lose und legt sie nicht zurück.")+"</p>",parts:[
+    I("Das erste Los",["n","g"],"Gewinn beim ersten Los: "+M("{"+w+"/"+N+"}"),function(){ return {q:"Berechne die Wahrscheinlichkeit, dass das erste Los ein Hauptpreis ist, und die Wahrscheinlichkeit, dass es irgendein Preis ist (vier Nachkommastellen).",fields:[{l:"Hauptpreis: P =",r:r4(h/N),tol:.00051},{l:"irgendein Preis: P =",r:r4(p1),tol:.00051}],tips:["Günstige durch mögliche.","Preise insgesamt: "+h+" + "+t+"."],sol:so(Z_MERK_LAP,[M("{"+h+"/"+N+"} ≈ "+fk(r4(h/N))),M("{"+w+"/"+N+"} ≈ "+fk(r4(p1)))])}; }),
+    I("Zwei Nieten",["z","g"],"zwei Nieten: etwa "+num(r4(bb)),function(){ return {q:"Berechne die Wahrscheinlichkeit, dass beide Lose Nieten sind (vier Nachkommastellen).",fields:[{l:"P ≈",r:r4(bb),tol:.00051}],tips:["Pfad Niete, Niete.","Beim zweiten Los ist eine Niete weniger da."],sol:so(Z_MERK_BAUM,[M("{"+n+"/"+N+"} * {"+(n-1)+"/"+(N-1)+"} ≈ "+fk(r4(bb)))])}; }),
+    I("Mindestens ein Preis",["z"],"mindestens ein Preis: etwa "+num(r4(1-bb)),function(){ return {q:"Berechne die Wahrscheinlichkeit, dass mindestens eines der beiden Lose ein Preis ist, und die Wahrscheinlichkeit, dass es genau eines ist (vier Nachkommastellen).",fields:[{l:"mindestens eines: P ≈",r:r4(1-bb),tol:.0011},{l:"genau eines: P ≈",r:r4(ge),tol:.0011}],tips:["Mindestens eines: Gegenereignis von „keines“.","Genau eines: zwei Pfade."],sol:so("Mindestens eines = 1 − P(keines).",[M("1 - "+fk(r4(bb))+" = "+fk(r4(1-bb))),M("2 * {"+w+"/"+N+"} * {"+n+"/"+(N-1)+"} ≈ "+fk(r4(ge)))])}; }),
+    I("Was stimmt?",["n","z"],"",function(){ return {fmt:"mc",pick:2,q:"Anna hat beim ersten Los eine Niete gezogen. Kreuze die beiden zutreffenden Aussagen an.",items:pa2([{s:"Jetzt sind noch "+w+" Preise unter "+(N-1)+" Losen.",w:"Nur eine Niete fehlt."},{s:"Die Wahrscheinlichkeit für einen Preis ist beim zweiten Los etwas größer als beim ersten.",w:"Gleich viele Preise, ein Los weniger."}],[{s:"Die Wahrscheinlichkeit für einen Preis ist beim zweiten Los gleich groß wie beim ersten.",w:"Ohne Zurücklegen ändert sie sich."},{s:"Das zweite Los ist jetzt sicher ein Preis.",w:"Es sind noch "+(n-1)+" Nieten da."},{s:"Die Wahrscheinlichkeit für einen Hauptpreis ist jetzt "+M("{"+(h-1)+"/"+(N-1)+"}")+".",w:"Es sind noch alle "+h+" Hauptpreise da."},{s:"Die Wahrscheinlichkeit für eine weitere Niete ist jetzt "+M("{"+n+"/"+(N-1)+"}")+".",w:"Es sind nur noch "+(n-1)+" Nieten da."}]),tips:["Was ist jetzt noch in der Trommel?","Zähl Preise und Nieten neu."],sol:so(Z_MERK_BAUM,["Noch "+w+" Preise und "+(n-1)+" Nieten, zusammen "+(N-1)+"."])}; })]};
+});
+
+K("pk19","Die Riesenschaukel","Sinusfunktion deuten: Mittellinie, Amplitude, Periode, Werte",10,["w.mod"],function(){
+  var d=pick([4,5,6]), a=pick([1.5,2,2.5,3]), T=pick([4,5,8]), t0=T/4, f=function(t){ return d+a*Math.sin(2*W_PI/T*t); }, t1; do{ t1=pick([.5,1,1.5,2.5]); }while(Math.abs(t1%(T/4))<1e-9); var L=r2(d+a/2);
+  return {angabe:"<p>"+pm("h","In einem Vergnügungspark schwingt eine Gondel auf und ab. Ihre Höhe über dem Boden wird durch "+M("h(t) = "+d+" + "+fk(a)+" * sin({2π/"+T+"} * t)")+" beschrieben.")+" "+pm("t",M("t")+" ist die Zeit in Sekunden, "+M("h(t)")+" die Höhe in Metern.")+"</p>",parts:[
+    I("Oben und unten",["h"],"zwischen "+num(d-a)+" m und "+num(d+a)+" m",function(){ return {q:"Gib die größte und die kleinste Höhe der Gondel an.",fields:[{l:"größte Höhe:",r:d+a,u:"m"},{l:"kleinste Höhe:",r:d-a,u:"m"}],tips:["Der Sinus liegt zwischen −1 und 1.","Mittellinie plus oder minus Amplitude."],sol:so("Extremwerte: "+M("d + a")+" und "+M("d - a")+".",[M(d+" + "+fk(a)+" = "+fk(d+a)),M(d+" - "+fk(a)+" = "+fk(d-a))])}; }),
+    I("Die Dauer einer Schwingung",["h","t"],"Periode "+T+" s, erster Hochpunkt nach "+num(t0)+" s",function(){ return {q:"Gib die Periode an und berechne, wann die Gondel zum ersten Mal ganz oben ist.",fields:[{l:"Periode:",r:T,u:"s"},{l:"erstes Mal ganz oben nach",r:t0,tol:.011,u:"s"}],tips:["Periode: "+M("{2π/b}")+", hier steht "+M("b = {2π/"+T+"}")+".","Der Sinus erreicht nach einer Viertelperiode seinen Hochpunkt."],sol:so("Hochpunkt des Sinus nach einem Viertel der Periode.",["Periode "+T+" s",M("{"+T+"/4} = "+fk(t0))])}; }),
+    I("Zu einem bestimmten Zeitpunkt",["h"],"",function(){ return {q:"Berechne die Höhe der Gondel zum Zeitpunkt "+M("t = "+fk(t1))+" (zwei Nachkommastellen).",fields:[{l:M("h("+fk(t1)+") ≈"),r:r2(f(t1)),tol:.011,u:"m"}],tips:["Einsetzen.","Der Taschenrechner muss auf Bogenmaß (RAD) stehen."],sol:so("Bei "+M("sin(b * t)")+" mit "+M("π")+" rechnet man im Bogenmaß.",[M("h("+fk(t1)+") = "+d+" + "+fk(a)+" * sin({2π/"+T+"} * "+fk(t1)+") ≈ "+fk(r2(f(t1)))),"Denkfalle: Im Gradmodus käme fast genau "+d+" m heraus."])}; }),
+    I("Eine andere Schaukel",["h"],"",function(){ return {fmt:"luecke",q:"Eine zweite Gondel schwingt gleich hoch, aber doppelt so schnell. Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Ihre Periode ist ___, und in "+M("h(t) = "+d+" + "+fk(a)+" * sin(b * t)")+" muss "+M("b")+" ___ werden.",gaps:[(function(){ var g=shGap([num(T/2)+" s",T+" s",2*T+" s"],0); g.w="Doppelt so schnell: halbe Dauer."; return g; })(),(function(){ var g=shGap(["verdoppelt","halbiert","um 2 vergrößert"],0); g.w=M("b = {2π/p}")+": halbe Periode, doppeltes "+M("b")+"."; return g; })()],tips:["Doppelt so schnell: Wie lang dauert dann eine Schwingung?",M("b = {2π/p}")+"."],sol:so("Periode und "+M("b")+" sind indirekt proportional.",[M("p = "+fk(T/2)+", b = {2π/"+fk(T/2)+"}")])}; })]};
+});
+
+K("pk20","Zwei Töne","Amplitude und Periode vergleichen, Frequenz berechnen",10,["w.param"],function(){
+  var a=pick([2,3]), p=pick([4,5,8]), k=2, a2=a===2?1:1.5, b=2*W_PI/p, F=function(t){ return a*Math.sin(b*t); }, G=function(t){ return a2*Math.sin(k*b*t); };
+  var P=gfig(560,320,[0,p*1.5],[-3.5,3.5],"t in ms","",1,1,function(Q){ Q.fn(F,"--dx",3); Q.fn(G,"--dy",3); Q.label(p/4,a,"f","--dx",{dy:-8}); Q.label(p/8*5,a2,"g","--dy",{dy:-8}); });
+  return {angabe:"<p>"+pm("a","Zwei Stimmgabeln erzeugen Töne. Die Abbildung zeigt die Schwingungen "+M("f(t) = a * sin(b * t)")+" und "+M("g(t) = c * sin(d * t)")+".")+" "+pm("t",M("t")+" ist die Zeit in Millisekunden.")+"</p>"+P().svg.outerHTML,parts:[
+    I("Der erste Ton",["a"],M("f(t) = "+a+" * sin({2π/"+p+"} * t)"),function(){ return {q:"Lies die Amplitude und die Periode von "+M("f")+" ab und berechne "+M("b")+" (zwei Nachkommastellen).",fields:[{l:"Amplitude:",r:a,tol:.051},{l:"Periode:",r:p,tol:.051,u:"ms"},{l:M("b ≈"),r:r2(b),tol:.011}],tips:["Amplitude: höchster Wert.","Eine Periode umfasst einen Berg und ein Tal. "+M("b = {2π/p}")+"."],sol:so(W_MERK_PAR,[M("b = {2π/"+p+"} ≈ "+fk(r2(b)))])}; }),
+    I("Der zweite Ton",["a"],"Amplitude "+num(a2)+", Periode "+num(p/k)+" ms",function(){ return {q:"Lies die Amplitude und die Periode von "+M("g")+" ab.",fields:[{l:"Amplitude:",r:a2,tol:.051},{l:"Periode:",r:p/k,tol:.051,u:"ms"}],tips:["Achte auf die niedrigere Kurve.","Wo beginnt die zweite Welle?"],sol:so(W_MERK_PAR,["Amplitude "+num(a2)+", Periode "+num(p/k)+" ms"])}; }),
+    I("Wie oft pro Sekunde?",["t"],"",function(){ return {q:"Die Frequenz gibt an, wie viele Schwingungen in einer Sekunde stattfinden (Einheit Hertz). Berechne die Frequenzen der beiden Töne.",fields:[{l:"Frequenz von "+M("f")+":",r:1000/p,tol:.011,u:"Hz"},{l:"Frequenz von "+M("g")+":",r:1000*k/p,tol:.011,u:"Hz"}],tips:["Eine Sekunde hat 1000 Millisekunden.","1000 durch die Periode in ms."],sol:so("Frequenz: Anzahl der Perioden pro Sekunde.",[M("{1000/"+p+"} = "+fk(1000/p)),M("{1000/"+fk(p/k)+"} = "+fk(1000*k/p))])}; }),
+    I("Laut und hoch",["a"],"",function(){ return {fmt:"mc",pick:1,q:"Eine größere Amplitude bedeutet einen lauteren Ton, eine größere Frequenz einen höheren. Kreuze die zutreffende Aussage an.",items:pa1({s:M("f")+" ist lauter und tiefer als "+M("g")+".",w:"Größere Amplitude, längere Periode, also kleinere Frequenz."},[{s:M("f")+" ist lauter und höher als "+M("g")+".",w:"Die längere Periode von "+M("f")+" bedeutet eine kleinere Frequenz."},{s:M("f")+" ist leiser und höher als "+M("g")+".",w:"Die Amplitude von "+M("f")+" ist größer."},{s:M("f")+" ist leiser und tiefer als "+M("g")+".",w:"Die Amplitude von "+M("f")+" ist größer."},{s:"Beide Töne sind gleich hoch.",w:"Die Perioden sind verschieden."}]),tips:["Vergleiche zuerst die Höhen der Wellen.","Lange Periode heißt wenige Schwingungen pro Sekunde."],sol:so("Amplitude: Lautstärke. Frequenz: Tonhöhe.",["Amplituden "+a+" und "+num(a2)+", Frequenzen "+num(1000/p)+" Hz und "+num(1000*k/p)+" Hz."])}; })]};
+});
+})();
+
+/* ══════════ Probeschularbeit · eigene Aufgaben · Linie 11 (Gleichungen und Modelle) ══════════ */
+(function(){
+/* Ungleichungen */
+PAdd("pa.g.probe","g.ungl","L","Zahlen in die Ungleichung einsetzen",function(){
+  var n=sr(1,4), k=pick([-2,-3,-4]), b=ri(1,9), lt=pick([0,1]), r=k*n+b, z=lt?"≤":"≥", ok=function(x){ return lt?k*x+b<=r:k*x+b>=r; };
+  var c=[-3,-2,-1,0,1,2,3].map(function(d){ return n+d; }), T=c.filter(ok), F=c.filter(function(x){ return !ok(x); }), I=function(x){ return {s:M("x = "+x),w:M(gT(k,b).replace("x",x<0?"("+x+")":x)+" = "+(k*x+b))+"."}; };
+  return {fmt:"mc",pick:2,q:"Gegeben ist die Ungleichung "+M(gT(k,b)+" "+z+" "+r)+". Kreuze die beiden Zahlen an, die sie erfüllen.",items:pa2(T.map(I),F.map(I)),tips:["Einsetzen genügt.","Oder zuerst lösen: Beim Dividieren durch "+num(k)+" dreht sich das Zeichen um."],sol:{merk:G_MU,steps:[{t:"Lösen.",m:M(gT(k,0)+" "+z+" "+(k*n))+" ⇒ "+M("x "+(lt?"≥":"≤")+" "+n)}]}};
+},null);
+PAdd("pa.g.budget","g.ungl","M","Höchstens so viele",function(){
+  var K=pick([["Eine Musikschule verleiht eine Trompete.","Einmalig","Monat","Monate"],["Eine Bootsvermietung am See verlangt für ein Tretboot Folgendes.","Einmalig","halbe Stunde","halbe Stunden"],["Eine Druckerei druckt Einladungen.","Einmalig","Bogen","Bögen"]]), g=ri(8,25), p=pick([7,9,11,12]), n=ri(4,9), B=g+p*n+ri(1,p-1);
+  return {fmt:"input",calc:true,q:K[0]+" "+K[1]+" sind "+g+" € zu zahlen, dazu "+p+" € pro "+K[2]+". Jemand möchte höchstens "+B+" € ausgeben. Berechne, wie viele "+K[3]+" sich höchstens ausgehen und wie viel Geld dabei übrig bleibt.",
+    fields:[{l:"höchstens:",r:n,w:"Hier wird abgerundet."},{l:"übrig:",r:B-g-p*n,u:"€"}],tips:[M(g+" + "+p+" * x ≤ "+B)+".","Es zählen nur ganze Zahlen."],sol:{merk:G_MU,steps:[{t:"Ungleichung.",m:M(p+" * x ≤ "+(B-g))},{t:"Lösen.",m:M("x ≤ "+fk(r2((B-g)/p)))+", also höchstens "+n},{t:"Rest.",m:M(B+" - "+g+" - "+p+" * "+n+" = "+(B-g-p*n))}]}};
+},null);
+PAdd("pa.g.uterm","g.ungl","L","Vom Satz zur Ungleichung",function(){
+  var g=ri(5,12)*100, p=ri(6,12), L=g+ri(4,9)*100;
+  return {fmt:"mc",pick:1,q:"Eine Band bekommt "+g+" € Gage und zusätzlich "+p+" € pro verkaufter Karte. Sie möchte mindestens "+num(L)+" € verdienen. "+M("x")+" ist die Zahl der verkauften Karten. Kreuze die passende Ungleichung an.",
+    items:pa1({s:M(g+" + "+p+" * x ≥ "+L),w:"Mindestens heißt ≥."},[{s:M(g+" + "+p+" * x ≤ "+L),w:"Das heißt „höchstens“."},{s:M(g+" * x + "+p+" ≥ "+L),w:"Die Gage gibt es nur einmal."},{s:M("("+g+" + "+p+") * x ≥ "+L),w:"Die Gage gilt nicht pro Karte."},{s:M(p+" * x ≥ "+L),w:"Die Gage fehlt."},{s:M(g+" + "+p+" * x = "+L),w:"Mehr ist auch erlaubt."}]),tips:["Welcher Betrag ist fest, welcher hängt von "+M("x")+" ab?","„Mindestens“ schließt mehr ein."],sol:{merk:"Mindestens: ≥. Höchstens: ≤.",steps:[M(g+" + "+p+" * x ≥ "+L)]}};
+},null);
+/* Zahl der Lösungen */
+PAdd("pa.g.hoehe","g.quad","M","Wo berührt die Gerade?",function(){
+  var h=sr(1,5), v=sr(1,6), q=h*h+v;
+  return {fmt:"input",q:"Gegeben ist die Funktion "+M("f(x) = "+gQ(-2*h,q))+". Bestimme die Zahl "+M("c")+", für die die Gleichung "+M("f(x) = c")+" genau eine reelle Lösung hat, und gib diese Lösung an.",fields:[{l:M("c ="),r:v,w:"Das ist die Höhe des Scheitels."},{l:M("x ="),r:h}],tips:["Bring "+M("c")+" auf die linke Seite und setz die Diskriminante null.","Oder such den Scheitel der Parabel."],
+    sol:{merk:G_MD,steps:[{t:"Diskriminante.",m:M((h<0?"("+h+")":h)+"^2 - ("+q+" - c) = 0")+" ⇒ "+M("c = "+v)},{t:"Lösung.",m:M("x = "+h)}]}};
+},null);
+PAdd("pa.g.qlu","g.quad","M","Zahl der Lösungen im Lückentext",function(){
+  var h=ri(2,7), t=pick([2,0]), q=h*h, z=t===2?"<":">";
+  return {fmt:"luecke",q:"Gegeben ist die Gleichung "+M("x^2 - "+2*h+" * x + c = 0")+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Für ___ hat die Gleichung ___.",
+    gaps:[Object.assign(shGap([M("c "+z+" "+q),M("c = "+q),M("c > 0")],0),{w:"Diskriminante: "+M(h+"^2 - c")+"."}),Object.assign(shGap(t===2?["zwei reelle Lösungen","keine reelle Lösung","unendlich viele reelle Lösungen"]:["keine reelle Lösung","zwei reelle Lösungen","unendlich viele reelle Lösungen"],0),{w:"Das Vorzeichen der Diskriminante entscheidet."})].map(function(g){ return g; }),
+    tips:["Berechne die Diskriminante mit dem Parameter "+M("c")+".","Prüf jede Kombination."],sol:{merk:G_MD,steps:[M(h+"^2 - c")+" ist "+(t===2?"positiv":"negativ")+" für "+M("c "+z+" "+q)+"."]}};
+},null);
+PAdd("pa.g.qaus","g.quad","M","Aussagen über eine quadratische Gleichung",function(){
+  var a=ri(1,4), b=a+ri(1,4), c=-(a+b), q=a*b;
+  return {fmt:"mc",pick:2,q:"Gegeben ist die Gleichung "+M(gQ(c,q)+" = 0")+". Kreuze die beiden zutreffenden Aussagen an.",items:pa2([{s:M("x = "+a)+" ist eine Lösung.",w:"Einsetzen ergibt 0."},{s:"Die Diskriminante ist positiv.",w:"Es gibt zwei Lösungen."},{s:"Die Summe der beiden Lösungen ist "+(a+b)+".",w:M(a+" + "+b+" = "+(a+b))+"."}],[{s:M("x = "+(-b))+" ist eine Lösung.",w:"Die Lösungen sind "+a+" und "+b+", beide positiv."},{s:"Es gibt genau eine reelle Lösung.",w:"Es sind zwei."},{s:"Der Graph von "+M("f(x) = "+gQ(c,q))+" schneidet die x-Achse nicht.",w:"Er schneidet sie bei "+a+" und "+b+"."},{s:"Das Produkt der beiden Lösungen ist "+num(-q)+".",w:M(a+" * "+b+" = "+q)+"."}]),tips:["Löse die Gleichung zuerst.","Dann jede Aussage prüfen."],sol:{merk:G_MD,steps:[M("(x - "+a+") * (x - "+b+") = 0")+", Lösungen "+a+" und "+b+"."]}};
+},null);
+/* Gleichungssysteme */
+PAdd("pa.g.raeder","g.sys","L","Autos und Motorräder",function(){
+  var K=pick([["Auf einem Parkplatz stehen "," Fahrzeuge, "," Autos und "," Motorräder. Zusammen haben sie "," Räder.",4,2],["In einem Stall leben "," Tiere, "," Schafe und "," Hühner. Zusammen haben sie "," Beine.",4,2],["In einem Jugendgästehaus gibt es "," Zimmer, "," Sechsbettzimmer und "," Vierbettzimmer. Zusammen haben sie "," Betten.",6,4]]), x=ri(8,25), y=ri(5,18), n=x+y, r=K[5]*x+K[6]*y, Z=function(l,q){ return M(l)+" und "+M(q); }; while(x===y){ y++; n=x+y; r=K[5]*x+K[6]*y; }
+  return {fmt:"mc",pick:1,q:K[0]+n+K[1]+M("a")+K[2]+M("m")+K[3]+r+K[4]+" Kreuze das passende Gleichungssystem an.",items:pa1({s:Z("a + m = "+n,K[5]+" * a + "+K[6]+" * m = "+r),w:"Jede Gleichung zählt etwas anderes."},[{s:Z("a + m = "+n,K[6]+" * a + "+K[5]+" * m = "+r),w:"Die Anzahlen sind vertauscht."},{s:Z("a + m = "+r,K[5]+" * a + "+K[6]+" * m = "+n),w:"Die rechten Seiten sind vertauscht."},{s:Z("a + m = "+n,"{a/"+K[5]+"} + {m/"+K[6]+"} = "+r),w:"Es wird multipliziert."},{s:Z("a - m = "+n,K[5]+" * a + "+K[6]+" * m = "+r),w:"Zusammen heißt addieren."}]),tips:["Was zählt die erste Zahl im Text, was die zweite?","Setz einfache Zahlen ein."],sol:{merk:"Eine Gleichung pro Bedingung.",steps:[M("a + m = "+n),M(K[5]+" * a + "+K[6]+" * m = "+r)]}};
+},null);
+PAdd("pa.g.misch","g.sys","M","Zwei Lösungen mischen",function(){
+  var c=pick([[5,20],[10,30],[10,50],[4,24]]), x=ri(1,6)*10, y=ri(1,6)*10, n,p; do{ x=ri(1,8)*10; y=ri(1,8)*10; n=x+y; p=(c[0]*x+c[1]*y)/n; }while(Math.abs(p*10-Math.round(p*10))>1e-9||x===y);
+  return {fmt:"input",calc:true,q:"Im Labor werden "+n+" ml einer Salzlösung mit "+num(p)+" % Salzgehalt gebraucht. Vorhanden sind eine Lösung mit "+c[0]+" % und eine mit "+c[1]+" %. Berechne, wie viele Milliliter von jeder Lösung gemischt werden müssen.",fields:[{l:c[0]+" %:",r:x,tol:.011,u:"ml"},{l:c[1]+" %:",r:y,tol:.011,u:"ml"}],tips:["Eine Gleichung für die Menge, eine für das Salz.",M(fk(c[0]/100)+" * x + "+fk(c[1]/100)+" * y = "+fk(r4(p*n/100)))+"."],sol:{merk:"Bei Mischungen addieren sich die Mengen und die Anteile des Stoffs.",steps:[{t:"Menge.",m:M("x + y = "+n)},{t:"Salz.",m:M(c[0]+" * x + "+c[1]+" * y = "+fk(p*n))},{t:"Lösung.",m:M("x = "+x)+", "+M("y = "+y)}]}};
+},null);
+PAdd("pa.g.parallel","g.sys","M","Parallele Geraden",function(){
+  var a=ri(1,3), b=ri(1,4), c=ri(2,9), f=pick([2,3,4]), T=[{s:"Für "+M("t = "+b*f)+" und "+M("d = "+(c*f+1))+" gibt es keine Lösung.",w:"Gleiche Steigung, verschiedene Abschnitte."},{s:"Für "+M("t = "+b*f)+" und "+M("d = "+c*f)+" gibt es unendlich viele Lösungen.",w:"Die zweite Gleichung ist das "+f+"-Fache der ersten."},{s:"Für "+M("t = "+(b*f+1))+" gibt es genau eine Lösung, egal wie groß "+M("d")+" ist.",w:"Verschiedene Steigungen."}];
+  var F=[{s:"Für "+M("t = "+b*f)+" gibt es immer genau eine Lösung.",w:"Dann sind die Geraden parallel oder gleich."},{s:"Für "+M("d = "+c*f)+" gibt es immer unendlich viele Lösungen.",w:"Auch "+M("t")+" muss passen."},{s:"Das System kann genau zwei Lösungen haben.",w:"Zwei Geraden treffen sich höchstens einmal oder sind gleich."},{s:"Für "+M("t = "+b*f)+" und "+M("d = 0")+" gibt es unendlich viele Lösungen.",w:"Dann sind die Geraden parallel."}];
+  return {fmt:"mc",pick:2,q:"Gegeben ist das Gleichungssystem "+M(gT(a,0)+" + "+(b===1?"":b+" * ")+"y = "+c)+" und "+M(a*f+" * x + t * y = d")+" mit reellen Zahlen "+M("t")+" und "+M("d")+". Kreuze die beiden zutreffenden Aussagen an.",items:pa2(T,F),tips:["Mit welcher Zahl muss man die erste Gleichung multiplizieren?","Stell dir zwei Geraden vor."],sol:{merk:G_MS,steps:[{t:"Mal "+f+".",m:M(a*f+" * x + "+b*f+" * y = "+c*f)}]}};
+},null);
+/* Kosten, Erlös, Gewinn */
+PAdd("pa.g.deut","g.kosten","L","Eine Gleichung im Betrieb deuten",function(){
+  var n=ri(3,9)*10, g=ri(2,8)*25, neg=pick([0,1]);
+  return {fmt:"mc",pick:1,q:"Eine Keramikwerkstatt stellt Tassen her. "+M("E(x)")+" ist der Erlös und "+M("K(x)")+" sind die Kosten in Euro für "+M("x")+" Tassen. Es gilt "+M("E("+n+") - K("+n+") = "+(neg?-g:g))+". Kreuze die richtige Deutung an.",items:pa1({s:"Bei "+n+" Tassen macht die Werkstatt "+g+" € "+(neg?"Verlust":"Gewinn")+".",w:"Erlös minus Kosten ist der Gewinn."},[{s:"Bei "+n+" Tassen macht die Werkstatt "+g+" € "+(neg?"Gewinn":"Verlust")+".",w:"Schau auf das Vorzeichen."},{s:"Jede der "+n+" Tassen kostet "+g+" €.",w:"Es geht um den Betrag für alle Tassen."},{s:"Die Gewinnschwelle liegt bei "+n+" Tassen.",w:"Dort wäre die Differenz 0."},{s:"Die Fixkosten betragen "+g+" €.",w:"Die Fixkosten sind "+M("K(0)")+"."},{s:"Mit der "+n+". Tasse steigt der Erlös um "+g+" €.",w:"Es wird kein Zuwachs beschrieben."}]),tips:["Was bedeutet Erlös minus Kosten?","Ist das Ergebnis positiv oder negativ?"],sol:{merk:G_MK,steps:[M("G("+n+") = "+(neg?-g:g))]}};
+},null);
+PAdd("pa.g.preis","g.kosten","M","Der nötige Preis",function(){
+  var n=pick([50,80,100,120]), d=pick([1.5,2,2.5,4]), v=pick([1.2,2.5,3,4.5]), F=n*d;
+  return {fmt:"input",calc:true,q:"Eine Schülerfirma stellt Schlüsselanhänger her. Die Fixkosten betragen "+num(F)+" €, das Material kostet "+eu(v)+" € pro Stück. Die Gewinnschwelle soll bei "+n+" Stück liegen. Berechne den nötigen Verkaufspreis und die gesamten Kosten für "+n+" Stück.",fields:[{l:"Preis:",r:r2(v+d),tol:.0051,u:"€"},{l:"Kosten:",r:r2(F+v*n),tol:.011,u:"€"}],tips:["Verteil die Fixkosten auf "+n+" Stück.","An der Gewinnschwelle gilt Erlös gleich Kosten."],sol:{merk:G_MK,steps:[{t:"Kosten.",m:M(fk(F)+" + "+fk(v)+" * "+n+" = "+fk(F+v*n))},{t:"Preis.",m:M("{"+fk(F+v*n)+"/"+n+"} = "+fk(r2(v+d)))}]}};
+},null);
+PAdd("pa.g.kzei","g.kosten","M","Kosten einzeichnen",function(){
+  var F=pick([20,30,40]), v=pick([2,3,4]), n=pick([5,10]);
+  return {fmt:"konstr",q:"Ein Fahrradverleih hat pro Tag "+F+" € Fixkosten. Bei "+n+" verliehenen Rädern betragen die gesamten Kosten "+(F+v*n)+" €. Die Kostenfunktion "+M("K")+" ist linear. Zeichne ihren Graphen ein.",xr:[0,16],yr:[0,100],sx:2,sy:10,snapX:1,snapY:1,xl:"x",yl:"K(x)",k:v,d:F,tips:["Die Fixkosten fallen bei "+M("x = 0")+" an.","Der zweite Punkt steht im Text."],sol:{merk:"Eine lineare Funktion ist durch zwei Punkte festgelegt.",steps:[M("(0 | "+F+")")+" und "+M("("+n+" | "+(F+v*n)+")"),M("K(x) = "+v+" * x + "+F)]}};
+},null);
+/* Proportionalität */
+PAdd("pa.g.typ","g.prop","M","Der passende Zusammenhang",function(){
+  var A=[{key:"a",o:M("y = k * x"),s:["der Preis "+M("y")+" für "+M("x")+" gleiche Semmeln","der Umfang "+M("y")+" eines Quadrats mit der Seite "+M("x")]},{key:"b",o:M("y = {k/x}"),s:["die Dauer "+M("y")+" einer Fahrt über 100 km bei konstanter Geschwindigkeit "+M("x"),"der Anteil "+M("y")+" pro Person, wenn sich "+M("x")+" Personen einen festen Gewinn teilen"]},{key:"c",o:M("y = k * x + d")+" mit "+M("d ≠ 0"),s:["der Rechnungsbetrag "+M("y")+" bei Grundgebühr und "+M("x")+" verbrauchten Kilowattstunden","die Länge "+M("y")+" einer Feder mit Ausgangslänge 12 cm, an der "+M("x")+" gleiche Gewichte hängen"]},{key:"d",o:M("y = k * x^2"),s:["der Bremsweg "+M("y")+" nach der Faustformel bei der Geschwindigkeit "+M("x"),"die Fläche "+M("y")+" eines Kreises mit dem Radius "+M("x")]}], two=sample(A,2);
+  return zuOf(two.map(function(o){ var s=pick(o.s); return {s:s[0].toUpperCase()+s.slice(1),key:o.key,w:o.o+"."}; }),A.map(function(o){ return {key:o.key,s:o.o}; }),{q:"Ordne den beiden Sachverhalten jeweils die passende Funktionsgleichung zu ("+M("k > 0")+").",tips:["Was passiert, wenn sich "+M("x")+" verdoppelt?","Und was ist bei "+M("x = 0")+"?"],sol:{merk:G_MP,steps:two.map(function(o){ return o.o; })}});
+},null);
+PAdd("pa.g.pumpe","g.prop","L","Pumpen und Zeit",function(){
+  var a,b,t; do{ a=ri(3,8); b=ri(2,12); t=ri(4,15); }while(a===b||(a*t*10)%b);
+  return {fmt:"input",calc:true,q:"Ein Keller wird ausgepumpt. "+a+" gleiche Pumpen brauchen dafür "+t+" Stunden. Berechne, wie lange "+b+" solche Pumpen brauchen und wie viele Stunden eine einzige Pumpe bräuchte.",fields:[{l:b+" Pumpen:",r:a*t/b,tol:.011,u:"h"},{l:"eine Pumpe:",r:a*t,u:"h"}],tips:["Mehr Pumpen, weniger Zeit: indirekt proportional.","Das Produkt aus Pumpen und Stunden bleibt gleich."],sol:{merk:G_MP,steps:[{t:"Produkt.",m:M(a+" * "+t+" = "+a*t)},{t:"Teilen.",m:M("{"+a*t+"/"+b+"} = "+fk(a*t/b))}]}};
+},null);
+PAdd("pa.g.wirk","g.prop","M","Was ändert sich am Volumen?",function(){
+  var T=[{s:"Verdoppelt man "+M("h")+", verdoppelt sich "+M("V")+".",w:M("h")+" steht mit Hochzahl 1."},{s:"Verdoppelt man "+M("r")+", vervierfacht sich "+M("V")+".",w:M("2^2 = 4")+"."},{s:"Verdoppelt man "+M("r")+" und viertelt "+M("h")+", bleibt "+M("V")+" gleich.",w:M("4 * {1/4} = 1")+"."},{s:"Bei festem "+M("r")+" sind "+M("V")+" und "+M("h")+" direkt proportional.",w:M("V = k * h")+"."}], F=[{s:"Verdoppelt man "+M("r")+", verdoppelt sich "+M("V")+".",w:"Der Radius steht im Quadrat."},{s:"Verdoppelt man "+M("r")+" und "+M("h")+", vervierfacht sich "+M("V")+".",w:M("4 * 2 = 8")+"."},{s:"Halbiert man "+M("r")+" und verdoppelt "+M("h")+", bleibt "+M("V")+" gleich.",w:M("{1/4} * 2 = {1/2}")+"."},{s:"Bei festem "+M("h")+" sind "+M("V")+" und "+M("r")+" direkt proportional.",w:"Zum Quadrat des Radius, nicht zum Radius."}];
+  return {fmt:"mc",pick:2,q:"Für das Volumen eines "+pick(["Kegels gilt "+M("V = {π * r^2 * h/3}"),"Zylinders gilt "+M("V = π * r^2 * h")])+". Kreuze die beiden zutreffenden Aussagen an.",items:pa2(T,F),tips:["Setz "+M("2 * r")+" statt "+M("r")+" ein.","Achte auf die Hochzahlen."],sol:{merk:"Der Faktor einer Größe wird mit ihrer Hochzahl potenziert.",steps:[M("(2 * r)^2 = 4 * r^2")]}};
+},null);
+/* Steigung und Höhenwinkel */
+PAdd("pa.g.rampe","g.steig","M","Die Rollstuhlrampe",function(){
+  var h=pick([30,36,42,48,54]), L=h/.06/100;
+  return {fmt:"input",calc:true,q:"Eine Rampe für Rollstühle soll "+h+" cm Höhe überwinden und genau 6 % Steigung haben. Berechne, wie lang sie waagrecht gemessen sein muss, und den Steigungswinkel (zwei Nachkommastellen).",fields:[{l:"Länge:",r:r2(L),tol:.011,u:"m",w:"Höhe durch 0,06, dann in Meter."},{l:"Winkel ≈",r:r2(gDeg(.06)),tol:.011,u:"°"}],tips:["Steigung: Höhe durch waagrechte Länge.","Achte auf die Einheiten."],sol:{merk:G_MT,steps:[{t:"Länge.",m:M("{"+fk(h/100)+"/0,06} = "+fk(r2(L)))+" m"},{t:"Winkel.",m:M("tan^(-1)(0,06) ≈ "+fk(r2(gDeg(.06))))+"°"}]}};
+},null);
+PAdd("pa.g.hterm","g.steig","L","Der Term für die Höhe",function(){
+  var f=function(a){ return M("h = "+a); };
+  return {fmt:"mc",pick:1,q:"Ein Vermessungsgerät steht in der waagrechten Entfernung "+M("d")+" von einem Turm. Es ist "+M("e")+" hoch und misst zur Turmspitze den Höhenwinkel "+M("α")+". Kreuze den Term für die Turmhöhe "+M("h")+" an.",items:pa1({s:f("d * tan(α) + e"),w:"Gegenkathete durch Ankathete, dann die Gerätehöhe dazu."},[{s:f("d * tan(α) - e"),w:"Die Gerätehöhe kommt dazu."},{s:f("d * sin(α) + e"),w:M("d")+" ist die Ankathete, nicht die Hypotenuse."},{s:f("{d/tan(α)} + e"),w:"So käme bei größerem Winkel eine kleinere Höhe heraus."},{s:f("(d + e) * tan(α)"),w:M("e")+" ist eine Höhe, keine Entfernung."},{s:f("d * cos(α) + e"),w:"Der Cosinus gehört zur Hypotenuse."}]),tips:["Zeichne das rechtwinkelige Dreieck auf Höhe des Geräts.","Welche Winkelfunktion verbindet Gegenkathete und Ankathete?"],sol:{merk:"Höhe = Abstand · tan(Höhenwinkel) + Gerätehöhe.",steps:[M("tan(α) = {h - e/d}"),f("d * tan(α) + e")]}};
+},null);
+PAdd("pa.g.stlu","g.steig","M","Steigung und Winkel im Lückentext",function(){
+  var c=pick([[50,100],[40,80],[60,120]]), a=gDeg(c[0]/100), b=gDeg(c[1]/100);
+  return {fmt:"luecke",q:"Eine Schipiste wird vom Anfängerhang zum Steilhang. Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Steigt die Neigung von "+c[0]+" % auf "+c[1]+" %, so wird der Steigungswinkel ___, denn der Winkel zu "+c[1]+" % beträgt etwa ___.",gaps:[Object.assign(shGap(["größer, aber nicht doppelt so groß","genau doppelt so groß","mehr als doppelt so groß"],0),{w:"Von "+num(r2(a))+"° auf "+num(r2(b))+"°."}),Object.assign(shGap([num(Math.round(b*10)/10)+"°",num(Math.round(2*a*10)/10)+"°",num(c[1]*.9)+"°"],0),{w:M("tan^(-1)("+fk(c[1]/100)+")")+"."})],tips:["Berechne beide Winkel mit "+M("tan^(-1)")+".","Vergleiche sie dann."],sol:{merk:G_MT,steps:[M("tan^(-1)("+fk(c[0]/100)+") ≈ "+fk(r2(a)))+"°",M("tan^(-1)("+fk(c[1]/100)+") ≈ "+fk(r2(b)))+"°"]}};
+},null);
+
+/* ---------- Teil 2 ---------- */
+function K(id,title,sub,core,make){ PKN.push({id:id,title:title,sub:sub,lines:[11],core:core,make:make}); }
+function I(title,marks,note,sp){ return {title:title,marks:marks,note:note,mk:function(){ var s=sp(); if(!s.fmt) s.fmt="input"; if(s.fmt==="input") s.calc=true; return s; }}; }
+function so(m,st){ return {merk:m,steps:st}; }
+
+K("pk21","T-Shirts für die Sportwoche","zwei Angebote vergleichen, Gewinn berechnen, deuten",["g.kosten","g.ungl"],function(){
+  var a,b,F,G0,n; do{ a=pick([9,10,11]); b=a-pick([2,3,4]); G0=pick([15,20,30]); n=pick([15,20,25,30]); F=G0+(a-b)*n; }while(F>140); var p=a+pick([4,5,6]), m=n+pick([10,15,20]), Kb=F+b*m, Gn=p*m-Kb, sw=F/(p-b);
+  return {angabe:"<p>Eine Klasse lässt T-Shirts bedrucken und verkauft sie weiter. "+amk("a","Druckerei A verlangt "+G0+" € für die Vorlage und "+a+" € pro Shirt.")+" "+amk("b","Druckerei B verlangt "+F+" € für die Vorlage und "+b+" € pro Shirt.")+"</p><p>"+amk("p","Verkauft wird jedes Shirt um "+p+" €.")+"</p>",parts:[
+    I("Kosten bei Druckerei B",["b"],M("K_B(x) = "+F+" + "+b+" * x"),function(){ return {q:"Stell die Kostenfunktion "+M("K_B")+" für "+M("x")+" Shirts auf und berechne die Kosten für "+m+" Shirts.",fields:[{l:M("K_B(x) ="),kind:"term",r:F+"+"+b+"*x",vars:["x"],show:M(F+" + "+b+" * x")},{l:M("K_B("+m+") ="),r:Kb,u:"€"}],tips:["Fixer Betrag plus Betrag pro Shirt.","Dann einsetzen."],sol:so("Kosten = Fixkosten + Kosten pro Stück · Stückzahl.",[M("K_B(x) = "+F+" + "+b+" * x"),M("K_B("+m+") = "+Kb)])}; }),
+    I("Wann ist B billiger?",["a","b"],"B ist für mehr als "+n+" Shirts billiger",function(){ return {fmt:"mc",pick:1,q:"Kreuze an, für welche Stückzahlen Druckerei B billiger ist als Druckerei A.",items:pa1({s:"für mehr als "+n+" Shirts",w:M(F+" + "+b+" * x < "+G0+" + "+a+" * x")+" ergibt "+M("x > "+n)+"."},[{s:"für weniger als "+n+" Shirts",w:"Bei wenigen Shirts fällt die teure Vorlage von B ins Gewicht."},{s:"nur für genau "+n+" Shirts",w:"Dort sind beide gleich teuer."},{s:"für jede Stückzahl",w:"Bei einem einzigen Shirt ist A billiger."},{s:"für mehr als "+F+" Shirts",w:"Das ist der Preis der Vorlage in Euro."}]),tips:["Stell eine Ungleichung mit beiden Kostentermen auf.","Bring "+M("x")+" auf eine Seite."],sol:so(G_MU,[M(F+" + "+b+" * x < "+G0+" + "+a+" * x"),M((F-G0)+" < "+(a-b)+" * x")+" ⇒ "+M("x > "+n)])}; }),
+    I("Die Gewinnschwelle",["b","p"],"",function(){ return {q:"Die Klasse wählt Druckerei B. Berechne, wie viele Shirts sie mindestens verkaufen muss, um keinen Verlust zu machen, und den Gewinn bei "+m+" Shirts.",fields:[{l:"mindestens:",r:Math.ceil(sw-1e-9),u:"Shirts",w:"Aufrunden auf ganze Shirts."},{l:"Gewinn:",r:Gn,u:"€"}],tips:["Pro Shirt bleiben "+(p-b)+" € übrig.","Gewinn: Erlös minus Kosten."],sol:so(G_MK,[M(p+" * x ≥ "+F+" + "+b+" * x")+" ⇒ "+M("x ≥ "+fk(r2(sw))),M(p+" * "+m+" - "+Kb+" = "+Gn)])}; }),
+    I("Was bedeutet die Zahl?",["b","p"],"",function(){ return {fmt:"mc",pick:1,q:"Im Term "+M("G(x) = "+(p-b)+" * x - "+F)+" für den Gewinn kommt die Zahl "+(p-b)+" vor. Kreuze ihre Bedeutung an.",items:pa1({s:"Jedes zusätzlich verkaufte Shirt erhöht den Gewinn um "+(p-b)+" €.",w:"Preis minus Kosten pro Shirt."},[{s:"Ab "+(p-b)+" Shirts gibt es Gewinn.",w:"Die Gewinnschwelle ist eine Stückzahl, "+(p-b)+" ist ein Betrag pro Shirt."},{s:"Der gesamte Gewinn beträgt "+(p-b)+" €.",w:"Er hängt von "+M("x")+" ab."},{s:"Jedes Shirt kostet in der Druckerei "+(p-b)+" €.",w:"Dort kostet es "+b+" €."},{s:"Die Vorlage kostet "+(p-b)+" €.",w:"Sie kostet "+F+" €."}]),tips:["Welche Rolle spielt die Zahl vor "+M("x")+" bei einer linearen Funktion?","Vergleiche "+M("G(x)")+" und "+M("G(x + 1)")+"."],sol:so("Die Steigung gibt die Änderung pro Stück an.",[M(p+" - "+b+" = "+(p-b))])}; })
+  ]};
+});
+
+K("pk22","Der Fernsehturm","Höhenwinkel, Entfernung, Seilrutsche",["g.steig"],function(){
+  var d=pick([80,100,120,150]), a=ri(38,55), e=1.6, H=Math.round((d*gTan(a)+e)*10)/10, d2=d*2, a2=gDeg((H-e)/d2), s=pick([15,20,25]), w=H/(s/100), L=Math.sqrt(w*w+H*H);
+  return {angabe:"<p>"+amk("m","Eva misst "+d+" m vom Fernsehturm entfernt aus 1,6 m Höhe zur Turmspitze den Höhenwinkel "+a+"°.")+" Das Gelände ist eben.</p><p>"+amk("s","Für ein Fest soll von der Turmspitze eine Seilrutsche mit durchschnittlich "+s+" % Gefälle zum Boden führen.")+"</p>",parts:[
+    I("Wie hoch ist der Turm?",["m"],"Höhe ≈ "+num(H)+" m",function(){ return {q:"Berechne die Höhe des Turms auf eine Nachkommastelle.",fields:[{l:"Höhe ≈",r:H,tol:.051,u:"m"}],tips:["Rechtwinkeliges Dreieck auf Augenhöhe.","Die Augenhöhe kommt am Schluss dazu."],sol:so("Höhe = Abstand · tan(Höhenwinkel) + Augenhöhe.",[M(d+" * tan("+a+"°) + 1,6 ≈ "+fk(H))])}; }),
+    I("Doppelt so weit weg",["m"],"Höhenwinkel ≈ "+num(r2(a2))+"°",function(){ return {q:"Eva geht auf "+d2+" m Entfernung zurück. Berechne den neuen Höhenwinkel (zwei Nachkommastellen, rechne mit "+num(H)+" m Turmhöhe).",fields:[{l:"Winkel ≈",r:r2(a2),tol:.031,u:"°",w:"Nicht einfach halbieren, der Tangens ist nicht linear."}],tips:["Höhe über dem Auge durch Entfernung.","Dann "+M("tan^(-1)")+"."],sol:so(G_MT,[M("tan(β) = {"+fk(H)+" - 1,6/"+d2+"}"),M("β ≈ "+fk(r2(a2)))+"°","Denkfalle: Die Hälfte von "+a+"° wäre "+num(a/2)+"°."])}; }),
+    I("Die Seilrutsche",["s"],"waagrecht ≈ "+num(Math.round(w))+" m, Seil ≈ "+num(Math.round(L))+" m",function(){ return {q:"Berechne die waagrechte Entfernung vom Turm bis zum Ende der Seilrutsche und die Länge des gespannten Seils (jeweils ganze Meter, rechne mit "+num(H)+" m Höhe).",fields:[{l:"waagrecht ≈",r:Math.round(w),tol:1,u:"m"},{l:"Seil ≈",r:Math.round(L),tol:1,u:"m"}],tips:["Gefälle: Höhe durch waagrechte Strecke.","Länge: Pythagoras."],sol:so(G_MT,[M("{"+fk(H)+"/"+fk(s/100)+"} ≈ "+Math.round(w)),M("sqrt("+Math.round(w)+"^2 + "+fk(H)+"^2) ≈ "+Math.round(L))])}; }),
+    I("Steiler, bitte",["s"],"",function(){ return {fmt:"mc",pick:2,q:"Die Seilrutsche soll doppelt so viel Prozent Gefälle bekommen. Die Turmhöhe bleibt. Kreuze die beiden zutreffenden Aussagen an.",items:pa2([{s:"Die waagrechte Entfernung halbiert sich.",w:"Bei fester Höhe sind Gefälle und waagrechte Strecke indirekt proportional."},{s:"Das Seil wird kürzer, aber nicht halb so lang.",w:"Die Höhe bleibt ja gleich."}],[{s:"Der Winkel verdoppelt sich genau.",w:"Er wächst etwas weniger."},{s:"Das Seil wird doppelt so lang.",w:"Es wird kürzer."},{s:"Die waagrechte Entfernung verdoppelt sich.",w:"Steiler heißt näher am Turm."}]),tips:["Schreib die waagrechte Strecke als Bruch.","Was passiert mit dem Bruch, wenn der Nenner doppelt so groß wird?"],sol:so(G_MP,[M("w = {H/k}")])}; })
+  ]};
+});
+
+K("pk23","Wurf in der Turnhalle","quadratische Gleichung, Zahl der Lösungen, Parameter",["g.quad"],function(){
+  var w=pick([[.1,4],[.1,5],[.1,6],[.125,4],[.125,6],[.2,4]]), a=w[0], u=w[1], h0=pick([1.8,2,2.2]), b=2*a*u, H=r4(h0+a*u*u), c=r2(H-pick([.4,.9,.5])), D=Math.sqrt((H-c)/a), x1=u-D, x2=u+D, f=M("h(x) = -"+fk(a)+" * x^2 + "+fk(b)+" * x + "+fk(h0));
+  return {angabe:"<p>"+amk("f","Theo wirft einen Ball durch die Turnhalle. Die Flugbahn wird durch "+f+" beschrieben.")+" Dabei ist "+M("x")+" die waagrechte Entfernung von Theo und "+M("h(x)")+" die Höhe des Balls, beides in Metern.</p><p>"+amk("s","Quer durch die Halle ist in "+num(c)+" m Höhe ein Seil gespannt.")+"</p>",parts:[
+    I("Der höchste Punkt",["f"],"höchster Punkt "+num(H)+" m bei "+M("x = "+u),function(){ return {q:"Bestimme die größte Höhe des Balls und die Stelle, an der er sie erreicht.",fields:[{l:M("x ="),r:u,tol:.011,u:"m"},{l:"größte Höhe:",r:r2(H),tol:.011,u:"m"}],tips:["Scheitel der Parabel.","In GeoGebra: Extremum(h)."],sol:so("Der Scheitel ist der höchste Punkt der nach unten offenen Parabel.",[M("h("+u+") = "+fk(H))])}; }),
+    I("Auf Höhe des Seils",["f","s"],M("x_1 ≈ "+fk(r2(x1)))+", "+M("x_2 ≈ "+fk(r2(x2))),function(){ return {q:"Berechne die beiden Stellen, an denen der Ball genau "+num(c)+" m hoch ist (zwei Nachkommastellen, die kleinere zuerst).",fields:[{l:M("x_1 ≈"),r:r2(x1),tol:.011,u:"m"},{l:M("x_2 ≈"),r:r2(x2),tol:.011,u:"m"}],tips:[M("h(x) = "+fk(c))+" ansetzen.","Die beiden Lösungen liegen symmetrisch zu "+M("x = "+u)+"."],sol:so("Schnittpunkte der Parabel mit einer waagrechten Geraden.",[M("-"+fk(a)+" * x^2 + "+fk(b)+" * x + "+fk(h0)+" = "+fk(c)),M("x_1 ≈ "+fk(r2(x1)))+", "+M("x_2 ≈ "+fk(r2(x2)))])}; }),
+    I("Wie oft?",["f","s"],"",function(){ var z=function(v,n){ return "In der Höhe "+num(r2(v))+" m "+(n===2?"ist der Ball zweimal":n===1?"ist der Ball genau einmal":"ist der Ball nie")+"."; }; return {fmt:"mc",pick:2,q:"Betrachte die Gleichung "+M("h(x) = c")+". Kreuze die beiden zutreffenden Aussagen an.",items:pa2([{s:"Für "+M("c = "+fk(r2(H+.5)))+" gibt es keine reelle Lösung.",w:"So hoch fliegt der Ball nicht."},{s:"Für "+M("c = "+fk(r2(H)))+" gibt es genau eine Lösung.",w:"Das ist die Höhe des Scheitels."}],[{s:"Für jedes "+M("c")+" gibt es zwei Lösungen.",w:"Über dem Scheitel gibt es keine."},{s:"Für "+M("c = "+fk(r2(H+.5)))+" gibt es zwei Lösungen.",w:"So hoch fliegt der Ball nicht."},{s:"Für "+M("c = "+fk(r2(H-.2)))+" gibt es keine reelle Lösung.",w:"Diese Höhe erreicht der Ball zweimal."}]),tips:["Leg in Gedanken eine waagrechte Gerade auf Höhe "+M("c")+".","Vergleiche "+M("c")+" mit der größten Höhe."],sol:so(G_MD,["Größte Höhe "+num(H)+" m: darunter zwei Lösungen, genau dort eine, darüber keine."])}; }),
+    I("Niedrigere Decke",["f"],"",function(){ return {q:"In einer anderen Halle ist die Decke nur "+num(r2(H-.3))+" m hoch. Theo wirft gleich, nur aus geringerer Abwurfhöhe: "+M("h(x) = -"+fk(a)+" * x^2 + "+fk(b)+" * x + c")+". Berechne "+M("c")+" so, dass der Ball die Decke gerade berührt.",fields:[{l:M("c ="),r:r2(h0-.3),tol:.011,u:"m"}],tips:["Die ganze Parabel verschiebt sich nach unten.","Die größte Höhe muss "+num(r2(H-.3))+" m sein."],sol:so("Berühren heißt genau eine Lösung.",[M("h("+u+") = "+fk(r4(a*u*u))+" + c = "+fk(r2(H-.3))),M("c = "+fk(r2(h0-.3)))])}; })
+  ]};
+});
+})();
+
 /* ============ Seite „Stoff wählen“ ============
    Zusammenstellungen, Kapitel mit Unterkapiteln zum An- und Abschalten, Link und QR-Code für die Klasse. */
 function stfCount(id){ var n=0; CH_ALL.forEach(function(c){ LVS.forEach(function(lv){ BY_ALL[c.n][lv].forEach(function(t){ if(KTOP[t.kind]===id) n++; }); }); }); return n; }
@@ -11706,7 +12674,7 @@ function kmAll(){ var s=0,m=0; CH.forEach(function(c){ var x=kmOf(c.n); s+=x.s; 
   KNOTEN.forEach(function(T){ var c=knCnt(T); s+=c.d*PART_KM; m+=c.n*PART_KM; }); return {s:s,m:m,t:ST.xp||0}; }
 function resume(ch){ for(var i=0;i<3;i++){ var a=BY[ch][LVS[i]]; for(var j=0;j<a.length;j++) if(!isDone(a[j])) return {lv:LVS[i],idx:j}; } return {lv:"L",idx:0}; }
 function firstOpen(ch,lv){ var a=BY[ch][lv]; for(var j=0;j<a.length;j++) if(!isDone(a[j])) return j; return 0; }
-var ZW=["Null","Eine","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn"];
+var ZW=["Null","Eine","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Elf"];
 function lc(ch){ var c=chOf(ch); return "var(--l"+(c&&c.col||ch)+")"; }
 function badge(ch,cls){ return h("span",{class:"lbadge"+(cls?" "+cls:""),style:"--lc:"+lc(ch),"aria-hidden":"true"},String(ch)); }
 function kmStr(v){ return num(Math.round(v*10)/10); }
@@ -11928,7 +12896,7 @@ rail.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest
 /* ============ Ansichten ============ */
 function home(){
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Liniennetz"),
-    h("p",{class:"lead"},(ZW[CH.length]||String(CH.length))+" Linien durch den Stoff der 6. Klasse. Jede fährt durch drei Zonen: zuerst leichte Stationen, dann mittlere, am Ende Aufgaben in den sieben Antwortformaten der Matura. "+(ZW[KNOTEN.length]||String(KNOTEN.length))+" Knoten sind lange Aufgaben nach dem Muster von Teil 2, viele verbinden mehrere Linien. Wer festhängt, holt sich einen Tipp, probiert mit einem Werkzeug herum oder lässt sich den Lösungsweg Schritt für Schritt zeigen."));
+    h("p",{class:"lead"},(ZW[CH.length]||String(CH.length))+(CH.length===1?" Linie":" Linien")+" durch den Stoff der 6. Klasse. Jede fährt durch drei Zonen: zuerst leichte Stationen, dann mittlere, am Ende Aufgaben in den sieben Antwortformaten der Matura. "+(ZW[KNOTEN.length]||String(KNOTEN.length))+" Knoten sind lange Aufgaben nach dem Muster von Teil 2, viele verbinden mehrere Linien. Wer festhängt, holt sich einen Tipp, probiert mit einem Werkzeug herum oder lässt sich den Lösungsweg Schritt für Schritt zeigen."));
   view.append(h("a",{class:"pr-ban",href:"#probe"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"SA"),h("span",{class:"t"},h("b",{},"Probeschularbeit"),h("span",{},PX&&!PX.done?"Deine Probeschularbeit läuft noch. Hier geht es weiter.":"16 Aufgaben plus Knoten, mit Zeit, Notenschlüssel und Auswertung.")),h("span",{class:"go",html:IC.next})));
   view.append(h("a",{class:"st-ban",href:"#stoff"},h("span",{class:"k"},"Stoff"),h("b",{},stfName()),
     h("span",{class:"ls"},CH.map(function(c){ return badge(c.n,"sm"); })),h("span",{class:"go"},"ändern")));
@@ -11957,7 +12925,7 @@ function home(){
       h("span",{class:"tdots","aria-hidden":"true"},T.parts.map(function(p,k){ return h("i",{class:ST.done[T.id+PL[k]]?"on":""},PL[k]); })),
       h("span",{class:"c"},c.d+" von "+c.n+" Teilaufgaben gelöst"))); });
   if(KNOTEN.length) view.append(h("h2",{class:"t2h"},"Teil 2 · Knoten"),
-    h("p",{class:"t2l"},"An den Knoten treffen mehrere Linien zusammen. Jeder Knoten ist eine lange Aufgabe mit acht oder mehr Teilaufgaben. Sie öffnen sich der Reihe nach, und Zwischenergebnisse werden später wieder gebraucht."),tg);
+    h("p",{class:"t2l"},"An den Knoten treffen mehrere Linien zusammen. Jeder Knoten ist eine lange Aufgabe mit mehreren Teilaufgaben. Sie öffnen sich der Reihe nach, und Zwischenergebnisse werden später wieder gebraucht."),tg);
   view.append(h("div",{class:"how"},
     h("div",{},h("b",{},"Drei Zonen"),"Zone 1 bringt 1 km pro Station, Zone 2 bringt 2 km, Zone 3 mit den Maturaformaten 3 km. Die Reihenfolge ist frei: Jede Station im Plan öffnet ihre Aufgabe."),
     h("div",{},h("b",{},"Sieben Formate"),"Jede Zone 3 enthält alle Formate der Typ-1-Aufgaben: 1 aus 5, 2 aus 5, Lückentext, Zuordnung 2 zu 4, grafisch, halboffen, offen."),
