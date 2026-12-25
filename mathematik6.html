@@ -427,7 +427,7 @@ dialog::backdrop{background:rgba(6,11,19,.66)}
   };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const home = $('#home'), view = $('#view'), fr = $('#fr'), body = document.body;
-  let MODE = LS.get('om6-hub-mode', 'L') === 'S' ? 'S' : 'L';
+  let MODE = LS.get('om6-hub-mode', 'S') === 'S' ? 'S' : 'L';
   let DAY = LS.get('om-beamer', '0') === '1';
   let CUR = null, CURH = '';
   const cache = {}, urls = {};
