@@ -9,17 +9,6 @@
 <meta name="format-detection" content="telephone=no">
 <title>Liniennetz 6. Klasse</title>
 <style>
-/* Fallblattanzeige: Thema erst nach der Antwort (28.12.2026) */
-.fbl{--lc:#8A9DAA;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px}
-.fb-l{display:flex;align-items:center;gap:9px;flex-basis:100%;font:600 .98rem/1.2 var(--ui);color:var(--ink-2)}.fb-l i{width:18px;height:18px;border-radius:50%;border:4.5px solid var(--lc);background:var(--panel);transition:border-color .5s}.fb-l b{font-weight:650}.fbl.auf .fb-l b{color:var(--ink)}
-.fb-t{display:flex;flex-wrap:wrap;gap:2px;background:#0B131C;border-radius:9px;padding:7px 8px;border-left:9px solid var(--lc);transition:border-color .5s}
-.fb-t span{position:relative;width:20px;height:32px;border-radius:3px;background:linear-gradient(#263543 0 49%,#0B131C 49% 51%,#1D2A36 51%);color:#F4F7F9;font:700 19px/32px var(--ui);text-align:center;overflow:hidden}
-.fb-t span.f{animation:fbk .07s linear}@keyframes fbk{from{transform:scaleY(.3)}}
-.fb-b{border:0;background:none;color:var(--ink-3);font:600 .92rem var(--ui);text-decoration:underline;text-underline-offset:.25em;min-height:44px;padding:0 4px;cursor:pointer}.task .fbl .btn.sm{min-height:44px}
-.task .fbl .btn.sm{animation:fbin .4s ease both}@keyframes fbin{from{opacity:0}}
-@media (max-width:700px){.fb-t span{width:15px;height:26px;font:700 14.5px/26px var(--ui)}}
-/* Stundenstart: vier kleine Karten, dort nur die Anzeige */
-.ss-c .fbl{margin-bottom:8px}.ss-c .fb-l,.ss-c .fb-b,.ss-c .fbl .btn{display:none}.ss-c .fb-t{padding:4px 5px;border-left-width:7px}.ss-c .fb-t span{width:13px;height:23px;font:700 13px/23px var(--ui)}
 </style><link rel="stylesheet" href="https://uwgymkni.github.io/schriften/schriften.css">
 </head>
 <body>
@@ -892,6 +881,46 @@ body.nar .galgw{border-right:0;border-bottom:1px solid var(--line)}
 .ss-d summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:4px}.ss-c .task h2{font-size:calc(19px*var(--z))}.ss-c .task{padding-bottom:14px}.tf-end li{grid-template-columns:auto 1fr 5rem 10rem auto}
 @media (max-width:640px){.tf-end li{grid-template-columns:auto 1fr auto}}
 
+
+/* ===== Siebter Umbau (28.12.2026) ===== */
+[hidden]{display:none!important}
+/* Thema selbst wählen */
+.thw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}.thw-f{font:600 calc(15px*var(--z))/1.3 var(--ff-ui);color:var(--ink-2)}
+.thw-l{display:flex;flex-wrap:wrap;gap:8px}.thw-b{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);font:600 calc(15px*var(--z))/1.25 var(--ff-ui);cursor:pointer;touch-action:manipulation}
+.thw-b.weg{opacity:.55;text-decoration:line-through;cursor:default}.thw-r{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:22px;background:color-mix(in srgb,var(--rise) 14%,var(--panel));border:1.5px solid var(--rise);font:700 calc(15px*var(--z))/1.25 var(--ff-ui)}
+.thw-h{flex-basis:100%;margin:2px 0 0;font-size:calc(15px*var(--z));color:var(--ink-2)}
+/* Pfeile über Vektoren */
+.vek{position:relative;display:inline-block}.vek::before{content:"";position:absolute;left:.04em;right:-.1em;top:.02em;height:.3em;pointer-events:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' preserveAspectRatio='xMaxYMid slice'%3E%3Cpath d='M-90 3H9M6 .8 9.2 3 6 5.2' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' preserveAspectRatio='xMaxYMid slice'%3E%3Cpath d='M-90 3H9M6 .8 9.2 3 6 5.2' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center/100% 100% no-repeat}
+/* „Noch einmal auswerten“ bleibt rechts */
+.acts>.prim{margin-left:auto}.acts .btn,.post .btn{min-height:44px}
+/* Tagesfahrt: Kopf in einer Zeile, damit die Aufgabe oben beginnt */
+.tf-k{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-bottom:12px}.tf-k h1{margin:0}.tf-k .tf-tr{flex:1 1 300px;margin:0;max-width:560px}.tf-k .tf-tr i+i{margin-left:clamp(5px,1.6vw,26px)}.tf-k .tf-tr i+i::before{width:clamp(5px,1.6vw,26px)}
+.tf-k .tf-wo{gap:3px}.tf-k .tf-wo span{width:26px;height:26px;font-size:12px}
+.tf-tr .zwei{opacity:1;border-color:var(--lc);color:var(--ink)}.tf-end .zwei{color:var(--gold);font-weight:650}.tf-end .ok,.tf-end .no{font-weight:650}
+/* Stundenstart: Angabe über den Feldern, nichts zum Tippen */
+.ss-c .pad,.ss-c .padsw,.ss-c .rule{display:none!important}.ss-c .tbody{display:block}.ss-c .task{padding:16px 18px 14px}.ss-c .stem{font-size:calc(18px*var(--z))}.ss-c .ans{margin-top:12px}
+.ss-c .frow{flex-wrap:wrap}.ss-c .frow label{flex:1 1 auto;min-width:0}.ss-c .frow input{width:7em;min-width:0;max-width:100%}
+/* Probeschularbeit */
+.pr-bar{top:var(--prt,0px)}body.nar .pr-bar{top:var(--stick,0px)}
+.pr-dlg{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:16px;background:rgba(8,16,26,.55)}.pr-dlg .in{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px 24px;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 24px 70px -18px rgba(0,0,0,.6)}
+.pr-dlg h2{margin:0 0 8px;font:800 calc(22px*var(--z))/1.2 var(--ff-ui)}.pr-dlg p{margin:0 0 12px}.pr-dlg .pr-go{justify-content:flex-end}.pr-leer{display:flex;flex-wrap:wrap;gap:8px;max-height:40vh;overflow:auto;padding:2px}.pr-leer .btn,.pr-dlg .btn,.pr-bar .btn{min-height:44px}
+.pr-pill{min-width:44px;min-height:44px}.pr-wd h2{font:800 calc(21px*var(--z))/1.25 var(--ff-ui);margin:0}.pr-go .btn{min-height:46px}
+.pr-ueb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:820px;margin-top:14px;padding:16px 20px;border-radius:12px;background:color-mix(in srgb,var(--gold) 13%,var(--panel));border:1.5px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.pr-ueb>div{flex:1 1 300px;display:grid;gap:2px}.pr-ueb span{color:var(--ink-2);font-size:calc(15px*var(--z))}.pr-ueb .btn{min-height:46px}
+.pr-l{grid-template-columns:auto minmax(0,1.5fr) minmax(70px,1fr) 7.5em 5.2em}.pr-l .small{grid-column:auto;text-align:right;font-variant-numeric:tabular-nums}.pr-l .btn{min-height:44px;justify-content:center}
+@media (max-width:640px){.pr-l{grid-template-columns:auto minmax(0,1fr) auto}.pr-l .bar{grid-column:2;grid-row:2}.pr-l .small{grid-column:2;grid-row:3;text-align:left}.pr-l .btn{grid-column:3;grid-row:1/4}}
+/* Netz und Menü */
+.st-aus{font-size:calc(14px*var(--z));color:var(--ink-3)}.rnav .rt-h{min-height:44px}.rnav .lbadge svg{display:block;margin:auto}
+.lead.tlead{max-width:62em}
+.hm-bn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin:14px 0}.hm-bn .pr-ban{margin:0;max-width:none}.st-ban{max-width:none}.tf-k+.lead{margin-bottom:12px}
+.pr-bar .sp{flex:1}
+.vek .fn{font-style:italic}.aw-fl{margin-top:16px}.tf-end li{grid-template-columns:auto 1fr 6.6rem 9rem auto}@media (max-width:640px){.tf-end li{grid-template-columns:auto 1fr auto}}
+.padsw{min-height:44px}.pr-line{min-height:44px}.cutrow{min-height:44px}.cutrow input{min-height:42px}.netz .knum{font-size:13.5px}
+@media (max-width:760px){.plan .netz{width:1150px;min-width:1150px;max-width:none}.netz .lname,.netz .zlab{font-size:14px}.netz .lnum{font-size:15px}}
+.btn.sm,.seg button,.pr-set .seg button,.kind,.pad button,.pick button{min-height:42px}
+@media (min-width:761px) and (max-width:900px){.plan .netz{min-width:940px}}
+@media (max-width:640px){.pr-bar{flex-wrap:nowrap}.pr-time{font-size:calc(17px*var(--z))}.pr-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pr-pill{flex:none}}
+.pr-time{white-space:nowrap}
+@media (max-width:640px){.pr-bar{gap:8px}.pr-bar .sp{display:none}.pr-t{min-width:0;flex:1}.pr-t b{font-size:calc(15px*var(--z))}.pr-time{font-size:calc(16px*var(--z))}}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -3424,7 +3453,7 @@ function plane(W,H,xr,yr,o){
       d+=(first?"M":"L")+px.toFixed(1)+","+P.Y(yv).toFixed(1); first=false;
     }
     if(!d) return null;
-    return sty(S("path",{d:d,fill:"none",stroke:"var("+(col||"--dx")+")","stroke-width":w||2.6,pathLength:"1",
+    return sty(S("path",{d:d,fill:"none",stroke:"var("+(col||"--dx")+")","stroke-width":w||2.6,pathLength:o2.cls?"1":null,
       "stroke-linecap":"round","stroke-linejoin":"round"},P.to),o2.cls,o2.delay);
   };
   P.line=function(k,d,col,w,o2){
@@ -3433,7 +3462,7 @@ function plane(W,H,xr,yr,o){
     if(Math.abs(k)>1e-9){ var xa=(yr[0]-d)/k, xb=(yr[1]-d)/k; a=Math.max(a,Math.min(xa,xb)); b=Math.min(b,Math.max(xa,xb)); }
     else if(d<yr[0]||d>yr[1]) return null;
     if(b<=a) return null;
-    return sty(S("path",{d:"M"+P.X(a)+","+P.Y(k*a+d)+" L"+P.X(b)+","+P.Y(k*b+d),fill:"none",pathLength:"1",
+    return sty(S("path",{d:"M"+P.X(a)+","+P.Y(k*a+d)+" L"+P.X(b)+","+P.Y(k*b+d),fill:"none",pathLength:o2.cls&&!o2.dash?"1":null,
       stroke:"var("+(col||"--dx")+")","stroke-width":w||2.8,"stroke-linecap":"round","stroke-dasharray":o2.dash||null},P.to),o2.cls,o2.delay);
   };
   P.seg=function(x1,y1,x2,y2,col,w,o2){
@@ -4367,6 +4396,7 @@ FMT.offen=function(sp){
   });
   var intro=h("div",{class:"small",hidden:true},"Vergleich ehrlich: Steht das sinngemäß in deiner Antwort?");
   return {el:h("div",{style:"display:grid;gap:12px"},ta,model,intro,chk), twoStep:true,
+    snap:function(){ return {t:ta.value,c:cbs.map(function(c){ return c.checked; })}; },back:function(s){ ta.value=s.t||""; (s.c||[]).forEach(function(on,i){ if(cbs[i]) cbs[i].checked=on; }); },
     ready:function(){ return true; },
     reveal:function(){ model.hidden=false; chk.hidden=false; intro.hidden=false; ta.readOnly=true; },
     check:function(){
@@ -4413,16 +4443,17 @@ FMT.konstr=function(sp){
   draw();
   var undo=btn("Punkte löschen",function(){ if(done) return; pts=[]; draw(); },"sm ghost");
   return {el:h("div",{style:"display:grid;gap:8px"},h("div",{class:"fig narrow"},P.svg,say),h("div",{},undo)),
+    snap:function(){ return pts.map(function(p){ return {x:p.x,y:p.y}; }); },back:function(s){ pts=s.slice(0,2); draw(); },
     ready:function(){ return kd()?true:EXP?"Setz zwei Punkte über der x-Achse an verschiedenen Stellen.":"Setz zwei verschiedene Punkte, damit eine Gerade entsteht."; },
     check:function(){
       done=true; undo.disabled=true; P.svg.style.cursor="default";
       var g=kd(), ok;
       if(EXP){ ok=Math.abs(g.a-sp.a)<1e-6*Math.max(1,sp.a)&&Math.abs(g.c-sp.c)<1e-6*Math.max(1,sp.c);
         if(!ok){ var gp=P.fn(function(x){ return sp.c*Math.pow(sp.a,x); },"--rise",3); if(gp) gp.setAttribute("stroke-dasharray","8 6"); }
-        return {ok:ok,msg:ok?"":"Deine Kurve hat den Startwert "+M(num(g.c,2))+" und die Basis "+M(num(g.a,3))+". Die gesuchte Kurve ist gestrichelt eingezeichnet."}; }
+        return {ok:ok,msg:ok?"":"Deine Kurve hat den Startwert "+M(num(g.c,2))+" und die Basis "+M(num(g.a,3))+". Gestrichelt siehst du die gesuchte Kurve.",zw:"Deine Kurve hat den Startwert "+M(num(r2(g.c)))+" und die Basis "+M(num(g.a,3))+"."}; }
       ok=Math.abs(g.k-sp.k)<1e-6*Math.max(1,Math.abs(sp.k))&&Math.abs(g.d-sp.d)<1e-6*Math.max(1,Math.abs(sp.d));
-      if(!ok){ P.line(sp.k,sp.d,"--rise",3,{dash:"8 6"}); P.label(sp.xr[0]+.4,sp.yr[1]-.6,"gestrichelt: die gesuchte Gerade","--rise",{fs:13}); }
-      return {ok:ok,msg:ok?"":"Deine Gerade hat die Steigung "+M(num(g.k,Math.abs(g.k*10-Math.round(g.k*10))<1e-6?undefined:2))+" und schneidet die senkrechte Achse bei "+M(num(g.d,Math.abs(g.d*10-Math.round(g.d*10))<1e-6?undefined:2))+"."}; },
+      if(!ok){ P.line(sp.k,sp.d,"--rise",3,{dash:"8 6"}); }
+      return {ok:ok,msg:ok?"":"Deine Gerade hat die Steigung "+M(num(g.k,Math.abs(g.k*10-Math.round(g.k*10))<1e-6?undefined:2))+" und schneidet die senkrechte Achse bei "+M(num(g.d,Math.abs(g.d*10-Math.round(g.d*10))<1e-6?undefined:2))+". Gestrichelt siehst du die gesuchte Gerade.",zw:"Deine Gerade hat die Steigung "+M(num(g.k,Math.abs(g.k*10-Math.round(g.k*10))<1e-6?undefined:2))+" und schneidet die senkrechte Achse bei "+M(num(g.d,Math.abs(g.d*10-Math.round(g.d*10))<1e-6?undefined:2))+"."}; },
     solve:function(){
       var c=[];
       for(var x=Math.ceil(sp.xr[0]/snX-1e-9)*snX;x<=sp.xr[1]+1e-9;x+=snX){ var y=EXP?sp.c*Math.pow(sp.a,x):sp.k*x+sp.d; if(EXP&&y<=0) continue; if(y>=sp.yr[0]-1e-9&&y<=sp.yr[1]+1e-9&&Math.abs(y/snY-Math.round(y/snY))<1e-6) c.push({x:Math.round(x*1e6)/1e6,y:Math.round(y/snY)*snY}); }
@@ -4476,6 +4507,7 @@ FMT.sort=function(sp){
   function setSel(el){ sel=el; cards.forEach(function(x){ x.classList.toggle("sel",x===sel); }); }
   function drop(el,z){ z.items.append(el); }
   return {el:h("div",{style:"display:grid;gap:12px"},tray,bl,whys),
+    snap:function(){ return cards.map(function(c){ var k=-1; bins.forEach(function(b,i){ if(b.items.contains(c)) k=i; }); return k; }); },back:function(s){ s.forEach(function(k,i){ if(k>=0&&bins[k]) bins[k].items.append(cards[i]); }); },
     ready:function(){ return tray.children.length ? (tray.children.length===1?"Eine Karte liegt noch im Vorrat.":tray.children.length+" Karten liegen noch im Vorrat.") : true; },
     check:function(){
       done=true; setSel(null); var ok=true, n=0;
@@ -4486,7 +4518,7 @@ FMT.sort=function(sp){
         var name=""; sp.bins.forEach(function(b){ if(b.k===el.dat.k) name=b.n||b.t; });
         whys.append(h("div",{html:"<b>"+el.dat.s+"</b> "+(good?"":"gehört zu „"+name+"“. ")+(el.dat.w||"")}));
       });
-      return {ok:ok,frac:(cards.length-n)/cards.length,msg:ok?"":(n===1?"Eine Karte liegt falsch.":n+" Karten liegen falsch.")+" Unten steht zu jeder Karte die Begründung."}; },
+      return {ok:ok,frac:(cards.length-n)/cards.length,msg:ok?"":(n===1?"Eine Karte liegt falsch.":n+" Karten liegen falsch.")+" Unten steht zu jeder Karte die Begründung.",zw:n===cards.length?"Keine Karte liegt richtig.":(cards.length-n)+" von "+cards.length+" Karten "+(cards.length-n===1?"liegt":"liegen")+" richtig."}; },
     solve:function(){ cards.forEach(function(el){ bins.forEach(function(b){ if(b.key===el.dat.k) b.items.append(el); }); }); }
   };
 };
@@ -4522,6 +4554,7 @@ FMT.zline=function(sp){
   svg.addEventListener("pointermove",function(e){ if(done||!e.buttons) return; set(e); });
   draw();
   return {el:h("div",{class:"fig"},svg),
+    snap:function(){ return {v:val}; },back:function(s){ val=s.v; draw(); },
     ready:function(){ return val==null?"Setz zuerst den Marker.":true; },
     check:function(){
       done=true; svg.style.cursor="default";
@@ -4569,12 +4602,13 @@ FMT.punkte=function(sp){
   draw();
   var undo=btn("Alle Punkte löschen",function(){ if(done) return; pts=[]; draw(); },"sm ghost");
   return {el:h("div",{style:"display:grid;gap:8px"},h("div",{class:"fig narrow"},P.svg,say),h("div",{},undo)),
+    snap:function(){ return pts.slice(); },back:function(s){ pts=s.slice(); draw(); },
     ready:function(){ return pts.length?true:"Setz zuerst die Punkte ins Koordinatensystem."; },
     check:function(){
       done=true; undo.disabled=true; P.svg.style.cursor="default"; marks=true;
       var hit=pts.filter(function(p){ return sp.pts.some(function(q){ return same(p,q); }); }).length, ok=hit===sp.pts.length&&pts.length===sp.pts.length;
       draw();
-      return {ok:ok,msg:ok?"":hit+" von "+sp.pts.length+" Punkten "+(hit===1?"sitzt":"sitzen")+" richtig"+(pts.length>hit?", "+(pts.length-hit)+" "+(pts.length-hit===1?"liegt":"liegen")+" daneben":"")+". Fehlende Punkte sind als leere Kreise eingezeichnet."}; },
+      return {ok:ok,msg:ok?"":hit+" von "+sp.pts.length+" Punkten "+(hit===1?"sitzt":"sitzen")+" richtig"+(pts.length>hit?", "+(pts.length-hit)+" "+(pts.length-hit===1?"liegt":"liegen")+" daneben":"")+". Fehlende Punkte sind als leere Kreise eingezeichnet.",zw:(hit?hit+" von "+sp.pts.length+" Punkten "+(hit===1?"sitzt":"sitzen")+" schon richtig":"Noch sitzt kein Punkt richtig")+(hit&&pts.length>hit?", "+(pts.length-hit)+" "+(pts.length-hit===1?"liegt":"liegen")+" daneben":"")+"."}; },
     solve:function(){ pts=sp.pts.map(function(p){ return p.slice(); }); draw(); }
   };
 };
@@ -4604,12 +4638,13 @@ FMT.felder=function(sp){
   }
   draw();
   return {el:h("div",{class:"fig narrow"},svg),
+    snap:function(){ return JSON.parse(JSON.stringify(sel)); },back:function(s){ sel=s||{}; draw(); },
     ready:function(){ return Object.keys(sel).some(function(k){ return sel[k]; })?true:"Tippe mindestens eine Teilfläche an."; },
     check:function(){
       done=true; res=true; var ok=true;
       sp.cols.forEach(function(c,i){ sp.rows.forEach(function(r,j){ var k=i+"-"+j; if(!!sel[k]!==(sp.r.indexOf(k)>=0)) ok=false; }); });
       draw();
-      return {ok:ok,msg:ok?"":"In der Abbildung steht jetzt bei jeder Teilfläche ihr Flächeninhalt."}; },
+      return {ok:ok,msg:ok?"":"In der Abbildung steht jetzt bei jeder Teilfläche ihr Flächeninhalt.",zw:(function(){ var g=0, z=0; Object.keys(sel).forEach(function(k){ if(!sel[k]) return; if(sp.r.indexOf(k)>=0) g++; else z++; }); return (g?(g===1?"Eine Teilfläche stimmt":g+" Teilflächen stimmen")+(z?", "+(z===1?"eine":z)+" nicht":", es fehlt noch etwas"):"Diese Teilflächen sind es nicht")+"."; })()}; },
     solve:function(){ sel={}; sp.r.forEach(function(k){ sel[k]=1; }); draw(); }
   };
 };
@@ -4657,10 +4692,11 @@ FMT.bereich=function(sp){
   draw();
   var undo=btn("Neu markieren",function(){ if(done) return; v=[null,null]; draw(); },"sm ghost");
   return {el:h("div",{style:"display:grid;gap:8px"},h("div",{class:"fig narrow"},P.svg,say),h("div",{},undo)),
+    snap:function(){ return v.slice(); },back:function(s){ v=s.slice(); draw(); },
     ready:function(){ return v[0]==null||v[1]==null||v[0]===v[1]?"Setz zwei verschiedene Grenzen auf der x-Achse.":true; },
     check:function(){ done=true; undo.disabled=true; P.svg.style.cursor="default";
       var lh=lohi(), ok=Math.abs(lh[0]-sp.from)<1e-6&&Math.abs(lh[1]-sp.to)<1e-6; res={ok:ok}; draw();
-      return {ok:ok,msg:ok?"":"Gesucht war der Bereich von "+num(sp.from)+" bis "+num(sp.to)+". Er ist gestrichelt eingezeichnet."}; },
+      return {ok:ok,msg:ok?"":"Gesucht war der Bereich von "+num(sp.from)+" bis "+num(sp.to)+". Er ist gestrichelt eingezeichnet.",zw:Math.abs(lh[0]-sp.from)<1e-6?"Der Anfang stimmt, das Ende noch nicht.":Math.abs(lh[1]-sp.to)<1e-6?"Das Ende stimmt, der Anfang noch nicht.":"Beide Grenzen sitzen noch nicht richtig."}; },
     solve:function(){ v=[sp.from,sp.to]; draw(); }
   };
 };
@@ -4692,10 +4728,11 @@ FMT.graphpt=function(sp){
     draw(); });
   draw();
   return {el:h("div",{class:"fig narrow"},P.svg,say),
+    snap:function(){ return pts.slice(); },back:function(s){ pts=s.slice(); draw(); },
     ready:function(){ return pts.length===need?true:(need===1?"Setz einen Punkt auf den Graphen.":"Setz genau "+need+" Punkte auf den Graphen."); },
     check:function(){ done=true; marks=true; P.svg.style.cursor="default";
       var ok=pts.every(isT)&&pts.length===need; draw();
-      return {ok:ok,msg:ok?"":(sp.miss||"Nicht alle Punkte sitzen an der richtigen Stelle.")}; },
+      return {ok:ok,msg:ok?"":(sp.miss||"Nicht alle Punkte sitzen an der richtigen Stelle."),zw:(function(){ var g=pts.filter(isT).length; return need===1?"An dieser Stelle ist es nicht.":g?g+" von "+need+" Punkten "+(g===1?"sitzt":"sitzen")+" richtig.":"Kein Punkt sitzt richtig."; })()}; },
     solve:function(){ pts=sp.xs.slice(0,need); draw(); }
   };
 };
@@ -4728,10 +4765,11 @@ FMT.kurve=function(sp){
   draw();
   var undo=btn("Zurücksetzen",function(){ if(done) return; ys=(sp.y0||kx.map(function(){ return 0; })).slice(); draw(); },"sm ghost");
   return {el:h("div",{style:"display:grid;gap:8px"},h("div",{class:"fig narrow"},P.svg,say),h("div",{},undo)),
+    snap:function(){ return {y:ys.slice(),t:touched}; },back:function(s){ ys=s.y.slice(); touched=s.t; draw(); },
     ready:function(){ return touched?true:"Zieh zuerst die Punkte an ihre Stellen."; },
     check:function(){ done=true; undo.disabled=true; P.svg.style.cursor="default";
       var r=sp.test(ys); res={ok:r.ok}; draw();
-      return {ok:r.ok,msg:r.ok?"":(r.why&&r.why.length?r.why.join(" "):"")+(sp.model?" Gestrichelt: eine mögliche Lösung.":"")}; },
+      return {ok:r.ok,msg:r.ok?"":(r.why&&r.why.length?r.why.join(" "):"")+(sp.model?" Gestrichelt siehst du eine mögliche Lösung.":""),zw:r.why&&r.why.length?r.why.join(" "):"Eine der Eigenschaften passt noch nicht."}; },
     solve:function(){ ys=sp.model.slice(); touched=true; draw(); }
   };
 };
@@ -4750,6 +4788,7 @@ function tidy(root){
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
   while((n=w.nextNode())) if(/\d [%€]|(^|[\s(=:;])-\d/.test(n.nodeValue)) list.push(n);
   list.forEach(function(x){ x.nodeValue=x.nodeValue.replace(/(\d) ([%€])/g,"$1\u00A0$2").replace(/(^|[\s(=:;])-(?=\d)/g,"$1−"); });
+  cent(root); pfeile(root);
 }
 function solPlayer(sol){
   var steps=(sol.steps||sol).map(function(s){ return typeof s==="string"?{t:s}:s; });
@@ -4865,8 +4904,6 @@ function deute(v, r) {
   if (r > 1 && r < 100 && g(v, 100 - r) && !g(r, 50)) return 'Das ist der Rest auf 100. Ist das Gegenteil gefragt?';
   for (var k = -6; k <= 6; k++) if (k && g(v, r * Math.pow(10, k))) return 'Die Ziffern stimmen, das Komma sitzt falsch.';
   if (!g(b, 1) && g(v, 1 / r)) return 'Das ist der Kehrwert. Zähler und Nenner sind vertauscht.';
-  if (g(v, 2 * r)) return 'Das ist genau doppelt so viel.';
-  if (g(v, r / 2)) return 'Das ist genau die Hälfte.';
   if (b !== 1 && r > 0 && g(v, r * r) && !g(r, 2)) return 'Zum Schluss fehlt noch die Wurzel.';
   if (b !== 1 && v > 0 && r > 0 && g(v * v, r)) return 'Eine Wurzel zu viel, oder ein Quadrat ist vergessen.';
   if (b < 3 && b % 1 && g(v, r - 1)) return 'Genau 1 daneben. Änderungsfaktor und relative Änderung unterscheiden sich um 1.';
@@ -4880,11 +4917,21 @@ function zvDeut(old){ var F=(old.rows||[]).filter(function(o){ return o.f&&typeo
   var V=F.map(function(o){ return zvZahl(o.inp.value); }), R=F.map(function(o){ return o.f.r; }); return F.length>1?deute(V,R):deute(V[0],R[0]); }
 function zvZahl(s){ s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(",","."); var m=/^(-?[\d.]+)\/([\d.]+)$/.exec(s); return m?+m[1]/+m[2]:/^-?[\d.]+$/.test(s)?+s:NaN; }
 function dtKurz(t){ var p=/^(Eine der beiden Zahlen stimmt schon\. |Nur eine Zahl stimmt noch nicht\. )/.exec(t), r=p?t.slice(p[0].length):t; return (p?p[0]:"")+(/^(Beide Zahlen stimmen|Die Beträge stimmen|Der Betrag stimmt|Das ist genau)/.test(r)?r:""); }
-function zvOK(sp){ return {mc:1,luecke:1,zuord:1,tf:1,input:1}[sp.fmt]&&!(sp.fmt==="mc"&&sp.pick===1&&sp.items.length<3)&&!(sp.fmt==="tf"&&sp.items.length<2); }
-function zvSnap(R){ return {b:Array.prototype.map.call(R.el.querySelectorAll("button[aria-pressed]"),function(b){ return b.getAttribute("aria-pressed")==="true"; }),v:(R.rows||[]).map(function(o){ return o.inp.value; })}; }
-function zvBack(sp,snap){ var R=FMT[sp.fmt](sp), b=R.el.querySelectorAll("button[aria-pressed]"); snap.b.forEach(function(on,i){ if(on) b[i].click(); }); (R.rows||[]).forEach(function(o,i){ o.inp.value=snap.v[i]; }); return R; }
+/* Antworten merken und wieder einsetzen: für den zweiten Versuch und für die Probeschularbeit nach dem Neuladen */
+function zvOK(sp){ return sp.fmt!=="offen"&&!(sp.fmt==="mc"&&sp.pick===1&&sp.items.length<3)&&!(sp.fmt==="tf"&&sp.items.length<2); }
+function zvSnap(R){ if(R.snap) return R.snap(); return {b:Array.prototype.map.call(R.el.querySelectorAll("button[aria-pressed]"),function(b){ return b.getAttribute("aria-pressed")==="true"; }),v:(R.rows||[]).map(function(o){ return o.inp.value; })}; }
+function zvEin(R,s){ if(R.back){ R.back(s); return R; } var b=R.el.querySelectorAll("button[aria-pressed]"); (s.b||[]).forEach(function(on,i){ if(on&&b[i]) b[i].click(); }); (R.rows||[]).forEach(function(o,i){ if(s.v&&s.v[i]!=null) o.inp.value=s.v[i]; }); return R; }
+function zvBack(sp,s){ return zvEin(FMT[sp.fmt](sp),s); }
+/* Vektorlänge: Wer die Koordinaten addiert, statt die Wurzel aus den Quadraten zu nehmen, bekommt das gesagt */
+function zvLaenge(old){ var rs=(old.rows||[]).filter(function(o){ return o.f&&typeof o.f.r==="number"; }), out="";
+  rs.forEach(function(o,i){ if(out||!/Länge|Abstand|Entfernung|Strecke|Weg/i.test(String(o.f.l))) return; var v=zvZahl(o.inp.value), K=(o.f.koo||rs.slice(0,i).map(function(q){ return q.f.r; })).map(Math.abs); if(K.length<2||K.length>3||!isFinite(v)) return;
+    var q=Math.sqrt(K.reduce(function(a,x){ return a+x*x; },0)), m=K.reduce(function(a,x){ return a+x; },0); if(!q||Math.abs(m-q)<1e-6*q) return; if(Math.abs(v/o.f.r-m/q)<.004*m/q) out="Bei der Länge hast du die Koordinaten addiert. Das wäre der Weg an den Achsen entlang. Der gerade Weg ist die Wurzel aus der Summe der Quadrate."; });
+  return out; }
+
+
 /* Was schon stimmt, ohne die Lösung zu nennen */
-function zvMsg(sp,old,R){
+function zvMsg(sp,old,R,res){
+  if(sp.fmt==="zline") return res.msg; if(res.zw) return res.zw;
   var n=sp.fmt==="input"?old.rows.length:sp.fmt==="luecke"?sp.gaps.length:sp.items.length, g=0;
   if(sp.fmt==="input"){ var note=[];
     old.rows.forEach(function(o,i){ var ok=o.el.classList.contains("ok"), w=o.el.querySelector(".why"), t=ok||!w?"":w.innerHTML.split("<b>Richtig:")[0].trim(); if(ok) g++; if(t) note.push(t); if(n>1){ R.rows[i].mark.textContent=ok?"\u2713":"\u2717"; R.rows[i].el.classList.add(ok?"ok":"no"); } });
@@ -4894,19 +4941,40 @@ function zvMsg(sp,old,R){
   if(sp.fmt==="luecke") g=old.el.querySelectorAll(".gap.ok").length; else g=old.el.querySelectorAll(".zrow.ok").length;
   return g?g+" von "+n+" "+(sp.fmt==="luecke"?"Lücken ":"Zeilen ")+(g===1?"stimmt":"stimmen")+".":sp.fmt==="luecke"?"Keine der Lücken stimmt.":"Keine Zeile stimmt.";
 }
-/* Gemischte Fahrt: Die Fallblattanzeige nennt die Station erst nach der Antwort */
-function ansageSpaeter(name,ch,ziel,frueh){
-  var VOR="Ansage nach der Antwort", n=Math.max(26,name.length), tafel=h("div",{class:"fb-t",role:"img","aria-label":VOR}), zellen=[], i,
-      linie=h("span",{class:"fb-l"},h("i",{}),h("b",{},"Nächster Halt")), b=h("button",{type:"button",class:"fb-b",onclick:function(){ auf(); frueh&&frueh(); }},"Gleich ansagen, zählt als Tipp"), e=h("div",{class:"fbl"},linie,tafel,b), offen=false;
-  function setz(z,c){ z.textContent=c===" "?"\u00a0":c; z.classList.remove("f"); void z.offsetWidth; z.classList.add("f"); }
-  for(i=0;i<n;i++){ var z=h("span",{},(VOR[i]||" ")===" "?"\u00a0":VOR[i]); tafel.append(z); zellen.push(z); }
-  function auf(){
-    if(offen) return; offen=true; b.remove(); var AZ="ABCDEFGHIKLMNOPRSTUVWZabdeghiklmnorstu", ruhig=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    zellen.forEach(function(z,k){ var ziel1=name[k]||" ", r=ruhig?0:3+Math.floor(Math.random()*4)+Math.floor(k/5); if(!r){ setz(z,ziel1); return; }
-      var t=setInterval(function(){ if(--r<=0){ clearInterval(t); setz(z,ziel1); } else setz(z,AZ[Math.floor(Math.random()*AZ.length)]); },62); });
-    setTimeout(function(){ e.classList.add("auf"); e.style.setProperty("--lc",lc(ch)); linie.querySelector("b").textContent="Linie "+ch+", "+chOf(ch).t; tafel.setAttribute("aria-label",name); e.append(h("a",{class:"btn sm",href:"#art/"+ziel},"Mehr davon")); },ruhig?0:900);
-  }
-  return {el:e,auf:auf};
+/* Gemischte Runden: Nur wo die Angabe offenlässt, worum es geht, wählt man das Thema selbst. Freiwillig, zählt nicht, kostet nichts.
+   THEMA[Aufgabenart] = [richtig, zwei andere Themen, woran man es erkennt] */
+var THEMA={
+  "am.kontext":["Mittlere Änderungsrate","Absolute Änderung","Relative Änderung","Ein Unterschied der Werte wird durch die gefahrenen Kilometer dividiert."],
+  "po.mwf":["Mittlerer Wachstumsfaktor","Mittlere Änderungsrate","Arithmetisches Mittel der Prozentsätze","Jedes Jahr wird mit einem Faktor multipliziert, nicht addiert."],
+  "ex.offen":["Exponentielles Wachstum","Lineares Wachstum","Halbwertszeit","Die Prozente werden jedes Jahr vom neuen Wert genommen."],
+  "ex.wann":["Exponentialgleichung","Werte einsetzen","Halbwertszeit","Der Funktionswert ist bekannt, gesucht ist die Zeit in der Hochzahl."],
+  "ex.zeit":["Faktor für eine andere Zeiteinheit","Lineares Wachstum","Halbwertszeit","Zwölf Monate hintereinander ergeben zusammen den Faktor für ein Jahr."],
+  "v2.begr":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Seiten normal aufeinander stehen?"],
+  "v2.ortho":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Vektoren normal aufeinander stehen?"],
+  "r.skal":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Vektoren normal aufeinander stehen?"],
+  "r.offen":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Seiten normal aufeinander stehen?"],
+  "r.spur":["Spurpunkt","Punktprobe","Schnittpunkt zweier Geraden","Eine Gerade trifft auf eine Ebene, eine zweite Gerade gibt es nicht."],
+  "z.lap":["Laplace: günstige durch mögliche","Gegenereignis","Baumdiagramm","Es wird nur einmal gezogen oder geworfen, und alles ist gleich wahrscheinlich."],
+  "z.gegen":["Gegenereignis","Laplace: günstige durch mögliche","Relative Häufigkeit","Achte auf das kleine Wort „nicht“."],
+  "z.baum":["Baumdiagramm, ein Pfad","Baumdiagramm, mehrere Pfade","Gegenereignis","Zeichne den Baum. Auf wie vielen Wegen kommt man ans Ziel?"],
+  "z.pfade":["Baumdiagramm, mehrere Pfade","Baumdiagramm, ein Pfad","Gegenereignis","Zeichne den Baum. Auf wie vielen Wegen kommt man ans Ziel?"],
+  "z.mind":["Gegenereignis","Baumdiagramm, ein Pfad","Laplace: günstige durch mögliche","Überleg, was das Gegenteil von „mindestens einmal“ ist."],
+  "z.gew":["Gewichteter Mittelwert","Median","Standardabweichung","Jede Note kommt verschieden oft vor, und gefragt ist der Schnitt."],
+  "gl.unglt":["Lineare Terme vergleichen","Indirekte Proportionalität","Quadratische Gleichung","Beide Preise wachsen mit jedem Stück um gleich viel."],
+  "gl.sys":["Gleichungssystem","Ungleichung","Quadratische Gleichung","Zwei Mengen sind unbekannt, und es gibt zwei Angaben dazu."],
+  "gl.max":["Scheitel einer Parabel","Gewinnschwelle","Zwei Gleichungen mit zwei Unbekannten","Gesucht ist der höchste Punkt der Gewinnkurve."],
+  "gl.param":["Diskriminante","Scheitel einer Parabel","Gleichungssystem","Die Zahl der Lösungen hängt davon ab, was unter der Wurzel steht."],
+  "gl.mix":["Diskriminante","Scheitel einer Parabel","Gleichungssystem","Die Zahl der Lösungen hängt davon ab, was unter der Wurzel steht."],
+  "gl.steig":["Tangens","Sinus","Bogenmaß","10 % heißt: 10 m hinauf auf 100 m waagrecht. Beides sind Katheten."],
+  "gl.turm":["Tangens","Sinus","Satz des Pythagoras","Der waagrechte Weg liegt am Winkel, die Höhe liegt ihm gegenüber."],
+  "gl.zwei":["Tangens in zwei Dreiecken","Satz des Pythagoras","Sinus am Einheitskreis","Zwei Standpunkte, zwei Winkel, eine gemeinsame Höhe."]
+};
+function themaWahl(kind){
+  var T=THEMA[kind], fr=h("span",{class:"thw-f"},"Worum geht es?"), li=h("div",{class:"thw-l"}), hin=h("p",{class:"thw-h",role:"status",hidden:true}), el=h("div",{class:"thw",role:"group","aria-label":"Worum geht es?"},fr,li,hin), zu=false;
+  function auf(){ if(zu) return; zu=true; fr.textContent="Thema:"; hin.hidden=true; clr(li); li.append(h("b",{class:"thw-r"},T[0])); }
+  shuffle(T.slice(0,3)).forEach(function(t){ var b=h("button",{type:"button",class:"thw-b"},t);
+    b.addEventListener("click",function(){ if(t===T[0]) return auf(); b.disabled=true; b.classList.add("weg"); hin.hidden=false; hin.textContent=T[3]; }); li.append(b); });
+  return {el:el,auf:auf};
 }
 /* Deine Antwort im Bild (28.12.2026): Eine falsche Eingabe wird gezeichnet oder eingesetzt, statt nur abgelehnt zu werden. Die Lösung steht nicht dabei.
    Eigenständig, eingesetzt in die Übungsteile der 5., 6. und 8. Klasse. Jede Funktion liefert {b: Bild oder null, s: Satz}. „dein“ ist rosa, die Angabe blau, das Ziel gold. */
@@ -5299,8 +5367,8 @@ var AB=(function(){
 
   /* ---------- Vektoren ---------- */
   AB.vEnd=function(A,v,V){
-    var B=[A[0]+v[0],A[1]+v[1]], W=[V[0]-A[0],V[1]-A[1]], g=function(x,y){ return nah(V[0],x)&&nah(V[1],y); }; if(max(abs(W[0]),abs(W[1]))>30) return null; var F=AB.vfeld([A,B,V,[0,0]]); F.pfeil(A,B,"geg","v"); F.punkt(A,"geg","A",-12,-10,"end"); F.punkt(V,"dein","dein B",0,V[1]>A[1]?-16:30);
-    return {b:F.svg,s:g(B[0],B[1])?D("Dein Punkt")+" liegt genau an der Spitze.":g(A[0]-v[0],A[1]-v[1])?"Du hast v abgezogen. "+D("Dein Punkt")+" liegt deshalb auf der anderen Seite von A.":g(v[0]-A[0],v[1]-A[1])?"Du hast A von v abgezogen. Hier geht man aber von A aus um v weiter, also wird addiert.":nah(V[0],B[0])||nah(V[1],B[1])?"Eine Koordinate stimmt. Der Pfeil endet aber woanders.":"Der Pfeil beginnt in A und endet nicht bei "+D("deinem Punkt")+"."};
+    var B=[A[0]+v[0],A[1]+v[1]], W=[V[0]-A[0],V[1]-A[1]], g=function(x,y){ return nah(V[0],x)&&nah(V[1],y); }; if(max(abs(W[0]),abs(W[1]))>30) return null; var ok=g(B[0],B[1]), F=AB.vfeld(ok?[A,B,[0,0]]:[A,V,v,[0,0]]); if(ok) F.pfeil(A,B,"geg","v"); else { F.pfeil([0,0],v,"geg","v"); F.pfeil(A,V,"dein"); } F.punkt(A,"geg","A",-12,-10,"end"); F.punkt(V,"dein","dein B",0,V[1]>A[1]?-16:30);
+    return {b:F.svg,s:g(B[0],B[1])?D("Dein Punkt")+" liegt genau an der Spitze.":g(A[0]-v[0],A[1]-v[1])?"Du hast v abgezogen. "+D("Dein Punkt")+" liegt deshalb auf der anderen Seite von A.":g(v[0]-A[0],v[1]-A[1])?"Du hast A von v abgezogen. Hier geht man aber von A aus um v weiter, also wird addiert.":nah(V[0],B[0])||nah(V[1],B[1])?"Eine Koordinate stimmt. "+D("Dein Weg")+" ab A ist aber noch ein anderer als der blaue Pfeil v.":D("Dein Weg")+" ab A ist ein anderer als der blaue Pfeil v. Beide müssen gleich lang sein und in dieselbe Richtung zeigen."};
   };
   /* Parallelogramm ABCD, V ist der eingegebene Punkt D */
   AB.vPar=function(A,B,C,V){
@@ -5360,8 +5428,10 @@ var AB=(function(){
   };
   /* Periode v von sin(b·x) */
   AB.periode=function(b,v){
-    var p=2*PI/b, x1=max(p*1.35,min(v,p*2)*1.15), F=feld(-x1*.05,x1,-1.35,1.5,{leer:true,H:240}), f=function(x){ return Math.sin(b*x); }; F.kurve(f,"geg",0); if(v>0&&v<=x1){ F.strecke([v,-1.1],[v,1.1],"dein"); F.text([v,1.1],z(v),"dein",0,-8); F.punkt([v,f(v)],"dein"); } F.punkt([0,0],"geg");
-    return {b:v>0?F.svg:null,s:v<=0?"Eine Periode ist eine Länge, also immer positiv.":nah(v,p,.011)?"Hier ist genau eine Welle fertig.":nah(v,p/2,.011)?"Hier ist erst die halbe Welle fertig. Nach der Periode geht es wieder von vorne los.":nah(v,b,1e-6)?"Das ist die Zahl b. Sie sagt, wie viele Wellen auf die Länge 2π passen.":nah(v,2*PI,.011)?"2π ist die Periode von sin(x). Hier steht noch ein Faktor vor dem x.":"An "+D("deiner Stelle "+z(v))+" "+(v<p?"ist die Welle noch nicht fertig.":"hat schon die nächste Welle begonnen.")};
+    var p=2*PI/b, x1=max(p*1.35,v<=12*p?v*1.1:p*2.3), F=feld(-x1*.05,x1,-1.35,1.75,{leer:true,H:250}), f=function(x){ return Math.sin(b*x); }; F.kurve(f,"geg",0); F.text([x1,0],"x","ink",-9,24,"end"); F.text([0,0],"0","ink",-9,22,"end");
+    if(2*PI<x1&&!nah(p,2*PI,.02)){ F.strecke([2*PI,-.12],[2*PI,.12],"hilf"); if(abs(F.X(2*PI)-F.X(v))>38) F.text([2*PI,0],"2π","ink",0,24); }
+    if(v>0&&v<=x1){ F.strecke([v,-1.1],[v,1.1],"dein"); F.text([v,1.1],z(v),"dein",0,-8); F.punkt([v,f(v)],"dein"); } F.punkt([0,0],"geg"); var w=v/p;
+    return {b:v>0?F.svg:null,s:v<=0?"Eine Periode ist eine Länge, also immer positiv.":nah(v,p,.011)?"Hier ist genau eine Welle fertig.":nah(v,p/2,.011)?"Hier ist erst die halbe Welle fertig. Nach der Periode geht es wieder von vorne los.":nah(v,2*PI*b,.02)?"Du hast 2π mit "+z(b)+" multipliziert. Bis "+D(z(v))+" laufen schon viele Wellen durch. Je größer b, desto kürzer wird eine Welle.":nah(v,b,1e-6)?"Das ist die Zahl b. Sie sagt, wie viele Wellen auf die Länge 2π passen.":nah(v,2*PI,.011)?"2π ist die Periode von sin(x). Hier steht noch ein Faktor vor dem x.":w>12?D(z(v))+" liegt weit rechts außerhalb des Bildes. Eine Welle ist viel kürzer.":"An "+D("deiner Stelle "+z(v))+" "+(v<p?"ist die erste Welle noch nicht fertig.":"hat schon die nächste Welle begonnen.")};
   };
   /* Kurve a·sin(b·x) neben der gezeichneten */
   AB.wellen=function(a,b,ar,br){
@@ -5416,6 +5486,37 @@ var AB=(function(){
     return {b:F.svg,s:A&&B?"Beide Kurven liegen aufeinander.":B?"Der Anfang bei x = 0 stimmt. "+ge+(a*ar<0?" geht aber in die falsche Richtung.":" ist aber zu "+(abs(a)>abs(ar)?"steil":"flach")+"."):A?"Die Form stimmt. "+ge+" liegt aber zu "+(b>br?"hoch":"tief")+".":ge+" beginnt bei x = 0 an der falschen Stelle, und die Form passt auch noch nicht."};
   };
 })(AB);
+/* Was nach dem letzten Versuch über der Lösung steht */
+function ergT(sp,res){
+  if(sp.fmt==="mc") return "Unter jeder Antwort steht, warum sie zutrifft oder nicht."+(sp.pick===2?" Bei der Matura zählt hier nur die ganz richtige Auswahl.":"");
+  if(sp.fmt==="luecke") return "Unter dem Satz steht, was in die Lücken gehört und warum. Der Punkt zählt nur, wenn beide stimmen.";
+  if(sp.fmt==="zuord") return "In jeder Zeile steht der richtige Buchstabe und warum.";
+  if(sp.fmt==="tf") return "Unter jeder Zeile steht die Begründung.";
+  if(sp.fmt==="input") return sp.fields.length>1?"Bei jeder Eingabe steht jetzt, was richtig ist.":"Unter deiner Eingabe steht, was richtig ist.";
+  if(sp.fmt==="sort") return "Unten steht zu jeder Karte, wohin sie gehört und warum.";
+  if(sp.fmt==="punkte") return "Fehlende Punkte sind als leere Kreise eingezeichnet.";
+  if(sp.fmt==="konstr") return "Gestrichelt siehst du die gesuchte "+(sp.curve==="exp"?"Kurve.":"Gerade.");
+  if(sp.fmt==="zline") return "Der zweite Punkt zeigt, wo die Zahl liegt.";
+  return res.msg||"";
+}
+/* Pfeile über Vektoren: Ein Name bekommt einen Pfeil, sobald die Aufgabe ihn als Vektor einführt */
+function pfeile(root){
+  var W=root.closest&&root.closest(".task")||root, K=root.closest&&root.closest("[data-vek],.tourv")||W; if(!W.querySelector) return;
+  var V=K.__vek=K.__vek||{}, MS=[].slice.call(W.querySelectorAll(".m")); if(K!==W&&K.querySelector(".angabe")) MS=[].slice.call(K.querySelectorAll(".angabe .m")).concat(MS);
+  function vor(m){ var p=m.previousSibling; return p&&p.nodeType===3?p.nodeValue:""; } function nach(m){ var p=m.nextSibling; return p&&p.nodeType===3?p.nodeValue:""; }
+  MS.forEach(function(m){ var t=m.textContent.replace(/^([a-z]) = [a-z\d].*$/,function(x,b){ return /Vektor\s$/.test(vor(m))?b:x; }), n=m.nextSibling, vc=n&&n.nodeType===3&&/^\s*=\s*$/.test(n.nodeValue)&&n.nextSibling&&n.nextSibling.classList&&n.nextSibling.classList.contains("vc");
+    if(/^([a-z]|[A-Z]{2})(_?[0-9]|₀)?$/.test(t)&&t.length<4&&(vc||/(Vektor|Vektors|Vektoren|Richtungsvektor|Normalvektor|Einheitsvektor|Kraft)\s$/.test(vor(m))||/^,? (?:der|den) /.test(nach(m))&&/Vektor\s*$/.test(vor(m)))) V[t.replace(/[0-9]/g,"")]=1; });
+  var k; for(k in V){ (function(k){
+    MS.forEach(function(m){ var I=[].filter.call(m.querySelectorAll("i,.fn"),function(e){ return e.textContent.length===1; }), i, j;
+      for(i=0;i+k.length<=I.length;i++){ var ok=true, el=[]; for(j=0;j<k.length;j++){ if(I[i+j].textContent!==k[j]||j&&I[i+j].previousSibling!==I[i+j-1]||I[i+j].closest(".vek")) ok=false; el.push(I[i+j]); }
+        if(!ok) continue; var a=el[0].previousSibling, z=el[el.length-1].nextSibling; if(a&&a.nodeName==="I"||z&&(z.nodeName==="I"||z.nodeName==="SUP"||z.nodeType===3&&/^\(/.test(z.nodeValue))||k.length===2&&/(Strecke|Kante|Seite|Weg|Gerade)n?\s$/.test(vor(m))) continue;
+        var s=h("span",{class:"vek"+(k.length>1?" lang":"")}); el[0].before(s); el.forEach(function(e){ s.append(e); }); } }); })(k); }
+}
+/* Geldbeträge mit einer Nachkommastelle auf Cent ergänzen: 2 653,30 € */
+function cent(root){
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, L=[]; while((n=w.nextNode())) L.push(n);
+  L.forEach(function(x,i){ if(/\d,\d\s?€/.test(x.nodeValue)) x.nodeValue=x.nodeValue.replace(/(\d,\d)(\s?€)/g,"$10$2"); if(/^\s?€/.test(x.nodeValue)&&i&&/\d,\d$/.test(L[i-1].nodeValue)) L[i-1].nodeValue+="0"; });
+}
 function taskCard(sp,cx){
   var R=FMT[sp.fmt](sp), tipN=0, tries=0, solved=false;
   var card=h("article",{class:"task lv"+cx.lv});
@@ -5426,11 +5527,11 @@ function taskCard(sp,cx){
   var stem=h("div",{class:"stem",html:sp.q});
   var rule=fmtRule(sp);
   var left=h("div",{class:"tleft"},stem), right=h("div",{class:"tright"});
-  var wide=!!sp.fig||(TOUCH&&sp.fmt==="input");   /* Bild oder eigene Tastatur: Angabe links, Antwort rechts */
+  var wide=!cx.heft&&(!!sp.fig||TOUCH&&sp.fmt==="input"), FG=null;   /* Bild oder eigene Tastatur: Angabe links, Antwort rechts */
   var tbody=h("div",{class:"tbody"+(wide?" two":"")},left,right);
-  var spaet=cx.spaeter?ansageSpaeter(cx.title,cx.spaeter.ch,cx.kind,function(){ tipN++; }):null;
-  card.append(meta,spaet?spaet.el:h("h2",{html:cx.title}),tbody);
-  if(sp.fig){ var f=sp.fig(); left.append(f.classList&&f.classList.contains("fig")?f:h("div",{class:"fig"+(sp.figWide?"":" narrow")+((f.svg||f).getAttribute("viewBox")==="0 0 250 210"?" small":"")},f.svg||f)); }
+  var spaet=cx.spaeter&&THEMA[cx.kind]&&!cx.heft?themaWahl(cx.kind):null, kopf=h("h2",{html:cx.title,hidden:cx.heft?true:null});
+  card.append(meta,spaet?spaet.el:kopf,tbody);
+  if(sp.fig){ var f=sp.fig(); FG=f.P||(f.fn&&f.dyn?f:null); left.append(f.classList&&f.classList.contains("fig")?f:h("div",{class:"fig"+(sp.figWide?"":" narrow")+((f.svg||f).getAttribute("viewBox")==="0 0 250 210"?" small":"")},f.svg||f)); }
   /* Werkzeug zum Ausprobieren: wird erst gebaut, wenn es jemand öffnet */
   var EX=cx.exam||null;
   var hp=EX&&!EX.help?null:helpOf(sp,cx.kind);
@@ -5440,7 +5541,7 @@ function taskCard(sp,cx){
       h("header",{},h("b",{html:IC.lab+"<span>"+hp.name+"</span>"}),h("span",{class:"sp"}),
         h("button",{type:"button",class:"hx","aria-label":"Werkzeug schließen",html:IC.close,onclick:function(){ toggle(false); }})),
       h("p",{class:"hhint",html:hp.hint}),hbody);
-    var hbtn=btn(IC.lab+"<span>Ausprobieren"+(cx.spaeter?"":": "+hp.name)+"</span>",function(){ toggle(hbox.hidden); },"help");
+    var hbtn=btn(IC.lab+"<span>Ausprobieren"+(spaet?"":": "+hp.name)+"</span>",function(){ toggle(hbox.hidden); },"help");
     hbtn.setAttribute("aria-expanded","false");
     var toggle=function(open){
       if(open&&!built){ built=true; hp.build(hbody); tidy(hbody); }
@@ -5473,17 +5574,20 @@ function taskCard(sp,cx){
   right.append(acts,hints,fb,bildb);
   card.append(post,solHost);
   var phase=0, zvB=null;
+  /* Falsches Kreuz bei „Graph und Term“: Der Graph der eigenen Wahl kommt rosa dazu */
+  function eigen(R){ if(!FG||sp.fmt!=="mc"||sp.pick!==1) return ""; var b=[].slice.call(R.el.querySelectorAll(".qitem")), i=b.findIndex(function(x){ return x.classList.contains("no"); }), f=i>=0&&sp.items[i].f; FG.on(FG.dyn).clear(); if(!f) return "";
+    FG.dyn.style.setProperty("--eig",document.documentElement.getAttribute("data-theme")==="dark"||!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches?"#FF86B4":"#C22A74"); FG.fn(f,"--eig",3.2); return " Rosa siehst du den Graphen, der zu deiner Antwort gehört."; }
   function evaluate(force){
     if(R.twoStep&&phase===0){ R.reveal(); phase=1; evB.textContent="Selbstkontrolle abschließen"; return; }
     var rd=R.ready();
     if(rd!==true&&!force){ fb.hidden=false; fb.className="fb"; fb.innerHTML=rd; return; }
     /* Zweiter Versuch (seit 27.12.2026): erst ein Hinweis, die Lösung kommt danach */
-    var zv=!EX&&!force&&!tries&&zvOK(sp)?zvSnap(R):null, dt=zv&&R.rows?zvDeut(R):"";
+    var zv=!EX&&!force&&!tries&&zvOK(sp)?zvSnap(R):null, dt=zv&&R.rows?zvLaenge(R)||zvDeut(R):"";
     if(zvB&&R.rows) R.rows.forEach(function(o){ if(o.el) o.el.classList.remove("ok","no"); });
     var res; try{ res=R.check(); }catch(err){ if(!force) throw err; res={ok:false,frac:0,msg:""}; }
-    if(zv&&!res.ok){ tries=1; var R0=R; R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R); R0.el.replaceWith(R.el); card.api.R=R;
-      var mb=zeigBild(zv.v); if(mb) dt=dtKurz(dt); if(!dt&&!tipN&&tips.length&&!mb) tipB.click();
-      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&(zm.indexOf("Eingaben")<0||/^(Eine der beiden|Nur eine Zahl)/.test(dt))?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+"Du hast noch einen Versuch.";
+    if(zv&&!res.ok){ tries=1; var R0=R, eg=eigen(R0); R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R,res); R0.el.replaceWith(R.el); card.api.R=R;
+      var mb=zeigBild(zv.v); if(mb&&!/Koordinaten addiert/.test(dt)) dt=dtKurz(dt); if(!dt&&!tipN&&tips.length&&!mb) tipB.click();
+      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&(zm.indexOf("Eingaben")<0&&!/Koordinaten addiert/.test(dt)||/^(Eine der beiden|Nur eine Zahl)/.test(dt))?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+(eg?eg.slice(1)+" ":"")+"Du hast noch einen Versuch.";
       evB.textContent="Noch einmal auswerten"; zvB=btn("Lösung zeigen",function(){ evaluate(true); },"ghost"); evB.before(zvB); tidy(card); return; }
     if(zvB) zvB.remove();
     conclude(res);
@@ -5501,10 +5605,10 @@ function taskCard(sp,cx){
     var twB=null;
     tries++; card.api.res=res;
     evB.disabled=true; tipB.disabled=true;
-    solved=res.ok; if(spaet) spaet.auf(); if(R.rows&&(!res.ok||bildb.firstChild)) zeigBild(R.rows.map(function(o){ return o.inp.value; }),res.ok);
+    solved=res.ok; if(spaet) spaet.auf(); kopf.hidden=false; if(R.rows&&(!res.ok||bildb.firstChild)) zeigBild(R.rows.map(function(o){ return o.inp.value; }),res.ok);
     ZV2=tries>1&&!EX; var gain=cx.onDone?cx.onDone(res.ok,{tips:tipN||(tries>1?1:0),res:res}):0; ZV2=false;
     fb.hidden=false; fb.className="fb "+(res.ok?"ok":"no");
-    fb.innerHTML=(res.ok&&gain?"<span class='gain'>+"+num(gain)+" km</span>":"")+"<b class='v'>"+(res.ok?pick(PRAISE):"Noch nicht.")+"</b> "+(res.msg||"")+
+    fb.innerHTML=(res.ok&&gain?"<span class='gain'>+"+num(gain)+" km</span>":"")+"<b class='v'>"+(res.ok?pick(PRAISE):EX&&res.empty?"Leer geblieben.":"So geht es:")+"</b> "+(res.ok?res.msg||"":ergT(sp,res)+eigen(R))+
       (res.ok&&sp.after?" "+sp.after:"");
     clr(post); post.hidden=false;
     if(sp.sol){
@@ -5677,7 +5781,7 @@ var STF_KEY=KEY+"-stoff", STF;
 function stfFrom(ids,name){ var on={}; ids.forEach(function(id){ if(TOP[id]) on[id]=1; }); return {on:on,name:name||""}; }
 function stfLoad(){
   var q=null;
-  try{ var m=/[?&]stoff=([^&#]*)/.exec(location.search); if(m) q=decodeURIComponent(m[1]); }catch(e){}
+  try{ var m=/[?&]stoff=([^&#]*)/.exec(window.OMSTOFF||location.search); if(m) q=decodeURIComponent(m[1]); }catch(e){}
   if(q){
     var pr=PRESETS.filter(function(p){ return p.id===q; })[0];
     STF=pr?stfFrom(pr.on,pr.id):stfFrom(q.split(/[,~]/),"");
@@ -5695,8 +5799,7 @@ function knOn(K){ var c=KCORE[K.id]; return !!c&&c.every(topOn); }
 function stfName(){ var p=PRESETS.filter(function(x){ return x.id===STF.name; })[0]; return p?p.t:"Eigene Auswahl"; }
 function stfLink(){ var ids=TOPICS.filter(function(o){ return topOn(o.id); }).map(function(o){ return o.id; }), p=null;
   PRESETS.forEach(function(x){ if(x.on.length===ids.length&&x.on.every(topOn)) p=x.id; });
-  var base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.pathname;
-  return base+"?stoff="+(p||ids.join(",")); }
+  return "https://uwgymkni.github.io/mathematik_6Kl/mathematik6.html?stoff="+(p||ids.join(","))+"#lin"; }
 stfLoad();
 
 /* ══════════ Linie 1 · Funktionen untersuchen ══════════ */
@@ -7266,8 +7369,8 @@ T("y3",4,"L","py.berg","Höhenprofil lesen",SRC_O,function(){ return bergInput(B
 T("y4",4,"L","pf.typ","Welche Gleichung passt?",SRC_P("1_437"),function(){ return {
   fmt:"mc",pick:1,calc:true,q:"Die Abbildung zeigt den Graphen einer Potenzfunktion "+M("f")+" mit "+M("f(x) = a * x^z")+", "+M("a ≠ 0")+", "+M("z ∈ ℤ")+". Kreuze die passende Gleichung an.",
   fig:gfig(460,380,[-3.5,3.5],[-4,1.5],"x","f(x)",1,1,function(P){ var f=function(x){ return -1/(x*x); }; P.fn(f,"--dx",3,{from:-3.5,to:-.05}); P.fn(f,"--dx",3,{from:.05,to:3.5}); }),
-  items:[{s:M("f(x) = 2 * x^(-4)"),r:0,w:"Positive Werte."},{s:M("f(x) = -x^(-2)"),r:1,w:"Negativ, symmetrisch, an der Stelle 0 nicht definiert, "+M("f(1) = -1")+"."},{s:M("f(x) = -x^2"),r:0,w:"Eine Parabel ist bei 0 definiert."},
-    {s:M("f(x) = -x^(-1)"),r:0,w:"Ungerade Hochzahl: Die Äste lägen in verschiedenen Quadranten."},{s:M("f(x) = x^(-2)"),r:0,w:"Positive Werte."},{s:M("f(x) = x^(-1)"),r:0,w:"Ungerade Hochzahl."}],
+  items:[{f:function(x){ return 2*Math.pow(x,-4); },s:M("f(x) = 2 * x^(-4)"),r:0,w:"Positive Werte."},{s:M("f(x) = -x^(-2)"),r:1,w:"Negativ, symmetrisch, an der Stelle 0 nicht definiert, "+M("f(1) = -1")+"."},{f:function(x){ return -x*x; },s:M("f(x) = -x^2"),r:0,w:"Eine Parabel ist bei 0 definiert."},
+    {f:function(x){ return -1/x; },s:M("f(x) = -x^(-1)"),r:0,w:"Ungerade Hochzahl: Die Äste lägen in verschiedenen Quadranten."},{f:function(x){ return 1/(x*x); },s:M("f(x) = x^(-2)"),r:0,w:"Positive Werte."},{f:function(x){ return 1/x; },s:M("f(x) = x^(-1)"),r:0,w:"Ungerade Hochzahl."}],
   tips:["Bei 0 nicht definiert: negative Hochzahl.","Beide Äste unter der Achse: gerade Hochzahl und negatives "+M("a")+"."],
   sol:{merk:PF_MERK,steps:["Der Graph hat bei 0 eine Lücke und nähert sich den Achsen: "+M("z < 0")+".","Symmetrisch zur "+M("y")+"-Achse: "+M("z")+" gerade.","Unter der Achse: "+M("a < 0")+". Probe: "+M("f(1) = -1")+"."]}
 }; });
@@ -7401,8 +7504,8 @@ G("pf.typ",4,"L","Graph und Parameter",function(){
 GV("pf.typ","1aus6",function(){
   var a=pick([-1,1,-.5,2]), z=pick([-1,-2,-3,2,3]);
   var cand=[[a,z],[-a,z],[a,-z],[a,z%2?z+1:z+1],[-a,-z],[2*a,z]], seen={}, its=[];
-  cand.forEach(function(c,i){ var k=c[0]+"|"+c[1]; if(seen[k]||c[1]===0) return; seen[k]=1; its.push({s:M("f(x) = "+(c[0]===1?"":c[0]===-1?"-":fk(c[0])+" * ")+"x^("+c[1]+")"),r:i===0?1:0,w:i===0?"Passt in Form, Lage und "+M("f(1) = "+fk(a))+".":"Form, Lage oder der Wert an der Stelle 1 passt nicht."}); });
-  while(its.length<6){ var z2=pick([-4,4,1,-1]); var k2=a+"|"+z2; if(seen[k2]) { z2=5; k2=a+"|5"; if(seen[k2]) break; } seen[k2]=1; its.push({s:M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+"x^("+z2+")"),r:0,w:"Die Hochzahl passt nicht zur Form."}); }
+  cand.forEach(function(c,i){ var k=c[0]+"|"+c[1]; if(seen[k]||c[1]===0) return; seen[k]=1; its.push({f:function(x){ return c[0]*Math.pow(x,c[1]); },s:M("f(x) = "+(c[0]===1?"":c[0]===-1?"-":fk(c[0])+" * ")+"x^("+c[1]+")"),r:i===0?1:0,w:i===0?"Passt in Form, Lage und "+M("f(1) = "+fk(a))+".":"Form, Lage oder der Wert an der Stelle 1 passt nicht."}); });
+  while(its.length<6){ var z2=pick([-4,4,1,-1]); var k2=a+"|"+z2; if(seen[k2]) { z2=5; k2=a+"|5"; if(seen[k2]) break; } seen[k2]=1; its.push({f:(function(n){ return function(x){ return a*Math.pow(x,n); }; })(z2),s:M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+"x^("+z2+")"),r:0,w:"Die Hochzahl passt nicht zur Form."}); }
   var f=function(x){ return a*Math.pow(x,z); };
   return {fmt:"mc",pick:1,calc:true,q:"Die Abbildung zeigt den Graphen einer Potenzfunktion "+M("f(x) = a * x^z")+", "+M("z ∈ ℤ")+". Kreuze die passende Gleichung an.",
     fig:gfig(440,380,[-3.5,3.5],[-4,4],"x","f(x)",1,1,function(P){ if(z<0){ P.fn(f,"--dx",3,{from:-3.5,to:-.05}); P.fn(f,"--dx",3,{from:.05,to:3.5}); } else P.fn(f,"--dx",3); P.pt(1,a,"--dx","",{r:4.5}); }),items:shuffle(its.slice(0,6)),
@@ -7558,7 +7661,7 @@ var E7=expF(25,.8);
 T("e7",5,"L","ex.param","Gleichung aus dem Graphen",SRC_P("1_435"),function(){ return {
   fmt:"mc",pick:1,calc:true,q:"Die Abbildung zeigt den Graphen einer Exponentialfunktion "+M("f(x) = c * a^x")+" durch "+M("P = (0 | 25)")+" und "+M("Q = (1 | 20)")+". Kreuze die passende Gleichung an.",
   fig:gfig(480,340,[-1,11],[0,32],"x","f(x)",1,5,function(P){ P.fn(E7,"--dx",3); P.pt(0,25,"--dx","P"); P.pt(1,20,"--dx","Q",{dx:8}); }),
-  items:[{s:M("f(x) = 25 * 0,8^x"),r:1,w:M("{20/25} = 0,8")+"."},{s:M("f(x) = 20 * 0,8^x"),r:0,w:M("f(0)")+" wäre 20."},{s:M("f(x) = 25 * 1,25^x"),r:0,w:"Das wäre Wachstum."},{s:M("f(x) = 25 * 0,2^x"),r:0,w:"Abnahme um 20 % heißt Faktor 0,8, nicht 0,2."}],
+  items:[{s:M("f(x) = 25 * 0,8^x"),r:1,w:M("{20/25} = 0,8")+"."},{f:function(x){ return 20*Math.pow(.8,x); },s:M("f(x) = 20 * 0,8^x"),r:0,w:M("f(0)")+" wäre 20."},{f:function(x){ return 25*Math.pow(1.25,x); },s:M("f(x) = 25 * 1,25^x"),r:0,w:"Das wäre Wachstum."},{f:function(x){ return 25*Math.pow(.2,x); },s:M("f(x) = 25 * 0,2^x"),r:0,w:"Abnahme um 20 % heißt Faktor 0,8, nicht 0,2."}],
   tips:[M("c = f(0)")+".",M("a = {f(1)/f(0)}")+"."],sol:{merk:EX_MERK,steps:[{t:"",m:M("c = 25")},{t:"",m:M("a = {20/25} = 0,8")}]}
 }; });
 
@@ -7677,7 +7780,7 @@ G("ex.param",5,"L","Startwert und Basis",function(){
 });
 GV("ex.param","1aus4",function(){
   var c=pick([10,20,25,40,50]), a=pick([.8,.5,1.2,1.5,.75]), f=expF(c,a), y1=c*a, ymax=Math.max(c,f(10))*1.25;
-  var its=[{s:M("f(x) = "+fk(c)+" * "+fk(a)+"^x"),r:1,w:M("a = {"+fk(y1)+"/"+fk(c)+"}")+"."},{s:M("f(x) = "+fk(y1)+" * "+fk(a)+"^x"),r:0,w:"Startwert falsch."},{s:M("f(x) = "+fk(c)+" * "+fk(r4(1/a))+"^x"),r:0,w:"Kehrwert der Basis."},{s:M("f(x) = "+fk(c)+" * "+fk(r4(Math.abs(1-a)))+"^x"),r:0,w:"Prozentsatz statt Faktor."}];
+  var its=[{s:M("f(x) = "+fk(c)+" * "+fk(a)+"^x"),r:1,w:M("a = {"+fk(y1)+"/"+fk(c)+"}")+"."},{f:expF(y1,a),s:M("f(x) = "+fk(y1)+" * "+fk(a)+"^x"),r:0,w:"Startwert falsch."},{f:expF(c,1/a),s:M("f(x) = "+fk(c)+" * "+fk(r4(1/a))+"^x"),r:0,w:"Kehrwert der Basis."},{f:expF(c,Math.abs(1-a)),s:M("f(x) = "+fk(c)+" * "+fk(r4(Math.abs(1-a)))+"^x"),r:0,w:"Prozentsatz statt Faktor."}];
   return {fmt:"mc",pick:1,calc:true,q:"Der Graph einer Exponentialfunktion "+M("f(x) = c * a^x")+" verläuft durch "+M("P = (0 | "+fk(c)+")")+" und "+M("Q = (1 | "+fk(y1)+")")+". Kreuze die passende Gleichung an.",
     fig:gfig(480,340,[-1,11],[0,Math.ceil(ymax/5)*5],"x","f(x)",1,Math.ceil(ymax/30)*5||5,function(P){ P.fn(f,"--dx",3); P.pt(0,c,"--dx","P"); P.pt(1,y1,"--dx","Q",{dx:8}); }),items:shuffle(its),
     tips:[M("c = f(0)")+".",M("a = {f(1)/f(0)}")+"."],sol:{merk:EX_MERK,steps:[{t:"",m:M("c = "+fk(c)+", a = "+fk(a))}]}};
@@ -8683,7 +8786,7 @@ function mkZsd(a){ var s=zSd(a);
 G("z.sd",9,"X","Standardabweichung mit Technologie",function(){ var a=[]; for(var i=0;i<8;i++) a.push(ri(310,520)/100); return mkZsd(a); });
 
 /* ---------- Stationen Linie 9 ---------- */
-T("z1",9,"L","z.relh","Wie viele Fahrräder?",SRC_O,function(){ return mkZrelh(40,7,"Bei einer Verkehrszählung vor der Schule fuhren in 20 Minuten 40 Fahrzeuge vorbei, 7 davon waren Mopeds."); });
+T("z1",9,"L","z.relh","Wie viele Mopeds?",SRC_O,function(){ return mkZrelh(40,7,"Bei einer Verkehrszählung vor der Schule fuhren in 20 Minuten 40 Fahrzeuge vorbei, 7 davon waren Mopeds."); });
 T("z2",9,"L","z.merk","Welche Art von Merkmal?",SRC_O,function(){ return mkZmerk(["Kleidergröße S, M, L, XL","ordinal"]); });
 T("z3",9,"L","z.kreis","Ein Stück vom Kuchen",SRC_O,function(){ return mkZkreis(30,9,"Bus"); });
 T("z4",9,"L","z.mw","Handy am Samstag",SRC_O,function(){ return mkZmw([2,5,3,4,6,1,3],"Stunden am Handy an einem Samstag:"); });
@@ -8913,7 +9016,7 @@ function wPlane(W,H,xr,yr,sy,o){
   S("text",{x:x0+11,y:P.Y(yr[1])-8,"font-size":FS+1,"font-style":"italic",class:"halo",fill:"var(--ink-2)"},P.base).textContent=(o&&o.yl)||"y";
   return P;
 }
-function wGraph(f,ymax,col,xmax){ var P=wPlane(560,300,[-.25,(xmax||2*W_PI)+.35],[-ymax-.3,ymax+.3],ymax>2?1:.5); P.fn(f,col||"--dx",3); return figOf(P); }
+function wGraph(f,ymax,col,xmax){ var P=wPlane(560,300,[-.25,(xmax||2*W_PI)+.35],[-ymax-.3,ymax+.3],ymax>2?1:.5); P.fn(f,col||"--dx",3); var g=figOf(P); g.P=P; return g; }
 var W_MERK_KREIS="Am Einheitskreis (Radius 1) hat der Punkt zum Winkel "+M("α")+" die Koordinaten "+M("(cos(α) | sin(α))")+". Der Sinus ist die Höhe, der Cosinus der Abstand nach rechts.";
 var W_MERK_PAR="In "+M("f(x) = a * sin(b * x)")+" ist "+M("|a|")+" die Amplitude, die Werte liegen zwischen "+M("-|a|")+" und "+M("|a|")+". Die Periode ist "+M("{2π/b}")+". Ein negatives "+M("a")+" spiegelt an der x-Achse.";
 
@@ -9016,9 +9119,9 @@ function mkWterm(){
   var a=pick([2,3,0.5]), b=pick([2,0.5]), fn=pick(["sin","cos"]);
   var f=function(x){ return a*(fn==="sin"?Math.sin(b*x):Math.cos(b*x)); };
   var items=[{s:M("f(x) = "+wSin(a,b,fn)),r:1,w:"Höhe "+num(a)+", Periode "+wPi(2*W_PI/b)+", Start "+(fn==="sin"?"auf der Achse":"oben")+"."},
-    {s:M("f(x) = "+wSin(a,b===2?0.5:2,fn)),r:0,w:"Falsches b: Die Periode wäre "+wPi(2*W_PI/(b===2?0.5:2))+"."},
-    {s:M("f(x) = "+wSin(a,b,fn==="sin"?"cos":"sin")),r:0,w:fn==="sin"?"Der Cosinus startet bei x = 0 ganz oben.":"Der Sinus startet bei x = 0 auf der Achse."},
-    {s:M("f(x) = "+wSin(-a,b,fn)),r:0,w:"Mit −"+num(a)+" wäre der Graph an der x-Achse gespiegelt."}];
+    {f:function(x){ return a*Math[fn]((b===2?.5:2)*x); },s:M("f(x) = "+wSin(a,b===2?0.5:2,fn)),r:0,w:"Falsches b: Die Periode wäre "+wPi(2*W_PI/(b===2?0.5:2))+"."},
+    {f:function(x){ return a*Math[fn==="sin"?"cos":"sin"](b*x); },s:M("f(x) = "+wSin(a,b,fn==="sin"?"cos":"sin")),r:0,w:fn==="sin"?"Der Cosinus startet bei x = 0 ganz oben.":"Der Sinus startet bei x = 0 auf der Achse."},
+    {f:function(x){ return -f(x); },s:M("f(x) = "+wSin(-a,b,fn)),r:0,w:"Mit −"+num(a)+" wäre der Graph an der x-Achse gespiegelt."}];
   return {fmt:"mc",pick:1,q:"Welcher Funktionsterm gehört zum Graphen?",fig:function(){ return wGraph(f,3,null,b<1?4*W_PI:2*W_PI); },items:shuffle(items),
     tips:["Startet der Graph bei x = 0 auf der Achse (sin) oder ganz oben bzw. unten (cos)?","Höhe ablesen, dann eine ganze Welle messen."],sol:{merk:W_MERK_PAR,steps:["Start, Höhe und Periode vergleichen."]}};
 }
@@ -11115,7 +11218,6 @@ function defT(){ return {cmd:"T(t) = -0.02t^3 + 0.6t^2 - 4.5t + 6",out:[gOut("T(
 /* ══════════ Übungstool · 6. Klasse · Teil 2 ══════════
    Zwei Modi: Üben (Tipps, sofort auswerten, Lösungsweg, GeoGebra-Anleitung) und Maturamodus (alles eintragen, dann abgeben). */
 var HELP={};
-ZN.X="Teil 2"; LVN.X="1 Punkt";
 function figA(F,o){ o=o||{};
   var P=sys(o.W||560,o.H||F.H||330,F.xr,F.yr,F.xl,F.yl,F.sx,F.sy); P.on(P.base);
   if(F.multi) F.multi.forEach(function(g){ P.fn(g.f,g.col,3,{from:g.from,to:g.to}); if(g.lab) P.label(g.lx,g.ly,g.lab,g.col,{fs:17}); });
@@ -11368,32 +11470,55 @@ function pBuild(S){
 }
 
 /* ---- Prüfung zusammenbauen ---- */
-function pStart(S,pre){
-  var B=pre||pBuild(S);
-  PX={S:JSON.parse(JSON.stringify(S)),pre:B,items:[],pages:[],cur:0,start:Date.now(),done:false};
-  PX.deadline=S.time?PX.start+S.time*60000:null;
-  var defer=S.mode==="end", n=0, total=B.t1.length;
-  function go(i){ if(PX.done) return; PX.cur=Math.max(0,Math.min(PX.pages.length-1,i)); PX.redraw&&PX.redraw(); }
+function pZufall(a){ a=a>>>0; return function(){ a=(a+0x6D2B79F5)|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function pMitStart(seed,f){ var alt=Math.random; Math.random=pZufall(seed); try{ return f(); } finally{ Math.random=alt; } }
+/* Die Aufgaben hängen am gewählten Stoff: beim Wiederherstellen gilt der Stoff von damals */
+function pMitStoff(on,f){ var alt=STF, gleich=JSON.stringify(Object.keys(on).sort())===JSON.stringify(Object.keys(alt.on).sort()); if(gleich) return f(); STF={on:on,name:""}; applyStoff(); try{ return f(); } finally{ STF=alt; applyStoff(); } }
+function pStart(S,seed,stoff){
+  S=JSON.parse(JSON.stringify(S)); seed=seed||1+Math.floor(Math.random()*4e9); stoff=stoff||JSON.parse(JSON.stringify(STF.on));
+  PX={S:S,seed:seed,stoff:stoff,items:[],pages:[],cur:0,vor:0,ab:0,done:false,offen:true};
+  PX.go=function(i){ if(PX.done) return; PX.cur=Math.max(0,Math.min(PX.pages.length-1,i)); PX.redraw&&PX.redraw(); };
+  pMitStoff(stoff,function(){ pMitStart(seed,function(){ pKarten(pBuild(S)); }); });
+  var z=0; PX.items.forEach(function(it){ var t=it.card.textContent; for(var i=0;i<t.length;i++) z=(z*31+t.charCodeAt(i))|0; }); PX.sig=z;
+}
+function pKarten(B){
+  var X=PX, S=X.S, go=X.go, defer=S.mode==="end", total=B.t1.length;
   B.t1.forEach(function(it,i){
-    it.pos=i; PX.items.push(it);
+    it.pos=i; X.items.push(it);
     it.card=taskCard(it.sp,{lv:it.lv,kind:it.kind,title:it.title,count:"Aufgabe "+(i+1)+" von "+total+" · "+pP(it.w)+" P",
-      badge:"Teil 1 · "+pP(it.w)+" P",exam:{defer:defer,help:S.help},onDone:function(){ if(PX.redraw) PX.redraw(true); return 0; },
-      onNext:function(){ go(it.pos+1); },nextLabel:i+1<total?"Weiter":"Weiter zu Teil 2"});
-    PX.pages.push({type:"t1",item:it});
+      badge:"Teil 1 · "+pP(it.w)+" P",exam:{defer:defer,help:S.help},onDone:function(){ if(X.redraw) X.redraw(true); return 0; },
+      onNext:function(){ go(it.pos+1); },nextLabel:i+1<total?"Weiter":B.t2.length?"Weiter zu Teil 2":"Zur Abgabe"});
+    X.pages.push({type:"t1",item:it});
   });
   B.t2.forEach(function(list,ki){
-    var K=list[0].K, np=list.length, pos=PX.pages.length;
+    var K=list[0].K, np=list.length, pos=X.pages.length;
     list.forEach(function(it,i){
-      PX.items.push(it); it.kn=ki;
+      X.items.push(it); it.kn=ki;
       it.card=taskCard(it.sp,{lv:"X",title:it.title,count:"Teilaufgabe "+(i+1)+" von "+np+" · "+pP(it.w)+" P",
-        badge:"Teil 2 · Knoten "+(ki+1)+" · "+pP(it.w)+" P",exam:{defer:defer,help:S.help},onDone:function(){ if(PX.redraw) PX.redraw(true); return 0; },
+        badge:"Teil 2 · Knoten "+(ki+1)+" · "+pP(it.w)+" P",exam:{defer:defer,help:S.help},onDone:function(){ if(X.redraw) X.redraw(true); return 0; },
         onNext:function(){ if(i+1<np){ try{ list[i+1].card.scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} } else go(pos+1); },
         nextLabel:i+1<np?"Weiter zu "+PL[i+1]+")":(ki+1<B.t2.length?"Weiter zum nächsten Knoten":"Zur Abgabe")});
     });
-    PX.pages.push({type:"kn",K:K,items:list,ki:ki});
+    X.pages.push({type:"kn",K:K,items:list,ki:ki});
   });
-  PX.go=go;
 }
+/* ---- Merken und Wiederherstellen ---- */
+var PLK=PK+"-lauf";
+function pZeit(X){ return X.vor+(X.ab?Date.now()-X.ab:0); }
+function pMerk(){ var X=PX; if(!X||!X.items.length) return; try{ localStorage.setItem(PLK,JSON.stringify({v:1,seed:X.seed,sig:X.sig,S:X.S,stoff:X.stoff,zeit:pZeit(X),t:Date.now(),cur:X.cur,done:X.done?1:0,end:X.end||0,auto:X.auto?1:0,
+    n:X.items.length,b:X.done?0:X.items.filter(pAnswered).length,a:X.items.map(function(it){ var a=it.card.api; return {s:zvSnap(a.R),e:a.res&&!X.done?1:0}; })})); }catch(e){} }
+function pGemerkt(){ try{ var o=JSON.parse(localStorage.getItem(PLK)||"null"); return o&&o.v===1&&o.a?o:null; }catch(e){ return null; } }
+function pWeg(){ PX=null; try{ localStorage.removeItem(PLK); }catch(e){} }
+/* Baut die gemerkte Probeschularbeit wieder auf; false, wenn es die Aufgaben so nicht mehr gibt */
+function pHol(o){
+  try{ pStart(o.S,o.seed,o.stoff); if(PX.sig!==o.sig||PX.items.length!==o.a.length){ PX=null; return false; }
+    PX.vor=o.zeit||0; PX.cur=Math.min(o.cur||0,PX.pages.length-1);
+    PX.items.forEach(function(it,i){ var q=o.a[i], a=it.card.api; zvEin(a.R,q.s); if(q.e){ if(a.R.twoStep){ a.evaluate(); zvEin(a.R,q.s); } a.evaluate(true); } });
+    if(o.done){ pFertig(PX); PX.done=true; PX.show=true; PX.end=o.end; PX.auto=!!o.auto; }
+    return true;
+  }catch(e){ if(window.console) console.error(e); PX=null; return false; }
+}
+window.addEventListener("pagehide",function(){ if(PX&&!PX.done&&PX.offen) pMerk(); });
 
 /* ---- Punkte ---- */
 function pAnswered(it){
@@ -11411,10 +11536,13 @@ function pPts(it){
 }
 function pGrade(it){
   var a=it.card.api; if(a.res) return;
-  if(a.R.twoStep){ var ta=it.card.querySelector("textarea"), has=!!(ta&&ta.value.trim());
-    a.R.reveal(); a.lock(); a.res={ok:false,self:true,empty:!has}; return; }
+  if(a.R.twoStep){ a.R.reveal(); a.lock(); a.res={ok:false,self:true,empty:it.leer}; return; }
   a.grade();
 }
+/* Wertet alles und merkt sich, welche Aufgabenarten noch Übung brauchen */
+function pFertig(X){ X.items.forEach(function(it){ it.leer=!pAnswered(it); }); X.items.forEach(pGrade);
+  X.items.forEach(function(it){ if(it.teil!==1) return; it.uk=it.kind&&GEN[it.kind]?it.kind:(function(){ var ks=TOP[it.top].k.filter(function(k){ return GEN[k]; }); return ks.filter(function(k){ return GEN[k].lv===it.lv; })[0]||ks[0]; })(); }); }
+function pFalsch(X){ var a=[]; X.items.forEach(function(it){ if(it.teil===1&&it.uk&&pPts(it)<it.w&&a.indexOf(it.uk)<0) a.push(it.uk); }); return a; }
 function pSum(){ var X=PX, t1=0,t2=0,m1=0,m2=0;
   X.items.forEach(function(it){ var p=pPts(it); if(it.teil===1){ t1+=p; m1+=it.w; } else { t2+=p; m2+=it.w; } });
   var R=function(v){ return Math.round(v*100)/100; };
@@ -11430,11 +11558,20 @@ function seg2(opts,cur,on){
 }
 function probeView(){
   view.style.setProperty("--lc","var(--ink)");
-  if(PX&&!PX.done) return probeRun();
+  if(PX&&!PX.done&&PX.offen) return probeRun();
   if(PX&&PX.done&&PX.show) return probeResult();
-  return probeSetup();
+  var o=pGemerkt();
+  if(o&&!o.done) return probeWeiter(o);
+  return probeSetup(o);
 }
-function probeSetup(){
+function probeWeiter(o){
+  var rest=o.S.time?o.S.time*60-o.zeit/1000:null, msg=h("p",{class:"small",hidden:true});
+  view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Probeschularbeit"),
+    h("section",{class:"pr-res pr-wd"},h("h2",{},"Du hast eine angefangene Probeschularbeit."),
+      h("p",{},"Vom "+new Date(o.t).toLocaleDateString("de-AT",{day:"numeric",month:"long"})+", "+o.b+" von "+o.n+" Aufgaben beantwortet"+(rest!=null?", noch "+Math.max(0,Math.round(rest/60))+" Minuten":"")+". Die Uhr steht, solange du weg bist."),
+      h("div",{class:"pr-go"},btn("Weitermachen",function(){ if(PX&&!PX.done){ PX.offen=true; return route(); } if(pHol(o)) return route(); msg.hidden=false; msg.textContent="Diese Aufgaben gibt es nach einer Änderung der Seite nicht mehr. Beginn bitte neu."; },"prim"),btn("Neu beginnen",function(){ pWeg(); route(); },"")),msg));
+}
+function probeSetup(alt){
   var S=pLoad(), info=h("p",{class:"small pr-info"}), cutBox=h("div",{class:"pr-cut"}), warn=h("p",{class:"small pr-warn",hidden:true});
   function upd(){
     var kn=pKnoten(S).length, m=pMax(S);
@@ -11474,8 +11611,11 @@ function probeSetup(){
   }
   drawTree();
   var hist=pHist();
+  function los(unten){ return h("div",{class:"pr-go"},btn("Probeschularbeit starten",function(){ pWeg(); pStart(S); route(); },"prim"),
+    !unten&&alt?btn("Letzte Auswertung ansehen",function(){ if(pHol(alt)) route(); else { pWeg(); route(); } },""):null,h("span",{class:"small"},"Neuladen macht nichts: Aufgaben, Antworten und Uhr bleiben erhalten.")); }
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Probeschularbeit"),
-    h("p",{class:"lead"},"Eine Schularbeit zum Üben unter Prüfungsbedingungen. Teil 1 bringt 16 Aufgaben in den Formaten der Schularbeit: 1 aus 5, 2 aus 5, Zuordnung 2 zu 4, Lückentext, halboffen und grafisch. Punkte gibt es dort nur für die ganz richtige Lösung. Teil 2 besteht aus Knoten mit mehreren Teilaufgaben. Die Aufgaben werden bei jedem Start neu gezogen. Die Aufgaben kommen im Liniennetz nicht vor. Ausnahmen sind die Basis e und der Logarithmus."),
+    h("p",{class:"lead"},"Teil 1 hat 16 kurze Aufgaben. Punkte gibt es dort nur für die ganz richtige Lösung. Teil 2 besteht aus Knoten, das sind lange Aufgaben mit mehreren Teilen. Bei jedem Start werden die Aufgaben neu gezogen."),
+    info,los(),h("h2",{class:"t2h"},"Einstellungen"),
     h("section",{class:"pr-set"},
       h("div",{class:"pr-row"},h("h3",{},"Stoff"),h("p",{class:"small"},"Kapitel oder einzelne Unterkapitel anklicken. Zur Auswahl steht, was unter „Stoff wählen“ aktiv ist."),lineBox,warn),
       h("div",{class:"pr-row"},h("h3",{},"Zeit"),seg2([{v:100,t:"100 Minuten"},{v:0,t:"Ohne Zeitlimit"}],S.time,function(v){ S.time=v; pSave(S); upd(); })),
@@ -11486,9 +11626,7 @@ function probeSetup(){
       h("div",{class:"pr-row"},h("h3",{},"Zwischenergebnisse"),seg2([{v:false,t:"Aus"},{v:true,t:"Einblenden"}],S.notes,function(v){ S.notes=v; pSave(S); }),
         h("p",{class:"small"},"In Teil 2 hängen die Teilaufgaben aneinander. Eingeblendet stehen die Ergebnisse aller Teilaufgaben schon vor dem Lösen da, so lässt sich ein früher Fehler abfangen. Dafür verraten sie auch die Antworten, bei einer Schularbeit gäbe es das nicht.")),
       h("div",{class:"pr-row"},h("h3",{},"Notenschlüssel"),cutBox)),
-    info,
-    h("div",{class:"pr-go"},btn("Probeschularbeit starten",function(){ pStart(S); route(); },"prim"),
-      h("span",{class:"small"},"Dein Fortschritt im Liniennetz ändert sich dadurch nicht.")));
+    los(true));
   upd();
   if(hist.length){
     view.append(h("h2",{class:"t2h"},"Bisherige Versuche"),
@@ -11498,15 +11636,15 @@ function probeSetup(){
 }
 
 function probeRun(){
-  var X=PX, S=X.S, defer=S.mode==="end", iv=0;
+  var X=PX, S=X.S, defer=S.mode==="end", iv=0, takt=0;
   var timer=h("span",{class:"pr-time"}), prog=h("span",{class:"pr-prog"});
-  var pills=h("div",{class:"pr-pills",role:"list"}), host=h("div",{class:"pr-host"}), nav=h("div",{class:"pr-nav"}), conf=h("div",{});
-  var pillEls=[], curNotes=null;
-  function left(){ return X.deadline?(X.deadline-Date.now())/1000:null; }
+  var pills=h("div",{class:"pr-pills",role:"list"}), host=h("div",{class:"pr-host"}), nav=h("div",{class:"pr-nav"});
+  var pillEls=[], curNotes=null, dlg=null;
+  X.ab=Date.now();
   function tick(){
-    var l=left();
-    if(l==null){ timer.textContent="Zeit: "+pMin((Date.now()-X.start)/1000); return; }
-    timer.textContent="Noch "+pMin(l); timer.classList.toggle("low",l<300);
+    if(++takt%5===0) pMerk();
+    if(!S.time){ timer.textContent="Zeit: "+pMin(pZeit(X)/1000); return; }
+    var l=S.time*60-pZeit(X)/1000; timer.textContent="Noch "+pMin(l); timer.classList.toggle("low",l<300);
     if(l<=0) finish(true);
   }
   function answeredN(pg){ var a=pg.type==="t1"?[pg.item]:pg.items; return a.filter(pAnswered).length; }
@@ -11515,8 +11653,7 @@ function probeRun(){
       p.className="pr-pill"+(i===X.cur?" cur":"")+(n===tot?" full":n?" part":"");
       p.setAttribute("aria-label",(pg.type==="t1"?"Aufgabe "+(i+1):"Knoten "+(pg.ki+1))+(n===tot?", beantwortet":n?", teilweise beantwortet":", offen"));
       if(i===X.cur) p.setAttribute("aria-current","step"); else p.removeAttribute("aria-current"); });
-    var all=X.items.length, got=X.items.filter(pAnswered).length;
-    prog.textContent=got+" von "+all+" beantwortet";
+    prog.textContent=X.items.filter(pAnswered).length+" von "+X.items.length+" beantwortet";
   }
   function noteBox(pg){
     var items=pg.items.filter(function(it){ return it.note&&(defer||it.card.api.res); });
@@ -11524,75 +11661,85 @@ function probeRun(){
     if(S.notes&&items.length){ var ul=h("ul",{class:"notes"}); items.forEach(function(it){ ul.append(h("li",{html:"<b>"+PL[it.part]+")</b> "+it.note})); }); box.append(ul); tidy(ul); box.hidden=false; }
     return box;
   }
-  function page(keep){
-    var pg=X.pages[X.cur], y=window.scrollY; clr(host);
+  function page(){
+    var pg=X.pages[X.cur]; clr(host);
     if(pg.type==="t1") host.append(pg.item.card);
     else{
       var box=h("section",{class:"angabe"},h("h3",{},"Teil 2 · Knoten "+(pg.ki+1)+" · "+pP(P_W2)+" Punkte"),h("b",{class:"ktitle"},pg.K.title),h("div",{class:"atext",html:pg.K.angabe}));
-      curNotes=noteBox(pg); box.append(curNotes); tidy(box);
+      curNotes=noteBox(pg); box.append(curNotes);
       var list=h("div",{class:"tparts"}); pg.items.forEach(function(it){ list.append(h("div",{class:"tpart"},it.card)); });
-      host.append(box,list);
+      host.append(h("div",{class:"pr-kn","data-vek":"1"},box,list)); tidy(box); pg.items.forEach(function(it){ pfeile(it.card); });
     }
     clr(nav);
     nav.append(btn("Zurück",function(){ X.go(X.cur-1); },"ghost"+(X.cur===0?" off":"")),h("span",{class:"sp"}),
       X.cur+1<X.pages.length?btn("<span>Weiter</span>"+IC.next,function(){ X.go(X.cur+1); },"") :
       btn("Abgeben",function(){ askFinish(); },"prim"));
     if(X.cur===0) nav.firstChild.disabled=true;
-    drawPills();
-    if(keep) try{ window.scrollTo(0,y); }catch(e){}
-    else try{ window.scrollTo(0,0); }catch(e){}
+    drawPills(); pills.scrollLeft=pillEls[X.cur].offsetLeft-pills.offsetLeft-120; pMerk(); try{ window.scrollTo(0,0); }catch(e){}
   }
   X.redraw=function(soft){
-    if(soft){ drawPills(); var pg=X.pages[X.cur];
+    if(soft){ drawPills(); pMerk(); var pg=X.pages[X.cur];
       if(pg.type==="kn"&&curNotes&&!defer){ var nb=noteBox(pg); curNotes.replaceWith(nb); curNotes=nb; }
       return; }
-    page(false); };
+    page(); };
+  /* Rückfrage als Fenster über der Seite, die leeren Aufgaben sind antippbar */
+  function zu(){ if(dlg){ dlg.remove(); dlg=null; document.removeEventListener("keydown",esc); } }
+  function esc(e){ if(e.key==="Escape") zu(); }
   function askFinish(){
-    clr(conf); var open=X.items.length-X.items.filter(pAnswered).length;
-    conf.append(h("div",{class:"confirm pr-conf"},open?"Noch "+open+(open===1?" Aufgabe ist":" Aufgaben sind")+" unbeantwortet. Jetzt abgeben und auswerten?":"Alle Aufgaben sind beantwortet. Jetzt abgeben und auswerten?",
-      h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},btn("Ja, abgeben",function(){ finish(false); },"sm prim"),btn("Weiter arbeiten",function(){ clr(conf); },"sm ghost"))));
-    try{ conf.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(e){}
+    zu(); var L=h("div",{class:"pr-leer"}), n=0;
+    X.pages.forEach(function(pg,i){ (pg.type==="t1"?[pg.item]:pg.items).forEach(function(it){ if(pAnswered(it)) return; n++;
+      L.append(h("button",{type:"button",class:"btn sm",onclick:function(){ zu(); X.go(i); if(pg.type==="kn") setTimeout(function(){ try{ it.card.scrollIntoView({block:"start"}); }catch(e){} },60); }},pg.type==="t1"?"Aufgabe "+(i+1):"Knoten "+(pg.ki+1)+" "+PL[it.part]+")")); }); });
+    var ja=btn("Ja, abgeben",function(){ finish(false); },n?"":"prim"), nein=btn("Weiterarbeiten",zu,n?"prim":"");
+    dlg=h("div",{class:"pr-dlg",role:"dialog","aria-modal":"true","aria-label":"Abgeben?"},h("div",{class:"in"},h("h2",{},"Abgeben?"),
+      h("p",{},n===X.items.length?"Du hast noch keine Aufgabe beantwortet.":n?(n===1?"Eine Aufgabe ist noch leer. Tipp sie an, dann kommst du hin.":n+" Aufgaben sind noch leer. Tipp eine an, dann kommst du hin."):"Alle Aufgaben sind beantwortet. Nach dem Abgeben kannst du nichts mehr ändern."),
+      n?L:null,h("div",{class:"pr-go"},nein,ja)));
+    dlg.addEventListener("click",function(e){ if(e.target===dlg) zu(); }); document.addEventListener("keydown",esc);
+    document.body.append(dlg); try{ (n?nein:ja).focus(); }catch(e){}
   }
   function finish(auto){
-    clearInterval(iv); onLeave=null;
-    X.items.forEach(pGrade); X.done=true; X.show=true; X.end=Date.now(); X.auto=!!auto; X.redraw=null;
-    var s=pSum(); pHistAdd({t:X.end,p:s.p,m:s.m,n:pNote(S,s.p)});
+    zu(); clearInterval(iv); X.vor=pZeit(X); X.ab=0; onLeave=null;
+    pFertig(X); X.done=true; X.show=true; X.end=Date.now(); X.auto=!!auto; X.redraw=null;
+    /* Beantwortet und falsch: ab ins Fehlerheft, morgen in der Tagesfahrt wieder */
+    var weg={}; X.items.forEach(function(it){ if(it.teil===1&&it.uk&&!it.leer&&pPts(it)<it.w&&!weg[it.uk]){ weg[it.uk]=1; kindLog(it.uk,false); } });
+    var s=pSum(); pHistAdd({t:X.end,p:s.p,m:s.m,n:pNote(S,s.p)}); pMerk();
     route();
   }
   X.pages.forEach(function(pg,i){
     var b=h("button",{type:"button",class:"pr-pill",role:"listitem"},pg.type==="t1"?String(i+1):"K"+(pg.ki+1));
     b.addEventListener("click",function(){ X.go(i); }); pillEls.push(b); pills.append(b); });
   view.append(h("div",{class:"pr-bar"},h("div",{class:"pr-t"},h("b",{},"Probeschularbeit"),prog),h("span",{class:"sp"}),timer,
-      btn("Abgeben",function(){ askFinish(); },"sm")),
-    conf,pills,host,nav);
-  host.addEventListener("input",function(){ drawPills(); }); host.addEventListener("click",function(){ setTimeout(drawPills,0); });
-  tick(); iv=setInterval(tick,1000); onLeave=function(){ clearInterval(iv); };
-  page(false);
+      btn("Abgeben",function(){ askFinish(); },"sm")),pills,host,nav);
+  var spaet=0; function merkBald(){ drawPills(); clearTimeout(spaet); spaet=setTimeout(function(){ if(PX===X&&!X.done) pMerk(); },250); }
+  ["input","click","pointerup"].forEach(function(n){ host.addEventListener(n,function(){ setTimeout(merkBald,0); }); });
+  tick(); iv=setInterval(tick,1000);
+  onLeave=function(){ clearInterval(iv); clearTimeout(spaet); zu(); X.vor=pZeit(X); X.ab=0; X.offen=false; pMerk(); };
+  page();
 }
 
 function probeResult(){
-  var X=PX, S=X.S, rows=[], sumHost=h("div",{});
+  var X=PX, S=X.S, rows=[], sumHost=h("div",{}), uebHost=h("div",{}), F=pFalsch(X);
   function drawSum(){
     var s=pSum(), n=pNote(S,s.p), pc=s.m?Math.round(s.p/s.m*1000)/10:0;
     clr(sumHost).append(
       h("section",{class:"pr-res n"+n},
         h("div",{class:"big"},h("b",{},pP(s.p)),h("span",{}," von "+s.m+" Punkten")),
         h("div",{class:"nt"},h("b",{},NOTEN[n]),h("span",{}," · "+num(pc)+" %")),
-        h("div",{class:"small"},"Teil 1: "+pP(s.t1)+" von "+s.m1+" P · Teil 2: "+pP(s.t2)+" von "+s.m2+" P · Arbeitszeit "+pMin((X.end-X.start)/1000)+" Minuten"+(X.auto?" (Zeit abgelaufen)":"")),
+        h("div",{class:"small"},"Teil 1: "+pP(s.t1)+" von "+s.m1+" P · Teil 2: "+pP(s.t2)+" von "+s.m2+" P · Arbeitszeit "+pMin(X.vor/1000)+" Minuten"+(X.auto?" (Zeit abgelaufen)":"")),
         h("div",{class:"small"},"Notenschlüssel: "+NOTEN.slice(0,4).map(function(nm,i){ return nm+" ab "+pP(Math.ceil(s.m*S.cut[i]/100*2-1e-9)/2); }).join(" · "))));
-    rows.forEach(function(r){ r.pts.textContent=pP(pPts(r.it))+" / "+pP(r.it.w)+" P"; r.pts.className="pt"+(pPts(r.it)>=r.it.w?" ok":pPts(r.it)>0?" half":" no"); });
-    drawLines();
+    rows.forEach(function(r){ var p=pPts(r.it); r.pts.textContent=(r.it.leer&&!p?"leer · ":"")+pP(p)+" / "+pP(r.it.w)+" P"; r.pts.className="pt"+(p>=r.it.w?" ok":p>0?" half":" no"); });
+    drawTops(); X.items.some(function(it){ return it.card.api.R.twoStep; })&&pMerk();
   }
-  var lineHost=h("div",{class:"pr-bylines"});
-  function drawLines(){
-    clr(lineHost); var by={};
-    X.items.forEach(function(it){ if(it.teil!==1) return; var o=by[it.ch]||(by[it.ch]={p:0,m:0}); o.p+=pPts(it); o.m+=it.w; });
-    var ks=Object.keys(by).sort(); if(!ks.length) return;
-    lineHost.append(h("h2",{class:"t2h"},"Teil 1 nach Linien"));
-    var g=h("div",{class:"pr-lg"}); ks.forEach(function(k){ var o=by[k], c=chOf(+k), fr=o.m?o.p/o.m:0;
-      g.append(h("a",{class:"pr-l",href:"#k"+k,style:"--lc:"+lc(+k)},badge(+k,"sm"),h("b",{},c.t),h("span",{class:"bar"},h("i",{style:"width:"+Math.round(fr*100)+"%"})),
-        h("span",{class:"small"},pP(o.p)+" von "+o.m+" P"+(fr<0.6?" · hier lohnt sich Üben":"")))); });
-    lineHost.append(g);
+  /* Auswertung nach Unterkapiteln, dazu die Knoten */
+  var topHost=h("div",{class:"pr-bylines"});
+  function drawTops(){
+    clr(topHost); var by={}, ks=[];
+    X.items.forEach(function(it){ if(it.teil!==1) return; var o=by[it.top]; if(!o){ o=by[it.top]={p:0,m:0,k:null}; ks.push(it.top); } var p=pPts(it); o.p+=p; o.m+=it.w; if(p<it.w&&!o.k) o.k=it.uk; });
+    ks.sort(function(a,b){ return TOP[a].ch-TOP[b].ch||TOPICS.indexOf(TOP[a])-TOPICS.indexOf(TOP[b]); });
+    var g=h("div",{class:"pr-lg"});
+    function zeile(ch,t,p,m,k){ g.append(h("div",{class:"pr-l",style:"--lc:"+(ch?lc(ch):"var(--ink)")},ch?badge(ch,"sm"):h("span",{class:"lbadge sm",style:"--lc:var(--ink)"},"K"),h("b",{},t),h("span",{class:"bar"},h("i",{style:"width:"+Math.round(100*p/m)+"%"})),h("span",{class:"small"},pP(p)+" von "+pP(m)+" P"),k?h("a",{class:"btn sm",href:"#art/"+k},"Üben"):h("span",{}))); }
+    ks.forEach(function(id){ var o=by[id]; zeile(TOP[id].ch,TOP[id].t,o.p,o.m,o.k); });
+    X.pages.forEach(function(pg){ if(pg.type!=="kn") return; var p=0; pg.items.forEach(function(it){ p+=pPts(it); }); zeile(0,"Knoten "+(pg.ki+1)+": "+pg.K.title,Math.round(p*100)/100,P_W2,null); });
+    topHost.append(h("h2",{class:"t2h"},"Nach Unterkapiteln"),g);
   }
   function rowFor(it,label){
     var pts=h("span",{class:"pt"}), host=h("div",{class:"pr-card",hidden:true});
@@ -11603,17 +11750,18 @@ function probeResult(){
     rows.push({it:it,pts:pts});
     return h("div",{class:"pr-item"},h("div",{class:"pr-r"},h("span",{class:"nr"},label),(it.ch?badge(it.ch,"sm"):null),h("span",{class:"ti"},it.teil===2?it.title.replace(/^[a-l]\)\s*/,""):it.title),pts,b),host);
   }
+  if(F.length) uebHost.append(h("section",{class:"pr-ueb"},h("div",{},h("b",{},F.length===1?"Eine Aufgabenart hat noch nicht geklappt.":F.length+" Aufgabenarten haben noch nicht geklappt."),h("span",{},"Was falsch war, steht jetzt im Fehlerheft. Hier bekommst du zu jeder eine neue Aufgabe.")),btn("Genau das üben",function(){ genauStart(F); },"prim")));
   var list=h("div",{class:"pr-list"}), li=0;
   list.append(h("h2",{class:"t2h"},"Aufgaben ansehen"));
   X.pages.forEach(function(pg){
     if(pg.type==="t1"){ li++; if(li===1) list.append(h("h3",{class:"pr-sub"},"Teil 1")); list.append(rowFor(pg.item,String(li))); }
     else{ list.append(h("h3",{class:"pr-sub"},"Teil 2 · Knoten "+(pg.ki+1)+": "+pg.K.title)); pg.items.forEach(function(it){ list.append(rowFor(it,PL[it.part]+")")); }); }
   });
-  view.append(h("p",{class:"kicker"},"Probeschularbeit · Auswertung"),h("h1",{},"Ergebnis"),sumHost,
-    h("div",{class:"pr-go"},btn("Neue Probeschularbeit",function(){ PX=null; route(); },"prim"),
-      btn("Dieselben Aufgaben nochmal",function(){ var B=X.pre; B.t1.forEach(function(it){ delete it.card; }); B.t2.forEach(function(l){ l.forEach(function(it){ delete it.card; }); }); pStart(X.S,B); route(); },""),
+  view.append(h("p",{class:"kicker"},"Probeschularbeit · Auswertung"),h("h1",{},"Ergebnis"),sumHost,uebHost,
+    h("div",{class:"pr-go"},btn("Neue Probeschularbeit",function(){ pWeg(); route(); },F.length?"":"prim"),
+      btn("Dieselben Aufgaben nochmal",function(){ pStart(X.S,X.seed,X.stoff); route(); },""),
       h("a",{class:"btn ghost",href:"#start"},"Zum Netzplan")),
-    lineHost,list);
+    topHost,list);
   drawSum();
 }
 
@@ -12742,7 +12890,7 @@ function paPoly(){ var r,a,f,mx,g=0; do{ r=sample([-4,-3,-2,-1,0,1,2,3,4],3).sor
 function pyFig(p){ return gfig(480,380,[-5.5,5.5],[-6.5,6.5],"x","f(x)",1,1,function(P){ P.fn(p.f,"--dx",3); p.r.forEach(function(r){ P.pt(r,0,"--dx","",{r:4.5}); }); }); }
 PAdd("pa.y.term","y.poly","M","Welcher Term gehört zum Graphen?",function(){
   var p=paPoly(), r=p.r, a=p.a; function T(a,r){ return M("f(x) = "+(a===1?"":a===-1?"-":fk(a)+" * ")+r.map(paX).join(" * ")); }
-  var n=r.map(function(v){ return -v; }), c=[{s:T(-a,r),w:"Falsches Vorzeichen: Der Graph käme von der anderen Seite."},{s:T(a,n),w:"Nullstellen mit falschem Vorzeichen."},{s:T(-a,n),w:"Nullstellen und Vorzeichen falsch."},{s:T(a,[r[0],r[2]]),w:"Grad 2, die Nullstelle "+num(r[1])+" fehlt."}];
+  var n=r.map(function(v){ return -v; }), c=[{f:fromRoots(-a,r),s:T(-a,r),w:"Falsches Vorzeichen: Der Graph käme von der anderen Seite."},{f:fromRoots(a,n),s:T(a,n),w:"Nullstellen mit falschem Vorzeichen."},{f:fromRoots(-a,n),s:T(-a,n),w:"Nullstellen und Vorzeichen falsch."},{f:fromRoots(a,[r[0],r[2]]),s:T(a,[r[0],r[2]]),w:"Grad 2, die Nullstelle "+num(r[1])+" fehlt."}];
   return {fmt:"mc",pick:1,q:"Die Abbildung zeigt den Graphen einer Polynomfunktion "+M("f")+" mit ganzzahligen Nullstellen. Kreuze den passenden Funktionsterm an.",fig:pyFig(p),items:pa1({s:T(a,r),w:"Nullstellen "+r.map(function(v){ return num(v); }).join(", ")+", der Graph "+(a>0?"steigt":"fällt")+" rechts außen."},c),
     tips:["Nullstellen ablesen: Zur Nullstelle "+M("r")+" gehört der Faktor "+M("(x - r)")+".","Positives Vorzeichen bei Grad 3: Der Graph kommt von links unten."],sol:{merk:"Produktform: Jede Nullstelle "+M("r")+" liefert einen Faktor "+M("(x - r)")+". Das Vorzeichen davor bestimmt die Richtung.",steps:[{t:"Nullstellen.",m:r.map(function(v){ return M(fk(v)); }).join(", ")},{t:"Term.",m:T(a,r)}]}};
 },"py.grad");
@@ -13251,7 +13399,7 @@ K("pk27","Das Mühlrad","Einheitskreis anwenden: Höhe, zweiter Winkel, Bogenlä
    Zusammenstellungen, Kapitel mit Unterkapiteln zum An- und Abschalten, Link und QR-Code für die Klasse. */
 function stfCount(id){ var n=0; CH_ALL.forEach(function(c){ LVS.forEach(function(lv){ BY_ALL[c.n][lv].forEach(function(t){ if(KTOP[t.kind]===id) n++; }); }); }); return n; }
 var STF_Y=null;
-function stfSet(on,name){ STF_Y=window.scrollY; STF={on:on,name:name||""}; stfSave(); applyStoff(); if(PX&&!PX.done) PX=null; }
+function stfSet(on,name){ STF_Y=window.scrollY; STF={on:on,name:name||""}; stfSave(); applyStoff(); }
 function qrSvg(text){
   try{ var q=qrcode(0,"M"); q.addData(text); q.make(); return q.createSvgTag({cellSize:6,margin:2,scalable:true}); }catch(e){ return ""; }
 }
@@ -13365,6 +13513,7 @@ if(!ST.rep){ ST.rep={}; Object.keys(ST.log).forEach(function(k){ var s=ST.log[k]
 if(!ST.tage) ST.tage={};
 var _kindLog=kindLog;
 kindLog=function(kind,ok){
+  if(ZV2) ok=false;   /* erst im zweiten Anlauf: braucht noch Übung, morgen wieder */
   if(kind){ var t=tagNr(), r=ST.rep[kind];
     if(!ok) ST.rep[kind]={b:0,d:t+1};
     else if(!r) ST.rep[kind]={b:1,d:t+ABST[1]};
@@ -13402,27 +13551,28 @@ function heuteView(){
   var H=ST.heute;
   if(!H||H.day!==tagNr()){ var q=tagesPlan(8); H=ST.heute={day:tagNr(),q:q,n:q.length,i:0,r:[],fertig:0}; save(); }
   H.q=H.q.filter(function(k){ return !!GEN[k]; });
-  view.append(h("p",{class:"kicker"},"Liniennetz · Tagesfahrt"),h("div",{class:"stagehead"},h("h1",{class:"sh1"},"Tagesfahrt"),woche()));
+  var kopf=h("div",{class:"stagehead tf-k"},h("h1",{class:"sh1"},"Tagesfahrt")); view.append(kopf);
   if(!H.q.length){ view.append(h("p",{class:"lead"},"Im gewählten Stoff gibt es keine Aufgaben. Unter „Stoff“ kannst du Linien dazunehmen.")); return; }
-  var lead=h("p",{class:"lead tlead"},"Quer durch deinen Stoff, jede Aufgabe von einer anderen Linie. Was du kannst, kommt immer seltener. Was danebengeht, kommt am Ende noch einmal und morgen wieder.");
-  var track=h("div",{class:"tf-tr"}), host=h("div",{}); view.append(lead,track,host);
+  var lead=h("p",{class:"lead tlead"},"Acht Aufgaben quer durch deinen Stoff. Was auf Anhieb klappt, kommt immer seltener, der Rest morgen wieder.");
+  var track=h("div",{class:"tf-tr"}), host=h("div",{}); kopf.append(track,woche()); view.append(lead,host);
   function drawT(){ clr(track); track.setAttribute("role","img"); track.setAttribute("aria-label","Halt "+Math.min(H.i+1,H.q.length)+" von "+H.q.length);
-    H.q.forEach(function(k,i){ var r=H.r[i]; track.append(h("i",{class:r===1?"ok":r===0?"no":i===H.i?"cur":"",style:"--lc:"+(r==null?"#9FB0BC":lc(GEN[k].ch))},r===1?"✓":r===0?"·":"")); }); }
+    H.q.forEach(function(k,i){ var r=H.r[i]; track.append(h("i",{class:r===1?"ok":r===2?"zwei":r===0?"no":i===H.i?"cur":"",style:"--lc:"+(r==null?"#9FB0BC":lc(GEN[k].ch))},r===1?"✓":r===2?"2":r===0?"·":"")); }); }
   function step(){
-    clr(host); drawT();
+    clr(host); drawT(); lead.hidden=H.i>0;
     if(H.i>=H.q.length){ H.fertig=1; save(); return ende(); }
     var k=H.q[H.i], g=GEN[k], neu=!ST.rep[k], zwei=H.i>=H.n;
     omCur({ch:g.ch,kind:k,top:KTOP[k]||""}); view.style.setProperty("--lc","#5B6E7C");
-    host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,title:g.name,spaeter:{ch:g.ch},count:"Halt "+(H.i+1)+" von "+H.q.length+(zwei?" · zweite Chance":neu?" · neu":" · Wiederholung"),
-      onDone:function(ok){ view.style.setProperty("--lc",lc(g.ch)); if(!zwei) kindLog(k,ok); H.r[H.i]=ok?1:0; if(!ok&&!zwei) H.q.push(k); ST.tage[tagNr()]=1; save(); drawT(); return ok?award(.5):0; },
+    host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,title:g.name,spaeter:{ch:g.ch},badge:"Halt "+(H.i+1)+" von "+H.q.length,count:(zwei?"zweite Chance":neu?"neu":"Wiederholung"),
+      onDone:function(ok){ view.style.setProperty("--lc",lc(g.ch)); if(!zwei) kindLog(k,ok); H.r[H.i]=ok?(ZV2?2:1):0; if(!ok&&!zwei) H.q.push(k); ST.tage[tagNr()]=1; save(); drawT(); return ok?award(.5):0; },
       onNext:function(){ if(H.r[H.i]==null) return; H.i++; save(); step(); try{ window.scrollTo(0,0); }catch(e){} },nextLabel:"Nächster Halt"}));
     if(H.r[H.i]!=null){ H.i++; save(); step(); }
   }
   function ende(){
     lead.hidden=true; omCur({ch:0,kind:"",top:""});
-    var ok=H.r.slice(0,H.n).filter(Boolean).length, box=h("section",{class:"tf-end"},h("h2",{},ok===H.n?"Alle "+H.n+" beim ersten Mal.":ok+" von "+H.n+" beim ersten Mal."),
-      h("p",{},"Morgen steht eine neue Fahrt bereit. So sieht dein Fahrplan aus:")), ul=h("ul",{});
-    H.q.slice(0,H.n).forEach(function(k,i){ var r=ST.rep[k]; ul.append(h("li",{},badge(GEN[k].ch,"sm"),h("b",{},GEN[k].name),h("span",{class:H.r[i]?"ok":"no"},H.r[i]?"richtig":"daneben"),h("span",{class:"w"},"wieder "+(r?inTagen(r.d):"morgen")),
+    var zahl=function(x){ return H.r.slice(0,H.n).filter(function(r){ return r===x; }).length; }, ok=zahl(1), zw=zahl(2), nn=H.n-ok-zw;
+    var box=h("section",{class:"tf-end"},h("h2",{},ok===H.n?"Alle "+H.n+" auf Anhieb richtig.":[ok?ok+" auf Anhieb":"",zw?zw+" im zweiten Anlauf":"",nn?nn+" noch nicht":""].filter(Boolean).join(", ")+"."),
+      h("p",{},(zw?"Was erst im zweiten Anlauf geklappt hat, braucht noch Übung und kommt morgen wieder. ":"")+"So sieht dein Fahrplan aus:")), ul=h("ul",{});
+    H.q.slice(0,H.n).forEach(function(k,i){ var r=ST.rep[k]; ul.append(h("li",{},badge(GEN[k].ch,"sm"),h("b",{},GEN[k].name),h("span",{class:H.r[i]===1?"ok":H.r[i]===2?"zwei":"no"},H.r[i]===1?"auf Anhieb":H.r[i]===2?"2. Anlauf":"noch nicht"),h("span",{class:"w"},"wieder "+(r?inTagen(r.d):"morgen")),
       h("a",{class:"btn sm",href:"#art/"+k},"Üben"))); });
     box.append(ul,h("div",{class:"acts"},btn("Noch eine Fahrt",function(){ var q=tagesPlan(8); ST.heute={day:tagNr(),q:q,n:q.length,i:0,r:[],fertig:0}; save(); route(); },"prim"),h("a",{class:"btn",href:"#start"},"Zum Netzplan"))); host.append(box);
   }
@@ -13435,7 +13585,7 @@ function stundeView(){
   if(!SST.ch) SST.ch=CH.map(function(c){ return c.n; });
   var chips=h("div",{class:"kinds",role:"group","aria-label":"Linien"}), grid=h("div",{class:"ss-g"}), uhr=h("b",{class:"ss-u",role:"timer"}), tb;
   view.append(h("p",{class:"kicker"},"Liniennetz · für die Klasse"),h("div",{class:"stagehead"},h("h1",{class:"sh1"},"Stundenstart"),h("div",{class:"ss-t"},uhr,tb=btn("Start",tick,"prim"),btn("Vier neue Aufgaben",neu,""),btn("Alle lösen",function(){ alle.forEach(function(f){ f(); }); },""))),
-    h("p",{class:"lead tlead"},"Vier kurze Aufgaben zum Aufwärmen, quer durch die gewählten Linien. Die Klasse rechnet im Heft, die Lösungen kommen auf Tippen."),h("details",{class:"ss-d"},h("summary",{},"Linien auswählen"),chips),grid);
+    h("p",{class:"lead tlead"},"Die Klasse rechnet im Heft. Thema und Lösung erscheinen, wenn Sie auf „Lösung“ tippen."),h("details",{class:"ss-d"},h("summary",{},"Linien auswählen"),chips),grid);
   CH.forEach(function(c){ var b=h("button",{type:"button",class:"kind",style:"--lc:"+lc(c.n),"aria-pressed":String(SST.ch.indexOf(c.n)>=0)},badge(c.n,"sm"),h("span",{},c.t));
     b.addEventListener("click",function(){ var i=SST.ch.indexOf(c.n); if(i>=0){ if(SST.ch.length===1) return; SST.ch.splice(i,1); } else SST.ch.push(c.n); b.setAttribute("aria-pressed",String(i<0)); neu(); }); chips.append(b); });
   var alle=[], rest=SST.sek, iv=null;
@@ -13447,7 +13597,7 @@ function stundeView(){
     var cs=shuffle(SST.ch), used={};
     for(var i=0;i<4;i++) (function(i){ var cell=h("div",{class:"ss-c"}); grid.append(cell);
       function put(){ var ch=cs[i%cs.length], ks=Object.keys(GEN).filter(function(k){ return GEN[k].ch===ch&&kindOn(k)&&!used[k]; }), r=ks.length?stundeKurz(ks):null; if(!r) r=stundeKurz(Object.keys(GEN).filter(kindOn)); clr(cell); if(!r) return; used[r.k]=1; var g=GEN[r.k];
-        var c=taskCard(r.s,{lv:g.lv,kind:r.k,badge:"Aufgabe "+(i+1),title:g.name,spaeter:{ch:g.ch}}), done=false; c.style.setProperty("--lc","#8A9DAA");
+        var c=taskCard(r.s,{lv:g.lv,kind:r.k,badge:"Aufgabe "+(i+1),title:g.name,heft:1}), done=false; c.style.setProperty("--lc","#8A9DAA");
         function lsg(){ if(done) return; done=true; c.api.R.solve(); c.api.evaluate(); c.style.setProperty("--lc",lc(g.ch)); sol.disabled=true; }
         var sol=btn("Lösung",lsg,"sm prim"); alle[i]=lsg; cell.append(c,h("div",{class:"ss-b"},sol,btn("Andere Aufgabe",put,"sm"))); }
       put(); })(i);
@@ -13679,6 +13829,8 @@ F31.forEach(function(f,i){ var T=f.mk(f.z[0]); PKN.push({id:"pk31"+"abc"[i],titl
 
 /* ---- Stoffkatalog anwenden: nur aktive Unterkapitel bleiben im Netz ---- */
 var CH_ALL=CH.slice(), KN_ALL=KNOTEN.slice(), BY_ALL={};
+/* Jeder Knoten behält seine Nummer, egal welcher Stoff gewählt ist */
+function knNr(K){ for(var i=0;i<KN_ALL.length;i++) if(KN_ALL[i].id===K.id) return i+1; return 0; }
 CH_ALL.forEach(function(c){ BY_ALL[c.n]={L:BY[c.n].L.slice(),M:BY[c.n].M.slice(),X:BY[c.n].X.slice()}; });
 function chOf(n){ return CH_ALL.filter(function(c){ return c.n===n; })[0]; }
 function teilOn(t,on){ return !t.need||t.need.some(on); }
@@ -13755,16 +13907,16 @@ function netz(o){
       var r=Math.max(4.5,Math.min(7.5,dx*.3)), st={fill:done?lc(c.n):"var(--panel)",stroke:done?"var(--panel)":lc(c.n),"stroke-width":done?"2":"2.6"};
       if(isX) S("rect",{x:x-r,y:y-r,width:2*r,height:2*r,rx:"2",fill:st.fill,stroke:st.stroke,"stroke-width":st["stroke-width"]},a);
       else S("circle",{cx:x,cy:y,r:r,fill:st.fill,stroke:st.stroke,"stroke-width":st["stroke-width"]},a);
-      S("circle",{cx:x,cy:y,r:Math.max(r+4,dx/2),fill:"transparent"},a);
+      S("rect",{x:x-dx/2,y:y-22,width:dx,height:44,fill:"transparent"},a);
     });
   });
   if(KNOTEN.length){ var kt=S("text",{x:kx0+(kcols.length-1)*kgap/2,y:top-15,"text-anchor":"middle",class:"zlab"},svg); kt.textContent=kcols.length>3?"Knoten · Teil 2":"Knoten"; }
   KNOTEN.forEach(function(K,ki){
     var x=kx0+kcol[ki]*kgap, ys=K.lines.map(function(n){ return rowOf[n]; }).filter(function(i){ return i!=null; }).sort(function(p,q){ return p-q; }).map(function(i){ return top+i*rowH+rowH/2; }), ys=ys.length?ys:[top+rowH/2], y1=ys[0], y2=ys[ys.length-1], c=knCnt(K), a=S("a",{href:"#"+K.id},svg), w=kgap<34?22:24;
-    S("title",{},a).textContent="Knoten "+(ki+1)+": "+K.title+" ("+c.d+" von "+c.n+" Teilaufgaben)";
+    S("title",{},a).textContent="Knoten "+knNr(K)+": "+K.title+" ("+c.d+" von "+c.n+" Teilaufgaben)";
     S("rect",{x:x-w/2,y:y1-14,width:w,height:y2-y1+28,rx:w/2,class:"knot"+(c.d===c.n?" done":"")},a);
     ys.forEach(function(y,i){ if(i) S("circle",{cx:x,cy:y,r:"5",class:"kdot"},a); });
-    var t=S("text",{x:x,y:y1+4,"text-anchor":"middle",class:"knum"},a); t.textContent=ki+1;
+    var t=S("text",{x:x,y:y1+4,"text-anchor":"middle",class:"knum"},a); t.textContent=knNr(K);
   });
   return svg;
 }
@@ -13791,7 +13943,7 @@ function band(ch,o){
     if(cur) S("circle",{cx:x,cy:y,r:r+6,fill:"none",stroke:lc(ch),"stroke-width":"2",opacity:".5"},a);
     if(t.lv==="X") S("rect",{x:x-r,y:y-r,width:2*r,height:2*r,rx:"2",fill:st.fill,stroke:st.stroke,"stroke-width":st["stroke-width"]},a);
     else S("circle",{cx:x,cy:y,r:r,fill:st.fill,stroke:st.stroke,"stroke-width":st["stroke-width"]},a);
-    if(o.link) S("circle",{cx:x,cy:y,r:Math.max(r+4,dx/2),fill:"transparent"},a);
+    if(o.link) S("rect",{x:x-dx/2,y:y-28,width:dx,height:56,fill:"transparent"},a);
   });
   return svg;
 }
@@ -13852,8 +14004,11 @@ function drawTotal(){
     h("div",{class:"bar"},h("i",{style:"width:"+(a.m?Math.round(a.s/a.m*100):0)+"%"})),
     h("div",{class:"of",html:kmStr(a.s)+" von "+kmStr(a.m)+" km auf Linien und Knoten"+(a.t?", "+kmStr(a.t)+" km in den Schleifen":"")}));
 }
+function laeuft(){ if(PX&&!PX.done) return true; var o=pGemerkt(); return !!(o&&!o.done); }
 function drawNav(cur){
   clr(navList);
+  var hz=location.hash.replace(/^#/,""), Z=function(id,z,t,c,an){ var a=h("a",{class:"rt-h",href:"#"+id,title:t},h("span",{class:"lbadge kb pb","aria-hidden":"true",html:z}),h("span",{class:"tx"},t),h("span",{class:"c"},c||"")); if(an) a.setAttribute("aria-current","true"); return h("li",{},a); }, nf=fehlerKinds().length;
+  navList.append(Z("start",'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 17h16M9 7l6 10"/></svg>',"Netzplan","",!hz||hz==="start"),Z("heute","8","Tagesfahrt","",hz==="heute"));
   CH.forEach(function(c){
     var k=cnt(c.n);
     var on=!!(cur&&cur.ch===c.n);
@@ -13872,7 +14027,7 @@ function drawNav(cur){
   var hs=h("a",{class:"rt-h",href:"#stoff",title:"Stoff wählen"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"✓"),h("span",{class:"tx"},"Stoff wählen"),h("span",{class:"c"},STF.name==="sa"?"SA":STF.name==="jahr"?"Jahr":STF.name==="alles"?"alles":"eigen"));
   if(cur&&cur.stoff) hs.setAttribute("aria-current","true");
   var hp=h("a",{class:"rt-h",href:"#probe",title:"Probeschularbeit"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"SA"),h("span",{class:"tx"},"Probeschularbeit"),
-    h("span",{class:"c"},PX&&!PX.done?"läuft":""));
+    h("span",{class:"c"},laeuft()?"läuft":""));
   if(pOn) hp.setAttribute("aria-current","true");
   var td=0, tn=0; KNOTEN.forEach(function(T){ var c=knCnt(T); td+=c.d; tn+=c.n; });
   var on2=!!(cur&&cur.tour!=null);
@@ -13880,9 +14035,9 @@ function drawNav(cur){
   if(on2) hd2.setAttribute("aria-current","true");
   var li2=h("li",{},hd2);
   var lv2=h("div",{class:"lv"});
-  KNOTEN.forEach(function(T,i){ var a=h("a",{href:"#"+T.id,class:"lvX"},"Knoten "+(i+1)); if(cur&&cur.tour===i) a.setAttribute("aria-current","page"); lv2.append(a); });
+  KNOTEN.forEach(function(T,i){ var a=h("a",{href:"#"+T.id,class:"lvX"},"Knoten "+knNr(T)); if(cur&&cur.tour===i) a.setAttribute("aria-current","page"); lv2.append(a); });
   if(on2) li2.append(lv2); if(KNOTEN.length) navList.append(li2);
-  navList.append(h("li",{},hs),h("li",{},hp));
+  navList.append(h("li",{},hp),Z("fehler","F","Fehlerheft",nf?String(nf):"",hz==="fehler"),Z("auswertung","%","Auswertung","",hz==="auswertung"),h("li",{},hs));
 }
 var LOGO='<svg width="96" height="38" viewBox="0 0 96 38" aria-hidden="true"><path d="M4 9 H62 Q72 9 72 19 V29 H92" fill="none" stroke="var(--l1)" stroke-width="4" stroke-linecap="round"/><path d="M4 29 H52 Q62 29 62 19 V9 H92" fill="none" stroke="var(--l5)" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="9" r="3.4" fill="var(--panel)" stroke="var(--l1)" stroke-width="2"/><circle cx="36" cy="29" r="3.4" fill="var(--panel)" stroke="var(--l5)" stroke-width="2"/><rect x="61" y="13" width="12" height="12" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/></svg>';
 var slim=false;
@@ -13922,17 +14077,18 @@ rail.addEventListener("click",function(e){ if(e.target.closest&&e.target.closest
 
 /* ============ Ansichten ============ */
 function home(){
+  var aus=CH_ALL.filter(function(c){ return !CH.some(function(d){ return d.n===c.n; }); }); if(aus.length>2) aus=[];
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Liniennetz"),
-    h("p",{class:"lead"},(ZW[CH.length]||String(CH.length))+(CH.length===1?" Linie":" Linien")+" durch den Stoff der 6. Klasse. Jede fährt durch drei Zonen: zuerst leichte Stationen, dann mittlere, am Ende Aufgaben in den sieben Antwortformaten der Matura. "+(ZW[KNOTEN.length]||String(KNOTEN.length))+" Knoten sind lange Aufgaben nach dem Muster von Teil 2, viele verbinden mehrere Linien. Wer festhängt, holt sich einen Tipp, probiert mit einem Werkzeug herum oder lässt sich den Lösungsweg Schritt für Schritt zeigen."));
-  view.append(heuteBan());
-  view.append(h("a",{class:"pr-ban",href:"#probe"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"SA"),h("span",{class:"t"},h("b",{},"Probeschularbeit"),h("span",{},PX&&!PX.done?"Deine Probeschularbeit läuft noch. Hier geht es weiter.":"16 Aufgaben plus Knoten, mit Zeit, Notenschlüssel und Auswertung.")),h("span",{class:"go",html:IC.next})));
+    h("p",{class:"lead"},(ZW[CH.length]||String(CH.length))+(CH.length===1?" Linie":" Linien")+" durch den Stoff der 6. Klasse. Jeder Punkt ist eine Aufgabe, nach rechts wird es schwerer. Tipp einen an oder fahr die Tagesfahrt."));
+  var bn=h("div",{class:"hm-bn"}); view.append(bn); bn.append(heuteBan());
+  bn.append(h("a",{class:"pr-ban",href:"#probe"},h("span",{class:"lbadge kb pb","aria-hidden":"true"},"SA"),h("span",{class:"t"},h("b",{},"Probeschularbeit"),h("span",{},laeuft()?"Du hast eine angefangene Probeschularbeit. Hier geht es weiter.":"16 Aufgaben plus Knoten, mit Zeit, Notenschlüssel und Auswertung.")),h("span",{class:"go",html:IC.next})));
   view.append(h("a",{class:"st-ban",href:"#stoff"},h("span",{class:"k"},"Stoff"),h("b",{},stfName()),
-    h("span",{class:"ls"},CH.map(function(c){ return badge(c.n,"sm"); })),h("span",{class:"go"},"ändern")));
-  view.append(auswertBan());
+    h("span",{class:"ls"},CH.map(function(c){ return badge(c.n,"sm"); })),aus.length?h("span",{class:"st-aus"},"ohne "+aus.map(function(c){ return "Linie "+c.n+" ("+c.t+")"; }).join(", ")):null,h("span",{class:"go"},"ändern")));
   var plan=h("div",{class:"plan"});
-  function drawPlan(){ var w=Math.round(Math.max(KNOTEN.length>12?940:700,Math.min(1060,plan.clientWidth||view.clientWidth||900))); clr(plan).append(netz({w:w})); }
+  function drawPlan(){ var w=Math.round(innerWidth<760?1250:Math.max(KNOTEN.length>12?940:700,Math.min(1060,plan.clientWidth||view.clientWidth||900))); clr(plan).append(netz({w:w})); }
   view.append(plan); drawPlan(); onResize=drawPlan;
   view.append(h("p",{class:"legend",html:"<span class='lg c'></span> Station &nbsp; <span class='lg q'></span> Maturastation &nbsp; <span class='lg f'></span> gelöst &nbsp; <span class='lg o'></span> Schleife zum Trainieren &nbsp; <span class='lg k'></span> Knoten (Teil 2)"}));
+  view.append(auswertBan());
   var grid=h("div",{class:"lines"});
   CH.forEach(function(c){
     var km=kmOf(c.n), r=resume(c.n), k=cnt(c.n);
@@ -13948,7 +14104,7 @@ function home(){
   view.append(grid);
   var tg=h("div",{class:"tours"});
   KNOTEN.forEach(function(T,i){ var c=knCnt(T);
-    tg.append(h("a",{class:"tour",href:"#"+T.id},h("span",{class:"n"},"Knoten "+(i+1)),h("b",{},T.title),h("span",{class:"sub"},T.sub),
+    tg.append(h("a",{class:"tour",href:"#"+T.id},h("span",{class:"n"},"Knoten "+knNr(T)),h("b",{},T.title),h("span",{class:"sub"},T.sub),
       h("span",{class:"klines"},T.lines.map(function(n){ return badge(n,"sm"); })),
       h("span",{class:"tdots","aria-hidden":"true"},T.parts.map(function(p,k){ return h("i",{class:ST.done[T.id+pix(T,k)]?"on":""},PL[k]); })),
       h("span",{class:"c"},c.d+" von "+c.n+" Teilaufgaben gelöst"))); });
@@ -14045,8 +14201,8 @@ function knotView(ti){
   function isOpen(i){ return i===0||!!ST.done[pid(i-1)]||!!ST.seen[pid(i-1)]||!!ST.tried[pid(i-1)]; }
   /* Knoten-Leiste: vor, zurück und alle Knoten nach Linien geordnet (bei 26 Knoten wäre eine Knopfreihe zu lang) */
   var seg=h("div",{class:"knnav"}), knList=h("nav",{class:"knlist",hidden:true,"aria-label":"Alle Knoten nach Linien"});
-  var knPrev=ti>0?h("a",{class:"btn sm",href:"#"+KNOTEN[ti-1].id,"aria-label":"Voriger Knoten: "+KNOTEN[ti-1].title},"← Knoten "+ti):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"←");
-  var knNext=ti+1<KNOTEN.length?h("a",{class:"btn sm",href:"#"+KNOTEN[ti+1].id,"aria-label":"Nächster Knoten: "+KNOTEN[ti+1].title},"Knoten "+(ti+2)+" →"):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"→");
+  var knPrev=ti>0?h("a",{class:"btn sm",href:"#"+KNOTEN[ti-1].id,"aria-label":"Voriger Knoten: "+KNOTEN[ti-1].title},"← Knoten "+knNr(KNOTEN[ti-1])):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"←");
+  var knNext=ti+1<KNOTEN.length?h("a",{class:"btn sm",href:"#"+KNOTEN[ti+1].id,"aria-label":"Nächster Knoten: "+KNOTEN[ti+1].title},"Knoten "+knNr(KNOTEN[ti+1])+" →"):h("span",{class:"btn sm ghost",style:"visibility:hidden"},"→");
   var knAll=h("button",{type:"button",class:"btn sm knall","aria-expanded":"false"},"Alle "+KNOTEN.length+" Knoten");
   knAll.addEventListener("click",function(){ var on=knList.hidden; knList.hidden=!on; knAll.setAttribute("aria-expanded",on?"true":"false"); });
   seg.append(knPrev,knAll,knNext);
@@ -14054,7 +14210,7 @@ function knotView(ti){
     var ks=KNOTEN.filter(function(X){ return X.lines[0]===c.n; }); if(!ks.length) return;
     var ul=h("ul",{});
     ks.forEach(function(X){ var i=KNOTEN.indexOf(X), cnt=knCnt(X), full=cnt.d>=cnt.n;
-      var a=h("a",{href:"#"+X.id},h("span",{class:"kn-n"},String(i+1)),h("span",{class:"kn-t"},X.title),full?h("span",{class:"kn-ok","aria-label":"geschafft"},"✓"):cnt.d?h("span",{class:"kn-p"},cnt.d+"/"+cnt.n):null);
+      var a=h("a",{href:"#"+X.id},h("span",{class:"kn-n"},String(knNr(X))),h("span",{class:"kn-t"},X.title),full?h("span",{class:"kn-ok","aria-label":"geschafft"},"✓"):cnt.d?h("span",{class:"kn-p"},cnt.d+"/"+cnt.n):null);
       if(i===ti) a.setAttribute("aria-current","page"); ul.append(h("li",{},a)); });
     knList.append(h("section",{style:"--lc:"+lc(c.n)},h("h4",{},badge(c.n,"sm"),h("span",{},c.t)),ul));
   });
@@ -14097,7 +14253,7 @@ function knotView(ti){
     if(!isOpen(i)){ host.setAttribute("data-open","0");
       host.append(h("div",{class:"locked"},h("b",{},PL[i]+") "+p.title),h("span",{},"Öffnet sich, sobald "+PL[i-1]+") ausgewertet oder der Lösungsweg dazu angesehen ist."))); return; }
     host.setAttribute("data-open","1");
-    var card=taskCard(p.mk(),{lv:"X",title:PL[i]+") "+p.title,count:"Teilaufgabe "+(i+1)+" von "+n+" · "+kmStr(PART_KM)+" km"+(ST.done[pid(i)]?" · gelöst":""),
+    var card=taskCard(p.mk(),{lv:"X",badge:"Teil 2 · Knoten "+knNr(T),title:PL[i]+") "+p.title,count:"Teilaufgabe "+(i+1)+" von "+n+" · "+kmStr(PART_KM)+" km"+(ST.done[pid(i)]?" · gelöst":""),
       onDone:function(ok){ if(!ok){ if(!ST.tried[pid(i)]){ ST.tried[pid(i)]=1; save(); after(i); } return 0; } var first=!ST.done[T.id+pix(T,i)]; ST.done[pid(i)]=1; ST.done[T.id+pix(T,i)]=1; save(); after(i); return first?PART_KM:0; },
       onSol:function(){ if(!ST.seen[pid(i)]){ ST.seen[pid(i)]=1; save(); after(i); } },
       onRetry:function(){ drawPart(i,false); },
@@ -14105,11 +14261,11 @@ function knotView(ti){
     if(fresh) card.classList.add("fresh");
     var lit=function(){ if(cur!==i){ cur=i; light(p.marks); } };
     card.addEventListener("pointerdown",lit); card.addEventListener("focusin",lit);
-    host.append(card);
+    host.append(card); pfeile(card);
   }
-  view.append(h("p",{class:"kicker"},"Teil 2 · Knoten "+(ti+1)+" von "+KNOTEN.length),
+  view.append(h("p",{class:"kicker"},"Teil 2 · Knoten "+knNr(T)),
     h("div",{class:"stagehead"},h("h1",{class:"sh1"},h("span",{},T.title)),seg),knList,
-    h("p",{class:"lead tlead",html:(T.lines.length>1?"Hier treffen die Linien "+T.lines.map(function(x){ return badge(x,"sm").outerHTML; }).join(" ")+" zusammen.":"Eine lange Aufgabe zur Linie "+badge(T.lines[0],"sm").outerHTML+".")+" Die nächste Teilaufgabe öffnet sich, sobald du die vorige ausgewertet hast, auch wenn die Antwort noch nicht stimmt. Wie bei der Matura kannst du also weiterrechnen. Tippst du in eine Teilaufgabe, leuchten in der Angabe die Stellen auf, die du dafür brauchst."}),
+    h("p",{class:"lead tlead",html:(T.lines.length>1?"Hier treffen die Linien "+T.lines.map(function(x){ return badge(x,"sm").outerHTML; }).join(" ")+" zusammen.":"Eine lange Aufgabe zur Linie "+badge(T.lines[0],"sm").outerHTML+".")+" Nach dem Auswerten öffnet sich die nächste Teilaufgabe, auch wenn die Antwort noch nicht stimmt."}),
     h("div",{class:"tourv"},h("div",{class:"tbar"},abtn,steps),ang,list,summit));
   T.parts.forEach(function(p,i){ var d=h("div",{class:"tpart"}); hosts.push(d); list.append(d); drawPart(i,false); });
   if(FS){
@@ -14132,9 +14288,9 @@ function training(ch,pre){
   var cur=null, streak=0, host=h("div",{}), chips=h("div",{class:"kinds",role:"group","aria-label":"Aufgabenart"});
   view.append(h("p",{class:"kicker"},"Linie "+ch+" · Schleife"),
     h("div",{class:"stagehead"},h("h1",{class:"sh1"},badge(ch),h("span",{},c.t)),tabs(ch,"T")),
-    h("p",{class:"lead tlead"},"Die Schleife fährt, solange du willst. Wähl eine Aufgabenart oder lass mischen. Jede Aufgabe wird neu erzeugt, pro richtiger Lösung gibt es 0,5 km."),
-    chips,host);
-  var bs={};
+    h("p",{class:"lead tlead"},pre&&GEN[pre]?"Aufgaben zu „"+GEN[pre].name+"“, so viele du willst.":"Die Schleife fährt, solange du willst. Wähl eine Aufgabenart oder lass mischen."),
+    pre&&GEN[pre]?h("details",{class:"ss-d"},h("summary",{},"Andere Aufgabenart wählen"),chips):chips,host);
+  var bs={}, erst=2;
   function chip(key,label,lvk){
     var s=ST.train[key];
     var b=h("button",{class:"kind lv"+(lvk||"T"),type:"button","aria-pressed":"false",html:(lvk?slope(lvk):slope("T"))+"<span>"+label+"</span>"+(s&&s.n?"<span class='c'>"+s.ok+"/"+s.n+"</span>":"")});
@@ -14147,7 +14303,7 @@ function training(ch,pre){
     clr(host);
     var k=cur==="*"?pick(kinds):cur, g=GEN[k];
     omCur({ch:ch,kind:k,top:KTOP[k]||""});
-    host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,title:g.name,spaeter:cur==="*"?{ch:g.ch}:null,count:"Schleife · 0,5 km"+(streak>1?" · Serie "+streak:""),
+    host.append(taskCard(k===pre&&erst-->0?trainLeicht(k):trainMake(k),{lv:g.lv,kind:k,title:g.name,spaeter:cur==="*"?{ch:g.ch}:null,count:"Schleife · 0,5 km"+(streak>1?" · Serie "+streak:""),
       onDone:function(ok){ trainLog(k,ok); kindLog(k,ok); streak=ok?streak+1:0;
         var s=ST.train[k], c2=bs[k].querySelector(".c"); if(c2) c2.textContent=s.ok+"/"+s.n; else bs[k].append(h("span",{class:"c"},s.ok+"/"+s.n));
         return ok?award(.5):0; },
@@ -14156,6 +14312,27 @@ function training(ch,pre){
   pickKind(pre&&GEN[pre]?pre:"*");
 }
 
+/* Nach einer Lernstation: zuerst das leichteste Format dieser Aufgabenart, danach gemischt */
+function trainLeicht(kind){ var R={input:1,tf:1,sort:1,bereich:1,graphpt:1,punkte:1,zline:1,zuord:2,luecke:2,felder:2,konstr:3,kurve:3,offen:4}, b=null, v=VAR[kind]||{}, a=[GEN[kind].make], s;
+  for(s in v) a.push(v[s]); shuffle(a).forEach(function(f){ var x=f(), r=x.fmt==="mc"?(x.pick===1?1:3):R[x.fmt]||2; if(!b||r<b.r) b={r:r,s:x}; }); return b.s; }
+/* „Genau das üben“: die Aufgabenarten, die in der Probeschularbeit danebengegangen sind, je eine neue Aufgabe */
+function genauStart(q){ ST.genau={q:q.slice(),i:0,r:[]}; save(); if(location.hash==="#genau") route(); else location.hash="#genau"; }
+function genauView(){
+  var H=ST.genau; if(H) H.q=H.q.filter(function(k){ return !!GEN[k]; }); if(!H||!H.q.length){ location.hash="#fehler"; return; }
+  view.append(h("p",{class:"kicker"},"Nach der Probeschularbeit"),h("h1",{class:"sh1"},"Genau das üben")); var track=h("div",{class:"tf-tr"}), host=h("div",{}); view.append(track,host);
+  function step(){
+    clr(host); clr(track); H.q.forEach(function(k,i){ var r=H.r[i]; track.append(h("i",{class:r===1?"ok":r===2?"zwei":r===0?"no":i===H.i?"cur":"",style:"--lc:"+(r==null?"#9FB0BC":lc(GEN[k].ch))},r===1?"✓":r===2?"2":r===0?"·":"")); });
+    if(H.i>=H.q.length){ var g=H.r.filter(function(r){ return r===1; }).length, off=H.q.filter(function(k,i){ return H.r[i]!==1; });
+      host.append(h("section",{class:"tf-end"},h("h2",{},g===H.q.length?"Alles auf Anhieb richtig.":g+" von "+H.q.length+" auf Anhieb richtig."),h("p",{},off.length?"Was noch nicht auf Anhieb geht, steht im Fehlerheft und kommt morgen in der Tagesfahrt wieder.":"Diese Aufgabenarten sind aus dem Fehlerheft gestrichen."),
+        h("div",{class:"acts"},off.length?btn("Die "+(off.length===1?"eine":off.length)+" noch einmal",function(){ genauStart(off); },"prim"):null,h("a",{class:"btn",href:"#probe"},"Zur Probeschularbeit"),h("a",{class:"btn ghost",href:"#start"},"Zum Netzplan")))); return; }
+    var k=H.q[H.i], g=GEN[k]; omCur({ch:g.ch,kind:k,top:KTOP[k]||""}); view.style.setProperty("--lc",lc(g.ch));
+    host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,title:g.name,badge:"Aufgabe "+(H.i+1)+" von "+H.q.length,
+      onDone:function(ok){ H.r[H.i]=ok?(ZV2?2:1):0; kindLog(k,ok); save(); return ok?award(.5):0; },
+      onNext:function(){ if(H.r[H.i]==null) return; H.i++; save(); step(); try{ window.scrollTo(0,0); }catch(e){} },nextLabel:H.i+1<H.q.length?"Nächste Aufgabe":"Fertig"}));
+    if(H.r[H.i]!=null){ H.i++; save(); step(); }
+  }
+  step();
+}
 /* ============ Routing ============ */
 function route(){
   var hsh=location.hash.replace(/^#/,""), m=/^k(\d+)([LMXT])?(?:-(\d+))?$/.exec(hsh), art=/^art\/([a-z0-9.]+)$/.exec(hsh);
@@ -14168,6 +14345,7 @@ function route(){
   if(hsh==="auswertung"){ drawNav(null); auswertView(); try{ window.scrollTo(0,0); }catch(e){} return; }
   if(hsh==="heute"){ drawNav(null); heuteView(); try{ window.scrollTo(0,0); }catch(e){} return; }
   if(hsh==="stunde"){ drawNav(null); stundeView(); try{ window.scrollTo(0,0); }catch(e){} return; }
+  if(hsh==="genau"){ drawNav(null); genauView(); try{ window.scrollTo(0,0); }catch(e){} return; }
   if(hsh==="fehler"){ drawNav(null); fehlerView(); try{ window.scrollTo(0,0); }catch(e){} return; }
   /* Sprung aus einem Lernmodul („Üben“): die Schleife mit genau dieser Aufgabenart */
   if(art&&GEN[art[1]]){ var ach=GEN[art[1]].ch; drawNav(CH.some(function(c){ return c.n===ach; })?{ch:ach,lv:"T"}:null); training(ach,art[1]); try{ window.scrollTo(0,0); }catch(e){} return; }
@@ -14200,11 +14378,17 @@ function openZoom(f){
 document.addEventListener("click",function(e){ var f=zoomable(e.target); if(f){ e.preventDefault(); openZoom(f); } });
 document.addEventListener("mouseover",function(e){ var f=zoomable(e.target); if(f&&!f.classList.contains("zable")){ f.classList.add("zable"); f.setAttribute("title","Antippen zum Vergrößern"); } });
 window.addEventListener("hashchange",route);
-window.OM={pBuild:pBuild,pLoad:pLoad,FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
+window.OM={pStart:pStart,pHol:pHol,pGemerkt:pGemerkt,pBuild:pBuild,pLoad:pLoad,FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
 route();
 })();
 
 </script>
+<script>/* Wege aus dem einzelnen Liniennetz: alle Klassen, 6. Klasse, passende Erklärung */
+(function(){var L={"1": "fun", "2": "fun", "3": "fun", "4": "poly", "5": "exp", "6": "vek", "7": "vek3", "8": "log", "9": "stat", "10": "trig", "11": "mod"},T={"f.begriff": "fun/maschine", "f.null": "fun/detektiv", "f.mono": "fun/steigen", "f.kruem": "fun/kurve", "f.eig": "fun/detektiv", "f.umk": "fun/umkehr", "a.grund": "fun/relativ", "a.mar": "fun/sekante", "a.deut": "fun/lesen", "p.regel": "fun/potenz", "p.wurzel": "fun/bruch", "p.sci": "fun/bruch", "p.mwf": "exp/prozent", "y.pot": "poly/potenz", "y.poly": "poly/grad", "y.berg": "poly/extrem", "e.grund": "exp/ca", "e.hwz": "exp/halbwert", "e.cas": "exp/wege", "e.vgl": "exp/linexp", "e.eig": "exp/schritte", "v.pfeil": "vek/pfeil", "v.rech": "vek/rechnen", "v.betrag": "vek/laenge", "v.skalar": "vek/skalar", "v.gerade": "vek/gerade", "v.tupel": "vek/ki", "r.punkt": "vek3/raum", "r.vek": "vek3/vek3", "r.skalar": "vek3/normal3", "r.gerade": "vek3/gerade3", "r.lage": "vek3/lage", "d.daten": "stat/daten", "d.kenn": "stat/mitte", "d.streu": "stat/streuung", "d.lap": "stat/zufall", "d.baum": "stat/baum", "w.kreis": "trig/kreis", "w.graph": "trig/eigen", "w.param": "trig/amp", "w.mod": "trig/rad", "l.log": "log/frage", "g.ungl": "mod/tarif", "g.quad": "mod/loesung", "g.sys": "mod/system", "g.kosten": "mod/gewinn", "g.prop": "mod/verhaeltnis", "g.steig": "mod/winkel"},K={"fu.null": "fun/detektiv/1", "fu.mono": "fun/steigen/1", "fu.extr": "fun/extrem/1", "fu.umk": "fun/umkehr/1", "fu.verk": "fun/umkehr/2", "fu.kruem": "fun/kurve/1", "fu.eig": "fun/detektiv/1", "fu.sicher": "fun/steigen/2", "fu.lok": "fun/extrem/2", "fu.nullb": "fun/quadratisch/1", "fu.skizze": "fun/kurve/2", "fu.wert": "fun/darstellung/2", "fu.arg": "fun/darstellung/1", "fu.fkt": "fun/maschine/2", "fu.prop": "fun/typen/1", "fu.begr": "fun/steigen/2", "fu.qeig": "fun/quadratisch/1", "am.abs": "fun/relativ/1", "am.rel": "fun/relativ/2", "am.fakt": "exp/prozent/1", "am.deut": "fun/lesen/2", "am.mar": "fun/sekante/1", "am.vgl": "fun/aenderung/2", "am.art": "fun/lesen/1", "am.terms": "fun/lesen/1", "am.dq": "fun/aenderung/1", "am.sek": "fun/sekante/2", "am.proz": "fun/relativ/3", "am.kontext": "fun/lesen/2", "am.konstr": "fun/sekante/1", "po.regel": "fun/potenz/1", "po.wert": "fun/potenz/3", "po.aequiv": "fun/bruch/1", "po.groesse": "fun/potenz/3", "po.sci": "fun/bruch/2", "po.vereinf": "fun/potenz/2", "po.wurzel": "fun/bruch/1", "po.teilw": "fun/bruch/1", "po.luecke": "fun/potenz/1", "po.zahl": "fun/bruch/2", "po.mwf": "exp/prozent/3", "po.begr": "fun/potenz/1", "po.neg": "fun/potenz/2", "py.berg": "fun/steigen/1", "py.mono": "fun/steigen/1", "py.kruem": "fun/kurve/1", "py.glob": "poly/extrem/3", "py.prof": "fun/steigen/1", "py.tour": "fun/kurve/2", "pf.typ": "poly/param/1", "py.grad": "poly/grad/2", "pf.param": "poly/param/2", "pf.indir": "poly/potenz/3", "pf.art": "poly/potenz/1", "py.verlauf": "poly/grad/2", "pf.eig": "poly/potenz/2", "py.skizze": "poly/regeln/1", "py.begr": "poly/regeln/2", "py.anz": "poly/extrem/1", "ex.param": "exp/ca/1", "ex.proz": "exp/prozent/1", "ex.wert": "exp/ca/1", "ex.erkenn": "exp/plusmal/4", "ex.lin": "exp/linexp/1", "ex.hwz": "exp/halbwert/2", "ex.anw": "exp/prozent/2", "ex.luecke": "exp/ca/4", "ex.mod": "exp/bestimmen/1", "ex.eig": "exp/ca/4", "ex.sicher": "exp/text/1", "ex.zuord2": "exp/verdoppeln/2", "ex.konstr": "exp/ca/1", "ex.offen": "exp/linexp/3", "ex.ew": "exp/wege/2", "ex.ela": "exp/wege/2", "ex.ewann": "exp/wege/2", "ex.eform": "exp/wege/2", "ex.einh": "exp/text/2", "ex.hwa": "exp/halbwert/3", "ex.wann": "exp/verdoppeln/3", "ex.zeit": "exp/text/2", "ex.rel": "exp/plusmal/1", "ex.poly": "exp/linexp/3", "v2.ab": "vek/pfeil/2", "v2.end": "vek/pfeil/1", "v2.ablesen": "vek/pfeil/1", "v2.rech": "vek/rechnen/1", "v2.len": "vek/laenge/1", "v2.skal": "vek/skalar/1", "v2.kollin": "vek/gerade/3", "v2.zeich": "vek/rechnen/1", "v2.par": "vek/rechnen/3", "v2.mitte": "vek/laenge/2", "v2.einh": "vek/laenge/1", "v2.ortho": "vek/skalar/2", "v2.pp": "vek/gerade/1", "v2.recht": "vek/skalar/1", "v2.tupel": "vek/ki/1", "v2.lage": "vek/gerade/3", "v2.zu": "vek/trainer/1", "v2.schnitt": "vek/gerade/3", "v2.nvf": "vek/gerade/2", "v2.winkel": "vek/skalar/3", "v2.begr": "vek/skalar/2", "r.ablesen": "vek3/raum/1", "r.vek": "vek3/vek3/1", "r.rech": "vek3/vek3/1", "r.len": "vek3/vek3/2", "r.mitte": "vek3/vek3/1", "r.quader": "vek3/raum/2", "r.skal": "vek3/normal3/1", "r.gerade": "vek3/gerade3/1", "r.pp": "vek3/gerade3/2", "r.zu": "vek3/trainer3/1", "r.deut": "vek3/normal3/1", "r.winkel": "vek3/normal3/2", "r.lage": "vek3/lage/1", "r.lagelk": "vek3/lage/2", "r.schnitt": "vek3/lage/3", "r.spur": "vek3/spur/1", "r.grund": "vek3/raum/2", "r.offen": "vek3/normal3/1", "lg.wert": "log/frage/2", "lg.def": "log/frage/1", "lg.tab": "log/regeln/1", "lg.groesse": "log/denken/1", "lg.ph": "log/skalen/1", "lg.begriffe": "log/frage/1", "lg.umf": "log/regeln/2", "lg.regel": "log/regeln/2", "lg.gl": "log/gleichung/1", "lg.luecke": "log/gleichung/1", "lg.db": "log/skalen/1", "lg.zahl": "log/denken/1", "lg.zuord": "log/gleichung/2", "lg.begr": "log/regeln/2", "z.relh": "stat/daten/1", "z.merk": "stat/daten/3", "z.kreis": "stat/daten/2", "z.mw": "stat/mitte/1", "z.med": "stat/mitte/1", "z.lap": "stat/zufall/1", "z.gegen": "stat/zufall/3", "z.gew": "stat/mitte/3", "z.histo": "stat/histo/2", "z.vft": "stat/histo/3", "z.box": "stat/streuung/2", "z.spann": "stat/streuung/2", "z.baum": "stat/baum/1", "z.lapok": "stat/zufall/4", "z.boxdeut": "stat/streuung/2", "z.ausr": "stat/mitte/2", "z.aend": "stat/streuung/4", "z.zuord": "stat/streuung/1", "z.bereich": "stat/streuung/2", "z.mind": "stat/mind/1", "z.offen": "stat/mitte/2", "z.pfade": "stat/baum/3", "z.sd": "stat/streuung/3", "w.kreis": "trig/kreis/1", "w.vorz": "trig/kreis/2", "w.bogen": "trig/bogen/2", "w.zwei": "trig/kreis/2", "w.eig": "trig/eigen/2", "w.per": "trig/freq/2", "w.ablesen": "trig/amp/2", "w.wirk": "trig/amp/1", "w.term": "trig/detektiv/1", "w.cos": "trig/cos/1", "w.prop": "trig/eigen/2", "w.luecke": "trig/freq/2", "w.zuord": "trig/detektiv/1", "w.radb": "trig/rad/2", "w.mod": "trig/rad/1", "w.offen": "trig/welle/2", "gl.ungl": "mod/tarif/2", "gl.unglt": "mod/tarif/1", "gl.unglq": "mod/loesung/3", "gl.anz": "mod/loesung/1", "gl.param": "mod/loesung/2", "gl.graph": "mod/loesung/1", "gl.mix": "mod/loesung/2", "gl.sysauf": "mod/system/1", "gl.sys": "mod/system/1", "gl.sysanz": "mod/system/2", "gl.par": "mod/system/2", "gl.kurve": "mod/gewinn/1", "gl.be": "mod/gewinn/1", "gl.max": "mod/gewinn/2", "gl.kzu": "mod/gewinn/1", "gl.zei": "mod/gewinn/1", "gl.prop": "mod/verhaeltnis/2", "gl.tab": "mod/verhaeltnis/2", "gl.formel": "mod/verhaeltnis/1", "gl.offen": "mod/verhaeltnis/2", "gl.steig": "mod/winkel/1", "gl.turm": "mod/winkel/2", "gl.zwei": "mod/winkel/2"},N={"fun": "Funktionen und Potenzen", "poly": "Potenz- und Polynomfunktionen", "log": "Logarithmus", "exp": "Exponentialfunktionen", "trig": "Sinus und Cosinus", "mod": "Gleichungen und Modelle", "vek": "Vektoren in der Ebene", "vek3": "Vektoren im Raum", "stat": "Daten und Zufall", "ggb": "GeoGebra", "lin": "Liniennetz"},b=document.createElement('nav');b.className='k6weg';b.setAttribute('aria-label','Wege');
+b.innerHTML='<a href="https://uwgymkni.github.io/kurve/">Alle Klassen</a><a href="mathematik6.html">6. Klasse</a><a class="erk" href="mathematik6.html">Erklären</a>';
+function upd(){var o=window.OMCUR||{},m=/^#k(\d+)/.exec(location.hash),z=K[o.kind]||T[o.top]||L[o.ch||m&&m[1]]||'',e=b.querySelector('.erk');e.hidden=!z;if(z){e.href='mathematik6.html#'+z;e.textContent='Erklären: '+N[z.split('/')[0]];}}
+document.querySelector('main').prepend(b);addEventListener('hashchange',function(){setTimeout(upd,80);});addEventListener('om-cur',function(){setTimeout(upd,0);});upd();})();</script>
+<style>.k6weg{display:flex;flex-wrap:wrap;gap:8px;padding:12px clamp(16px,4vw,40px) 0}.k6weg a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);font:600 15px var(--ff-ui);text-decoration:none}@media print{.k6weg{display:none}}</style>
 <script src="https://uwgymkni.github.io/recht.js" defer></script>
 </body>
 </html>
