@@ -7939,7 +7939,7 @@ function mkRel(c,a){
     {s:M("f(t + 2) = "+fk(r4(a2))+" * f(t)")+" für alle "+M("t")+".",r:1,w:"Zwei Schritte: "+M(fk(a)+"^2 = "+fk(r4(a2)))+"."},
     {s:"Die absolute Änderung in "+M("[0; 1]")+" ist betragsmäßig "+(up?"kleiner":"größer")+" als in "+M("[1; 2]")+".",r:1,w:M(fk(r2(d1)))+" gegen "+M(fk(r2(d2)))+"."}];
   var F=[{s:"Die absolute Änderung von "+M("f")+" ist in jedem Intervall der Länge 1 gleich groß.",r:0,w:"Das gilt für lineare Funktionen."},
-    {s:"Die mittlere Änderungsrate in "+M("[0; 2]")+" ist gleich groß wie in "+M("[2; 4]")+".",r:0,w:"Gleich ist nur der Quotient der Werte, nicht die Differenz."},
+    {s:"Pro Schritt ändert sich der Wert in "+M("[0; 2]")+" im Schnitt gleich stark wie in "+M("[2; 4]")+".",r:0,w:"Gleich ist nur der Quotient der Werte, nicht die Differenz."},
     {s:"Die relative Änderung in "+M("[0; 2]")+" beträgt "+(up?"":"−")+num(Math.abs(r2((a-1)*200)))+" %.",r:0,w:"Richtig wären "+num(r2((a2-1)*100))+" %: Faktoren multiplizieren, nicht Prozentsätze verdoppeln."},
     {s:M("f(t + 1) = f(t) "+(up?"+ ":"- ")+fk(r4(Math.abs(a-1))))+" für alle "+M("t")+".",r:0,w:"Pro Schritt wird multipliziert, nicht addiert."},
     {s:"Der Graph von "+M("f")+" hat eine Nullstelle.",r:0,w:"Eine Exponentialfunktion wird nie 0."}];
@@ -9393,7 +9393,7 @@ KNOTEN.push({id:"n1",title:"Fußball im Park",sub:"ein Schuss als Polynomfunktio
 /* ---------- Knoten 2 · Koffein im Blut ---------- */
 var KOF=expF(130,.85);
 function kofViz(){ return vPlane([0,24],[0,140],{W:600,H:340,xl:"t in h",yl:"mg",sx:2,sy:20,pre:function(P){ P.fn(KOF,"--ink-3",2.6,{from:0,to:24}); }}); }
-KNOTEN.push({id:"n2",title:"Koffein im Blut",sub:"exponentielle Abnahme, Prozent und Faktor, Änderungsmaße",lines:[2,3,5],
+KNOTEN.push({id:"n2",title:"Koffein im Blut",sub:"exponentielle Abnahme, Prozent und Faktor",lines:[2,3,5],
   angabe:"<p>Eine Tasse Kaffee enthält etwa 130 mg Koffein. "+amk("K","Die Koffeinmenge im Blut wird durch "+M("K(t) = 130 * 0,85^t")+" beschrieben")+", "+amk("t",M("t")+" ist die Zeit in Stunden nach dem Trinken")+", "+M("K(t)")+" in mg.</p><p>"+amk("f","Fachleute empfehlen, abends nicht mehr als 30 mg Koffein im Blut zu haben.")+"</p>",
   parts:[
   {title:"Was die Zahlen bedeuten",marks:["K"],mk:function(){ return {
@@ -9417,7 +9417,7 @@ KNOTEN.push({id:"n2",title:"Koffein im Blut",sub:"exponentielle Abnahme, Prozent
       {t:"",m:M("K(9) = 130 * 0,85^9 ≈ 30,11"),a:function(V){ V.Sg(0,30,24,30,"--gold",0,{dash:"5 5",w:2}); V.Pt(9,30.11,"","--dy"); }},
       {t:"",m:M("K(10) = 130 * 0,85^10 ≈ 25,59"),a:function(V){ V.Pt(10,25.59,"(10 | 25,59)","--dy",0,{anchor:"start",dx:10}); }},
       "Nach 10 Stunden liegt die Menge erstmals unter 30 mg. Wer um 21 Uhr darunter sein will, trinkt die letzte Tasse spätestens um 11 Uhr."]} }; }},
-  {title:"Die ersten zwei Stunden",marks:["K","t"],mk:function(){ return {
+  {title:"Die ersten zwei Stunden",need:["a.mar"],marks:["K","t"],mk:function(){ return {
     fmt:"input",help:helpAend(),q:"Berechne für die ersten zwei Stunden nach dem Trinken die Änderungsmaße der Koffeinmenge.",
     fields:[{l:"absolute Änderung:",r:-36.08,tol:.011,u:"mg"},{l:"mittlere Änderungsrate:",r:-18.04,tol:.011,u:"mg pro Stunde"},{l:"relative Änderung:",r:-27.75,tol:.011,u:"%"}],
     tips:[M("K(2) = 130 * 0,85^2 ≈ 93,93")+".","Relativ: durch 130 teilen."],sol:{merk:AM_MERK,steps:[{t:"",m:M("K(2) - K(0) ≈ 93,93 - 130 = -36,08")},{t:"",m:M("{-36,08/2} ≈ -18,04")},{t:"",m:M("{-36,08/130} ≈ -0,2775")},"Die relative Änderung ist "+M("0,85^2 - 1")+", unabhängig vom Startwert."]} }; }},
@@ -9503,7 +9503,7 @@ KNOTEN.push({id:"n4",title:"Sonnenstrom vom Dach",sub:"klassische Wachstumsaufga
       {t:"",m:M("P(2) = 40 * 1,5 = 60"),a:function(V){ V.G(2,60); V.Pt(2,60,"(2 | 60)","--dy",0,{anchor:"start",dx:10}); }},
       {t:"",m:M("P(6) = 40 * 1,5^3 = 135"),a:function(V){ V.G(6,135); V.Pt(6,135,"(6 | 135)","--dy",0,{anchor:"start",dx:10}); V.F(PV,"--rise",.3,{from:2,to:6}); }},
       "Das ist der Zeitraum von Ende 2022 bis Ende 2026."]} }; }},
-  {title:"Änderungsmaße 2020 bis 2024",marks:["w"],mk:function(){ return {
+  {title:"Änderungsmaße 2020 bis 2024",need:["a.mar"],marks:["w"],mk:function(){ return {
     fmt:"input",help:helpAend(),q:"Berechne für den Zeitraum von Ende 2020 bis Ende 2024 die absolute Änderung, die mittlere Änderungsrate und die relative Änderung der installierten Leistung.",
     fields:[{l:"absolute Änderung:",r:50,tol:.011,u:"MWp"},{l:"mittlere Änderungsrate:",r:12.5,tol:.011,u:"MWp pro Jahr"},{l:"relative Änderung:",r:125,tol:.011,u:"%"}],
     tips:["Absolut: neuer Wert minus alter Wert.","Mittlere Änderungsrate: durch die 4 Jahre dividieren.","Relativ: durch den alten Wert 40 dividieren."],
@@ -9605,7 +9605,7 @@ KNOTEN.push({id:"n5",title:"Höhenweg über die Alm",sub:"Polynomfunktion vierte
 /* ---------- Knoten · Schmerzmittel im Blut ---------- */
 var MED_A=Math.sqrt(.5), MED=expF(400,MED_A), MED2=expF(450,MED_A);
 function medViz(o){ o=o||{}; return vPlane([0,12],[0,460],{W:600,H:340,xl:"t in h",yl:"mg",sx:1,sy:50,pre:function(P){ P.fn(o.two?function(x){ return x<6?MED(x):MED2(x-6); }:MED,"--ink-3",2.6,{from:0,to:12}); }}); }
-KNOTEN.push({id:"n6",title:"Schmerzmittel im Blut",sub:"Halbwertszeit, zweite Dosis, Änderungsmaße",lines:[1,2,5],
+KNOTEN.push({id:"n6",title:"Schmerzmittel im Blut",sub:"Halbwertszeit, zweite Dosis",lines:[1,2,5],
   angabe:"<p>Eine Patientin nimmt um 8:00 Uhr eine Tablette mit 400 mg eines Schmerzmittels. Vereinfacht wird angenommen, dass der Wirkstoff sofort vollständig im Blut ist. "+amk("hwz","Der Wirkstoff wird mit einer Halbwertszeit von 2 Stunden abgebaut.")+"</p><p>"+amk("M","Die Wirkstoffmenge im Blut wird durch "+M("M(t) = c * a^t")+" beschrieben")+", "+amk("t",M("t")+" ist die Zeit in Stunden ab 8:00 Uhr, "+M("M(t)")+" die Menge in mg.")+"</p><p>"+amk("w","Das Mittel wirkt, solange mindestens 60 mg im Blut sind.")+"</p>",
   parts:[
   {title:"Die Funktion aufstellen",marks:["hwz","M","t"],note:M("M(t) = 400 * 0,70711^t"),mk:function(){ return {
@@ -9657,7 +9657,7 @@ KNOTEN.push({id:"n6",title:"Schmerzmittel im Blut",sub:"Halbwertszeit, zweite Do
       {t:"18 Uhr.",m:M("N(4) = 450 * 0,70711^4 ≈ 112,5"),a:function(V){ V.Pt(10,112.5,"18 Uhr: 112,5","--dy",0,{anchor:"start",dx:10}); }},
       {t:"Wirkgrenze.",m:M("450 * 0,70711^t = 60")+" &nbsp; ergibt &nbsp; "+M("t ≈ 5,81"),a:function(V){ V.Sg(0,60,12,60,"--gold",0,{dash:"5 5",w:2}); V.Pt(11.81,60,"","--dy",.2); }},
       "Denkfalle: "+M("M(10) = 12,5")+" mg wäre richtig, wenn es die zweite Tablette nicht gäbe."]} }; }},
-  {title:"Änderungsmaße",marks:["M"],mk:function(){ return {
+  {title:"Änderungsmaße",need:["a.mar"],marks:["M"],mk:function(){ return {
     fmt:"input",calc:true,help:helpAend(),q:"Berechne die mittlere Änderungsrate von "+M("M")+" in den Intervallen "+M("[0; 2]")+" und "+M("[2; 4]")+" sowie die relative Änderung in "+M("[0; 2]")+".",
     fields:[{l:"in "+M("[0; 2]")+":",r:-100,tol:.051,u:"mg pro Stunde",w:M("{200 - 400/2} = -100")+"."},{l:"in "+M("[2; 4]")+":",r:-50,tol:.051,u:"mg pro Stunde",w:M("{100 - 200/2} = -50")+"."},{l:"relative Änderung in "+M("[0; 2]")+":",r:-50,tol:.051,u:"%",w:"Nach einer Halbwertszeit fehlt die Hälfte."}],
     tips:["Mittlere Änderungsrate: "+M("{M(b) - M(a)/b - a}")+".","Relative Änderung: "+M("{M(2) - M(0)/M(0)}")+"."],
@@ -9697,7 +9697,7 @@ KNOTEN.push({id:"n7",title:"Luftdruck am Berg",sub:"Prozent pro Kilometer, linea
     sol:{viz:luftViz(),merk:"Bei exponentieller Abnahme gibt es eine Halbwertsstrecke: Alle 5,42 km halbiert sich der Druck, egal wo man startet.",steps:[
       {t:"Gleichung.",m:M("1013 * 0,88^h = 506,5")+" &nbsp; ⇔ &nbsp; "+M("0,88^h = 0,5"),a:function(V){ V.Sg(0,506.5,12,506.5,"--gold",0,{dash:"5 5",w:2}); }},
       {t:"NLöse.",m:M("h ≈ 5,42"),a:function(V){ V.Pt(5.422,506.5,"(5,42 | 506,5)","--dy",0,{anchor:"start",dx:10,dy:-12}); }}]} }; }},
-  {title:"Der erste und der vierte Kilometer",marks:["p"],mk:function(){ return {
+  {title:"Der erste und der vierte Kilometer",need:["a.mar"],marks:["p"],mk:function(){ return {
     fmt:"input",calc:true,help:helpAend(),q:"Berechne die mittlere Änderungsrate von "+M("p")+" in den Intervallen "+M("[0; 1]")+" und "+M("[3; 4]")+" (zwei Nachkommastellen) sowie die relative Änderung in "+M("[3; 4]")+".",
     fields:[{l:"in "+M("[0; 1]")+":",r:-121.56,tol:.011,u:"hPa pro km"},{l:"in "+M("[3; 4]")+":",r:-82.84,tol:.011,u:"hPa pro km"},{l:"relative Änderung in "+M("[3; 4]")+":",r:-12,tol:.011,u:"%"}],
     tips:["Intervalllänge 1: Die mittlere Änderungsrate ist hier einfach "+M("p(b) - p(a)")+".","Relative Änderung: durch "+M("p(3)")+" dividieren."],
@@ -9736,7 +9736,7 @@ KNOTEN.push({id:"n7",title:"Luftdruck am Berg",sub:"Prozent pro Kilometer, linea
 /* ---------- Knoten · Zwei Prognosen für eine App ---------- */
 var APPE=expF(2000,1.25), APPQ=function(t){ return 2000+300*t*t; };
 function appViz(o){ o=o||{}; var X=o.x||20, Y=o.y||180000; return vPlane([0,X],[0,Y],{W:600,H:360,pad:{pl:Y>=100000?74:Y>=10000?66:52},xl:"t in Monaten",yl:"Nutzer",sx:X>12?2:1,sy:Y>50000?20000:2000,pre:function(P){ P.fn(APPE,"--dx",2.6,{from:0,to:X}); P.fn(APPQ,"--dy",2.6,{from:0,to:X}); var xe=X*.93; P.label(xe-.6,Math.min(APPE(xe),Y*.95),"E","--dx"); P.label(xe+.3,Math.min(APPQ(xe),Y*.95)-Y*.05,"Q","--dy"); }}); }
-KNOTEN.push({id:"n8",title:"Zwei Prognosen für eine App",sub:"exponentiell gegen Polynom, Änderungsmaße, Schnittpunkte",lines:[1,2,4,5],
+KNOTEN.push({id:"n8",title:"Zwei Prognosen für eine App",sub:"exponentiell gegen Polynom, Schnittpunkte",lines:[1,2,4,5],
   angabe:"<p>Eine neue Lern-App hat beim Start 2000 Nutzerinnen und Nutzer. Für die ersten Monate gibt es zwei Prognosen, "+amk("t",M("t")+" ist die Zeit in Monaten ab dem Start")+".</p><ul class='plist'><li>"+amk("E","Prognose E: "+M("E(t) = 2000 * 1,25^t"))+"</li><li>"+amk("Q","Prognose Q: "+M("Q(t) = 2000 + 300t^2"))+"</li></ul>",
   parts:[
   {title:"Zwei Funktionstypen",marks:["E","Q"],mk:function(){ return {
@@ -9751,12 +9751,12 @@ KNOTEN.push({id:"n8",title:"Zwei Prognosen für eine App",sub:"exponentiell gege
     fields:[{l:"Prognose E:",r:7629,tol:.51,u:"Nutzer",w:M("E(6) ≈ 7629,39")+"."},{l:"Prognose Q:",r:12800,tol:.51,u:"Nutzer",w:M("2000 + 300 * 36 = 12800")+"."}],
     tips:["Ein halbes Jahr: "+M("t = 6")+".","Bei "+M("Q")+" zuerst quadrieren, dann mal 300."],
     sol:{viz:appViz({x:8,y:16000}),merk:"Einheit prüfen: "+M("t")+" zählt in Monaten.",steps:[{t:"Prognose E.",m:M("E(6) = 2000 * 1,25^6 ≈ 7629"),a:function(V){ V.Pt(6,7629.4,"E(6)","--dx",0,{anchor:"start",dx:10}); }},{t:"Prognose Q.",m:M("Q(6) = 12800"),a:function(V){ V.Pt(6,12800,"Q(6)","--dy",0,{anchor:"start",dx:10}); }}]} }; }},
-  {title:"Mittlere Änderungsrate",marks:["E","Q"],mk:function(){ return {
+  {title:"Mittlere Änderungsrate",need:["a.mar"],marks:["E","Q"],mk:function(){ return {
     fmt:"input",calc:true,help:helpAend(),q:"Berechne für beide Prognosen die mittlere Änderungsrate im ersten halben Jahr, also in "+M("[0; 6]")+". Runde auf zwei Nachkommastellen.",
     fields:[{l:"Prognose E:",r:938.23,tol:.011,u:"Nutzer pro Monat"},{l:"Prognose Q:",r:1800,tol:.011,u:"Nutzer pro Monat"}],
     tips:[M("{f(6) - f(0)/6}")+".","Beide starten bei 2000."],
     sol:{viz:appViz({x:8,y:16000}),merk:"Die mittlere Änderungsrate ist die Steigung der Sekante.",steps:[{t:"E.",m:M("{7629,39 - 2000/6} ≈ 938,23"),a:function(V){ V.Sg(0,2000,6,7629.4,"--dx",0,{w:3}); }},{t:"Q.",m:M("{12800 - 2000/6} = 1800"),a:function(V){ V.Sg(0,2000,6,12800,"--dy",0,{w:3}); }},"Im ersten halben Jahr wächst Prognose Q im Schnitt fast doppelt so schnell."]} }; }},
-  {title:"Relative Änderung im zehnten Monat",marks:["E","Q"],note:"Relativ in "+M("[9; 10]")+": E 25 %, Q etwa 21,67 %",mk:function(){ return {
+  {title:"Relative Änderung im zehnten Monat",need:["a.grund","e.eig"],marks:["E","Q"],note:"Relativ in "+M("[9; 10]")+": E 25 %, Q etwa 21,67 %",mk:function(){ return {
     fmt:"input",calc:true,q:"Berechne für beide Prognosen die relative Änderung im Intervall "+M("[9; 10]")+" in Prozent (zwei Nachkommastellen).",
     fields:[{l:"Prognose E:",r:25,tol:.011,u:"%",w:"Bei einer Exponentialfunktion immer "+M("a - 1")+"."},{l:"Prognose Q:",r:21.67,tol:.011,u:"%",w:M("{32000 - 26300/26300} ≈ 0,2167")+"."}],
     tips:["Relative Änderung: "+M("{f(10) - f(9)/f(9)}")+".",M("Q(9) = 26300")+", "+M("Q(10) = 32000")+"."],
@@ -9781,7 +9781,7 @@ KNOTEN.push({id:"n8",title:"Zwei Prognosen für eine App",sub:"exponentiell gege
     var g2=shGap(["bei "+M("E")+" in jedem Monat 25 % dazukommen, bei "+M("Q")+" die relative Zunahme immer kleiner wird","der Koeffizient 300 größer ist als die Basis 1,25","eine quadratische Funktion höchstens zwei Schnittpunkte mit einer anderen Funktion hat"],0);
     g2.w="Gleicher Prozentsatz gegen schrumpfenden Prozentsatz.";
     return {fmt:"luecke",q:"Ergänze den Satz so, dass eine richtige Aussage entsteht.",satz:"Für sehr große "+M("t")+" gilt ___, weil ___.",gaps:[g1,g2],
-    tips:["Vergleiche die relativen Änderungen aus Teilaufgabe d).","Rechne "+M("E(40)")+" und "+M("Q(40)")+" aus."],
+    tips:["Vergleiche, um wie viel Prozent beide in einem Monat wachsen.","Rechne "+M("E(40)")+" und "+M("Q(40)")+" aus."],
     sol:{merk:"Jede wachsende Exponentialfunktion überholt auf Dauer jede Polynomfunktion.",steps:[{t:"Beispiel.",m:M("E(40) ≈ 15,0")+" Mio., "+M("Q(40) = 482000")},"Die relative Änderung von "+M("Q")+" sinkt gegen 0, die von "+M("E")+" bleibt 25 %."]} }; }},
   {title:"Welche Prognose für drei Jahre?",marks:["E","Q"],mk:function(){ return {
     fmt:"offen",q:"Berechne beide Prognosen für drei Jahre nach dem Start und beurteile, ob die Modelle so lange brauchbar sind.",
@@ -11247,9 +11247,9 @@ KNOTEN.push({id:"n28",title:"Die Lichterkette über dem Hauptplatz",sub:"Vektor,
   {title:"Wie steil hängt sie?",marks:["ab"],mk:function(){ var s=mkVwinkel(LK_V,[LK_V[0],LK_V[1],0]);
     s.q="Der Schatten der ersten Kette am Boden hat zur Mittagszeit die Richtung "+vc([LK_V[0],LK_V[1],0])+". Berechne den Winkel zwischen der Kette "+M("AB")+" = "+vc(LK_V)+" und ihrem Schatten in Grad (zwei Nachkommastellen)."; return s; }},
   {title:"Der Scheinwerfer",marks:["ab"],note:"Lichtfleck am Boden: "+PT("S",[36,14,0]),mk:function(){ return mkRspur(LK_A,LK_V,"Im Fenster "+M("A")+" steht ein Scheinwerfer, der genau entlang der ersten Kette leuchtet: "+M("g: X")+" = "+vc(LK_A)+" + "+M("t *")+" "+vc(LK_V)+"."); }},
-  {title:"Die Drohne vom Stadtfernsehen",marks:["ab"],mk:function(){ var s=mkRlage({P:LK_A,v:LK_V,Q:LK_DP,w:LK_DV,c:"ws"});
+  {title:"Die Drohne vom Stadtfernsehen",need:["r.lage"],marks:["ab"],mk:function(){ var s=mkRlage({P:LK_A,v:LK_V,Q:LK_DP,w:LK_DV,c:"ws"});
     s.q="Eine Kameradrohne fliegt auf "+M("h: X")+" = "+vc(LK_DP)+" + "+M("s *")+" "+vc(LK_DV)+" quer über den Platz. Die Kette liegt auf "+M("g: X")+" = "+vc(LK_A)+" + "+M("t *")+" "+vc(LK_V)+". Kreuze die zutreffende Aussage an."; return s; }},
-  {title:"Wie knapp?",marks:["ab"],note:"die Drohne fliegt 0,5 m über dem Stern",mk:function(){ return {
+  {title:"Wie knapp?",need:["r.lage"],marks:["ab"],note:"die Drohne fliegt 0,5 m über dem Stern",mk:function(){ return {
     fmt:"input",q:"Die Drohne überfliegt die Kette genau über dem Stern "+PT("M",[6,4,7.5])+". Gib den Punkt der Drohnenbahn mit "+M("x = 6")+" und "+M("y = 4")+" an und berechne, wie hoch über dem Stern sie fliegt.",
     fields:[{l:"Höhe der Drohne:",r:8,u:"m"},{l:"Abstand zum Stern:",r:.5,tol:.011,u:"m",w:"8 − 7,5."}],
     tips:["Auf "+M("h")+" ändert sich nur die y-Koordinate.","Vergleiche die z-Koordinaten."],
@@ -11311,11 +11311,15 @@ function pMin(sec){ sec=Math.max(0,Math.round(sec)); var m=Math.floor(sec/60), s
 function pLines(S){ var a=[]; S.top.forEach(function(id){ var c=TOP[id].ch; if(a.indexOf(c)<0) a.push(c); }); return a.sort(); }
 function pKind(S,k){ return S.top.indexOf(KTOP[k])>=0; }
 /* Aufgabenarten einer Linie: je Unterkapitel die eigenen Prüfungsaufgaben, sonst die Generatoren des Liniennetzes */
-function pPool(S,ch){ var out=[];
-  TOPICS.forEach(function(o){ if(o.ch!==ch||S.top.indexOf(o.id)<0) return;
-    var pa=Object.keys(PA).filter(function(k){ return PA[k].top===o.id; });
-    out=out.concat(pa.length?pa:o.k.filter(function(k){ return GEN[k]; })); });
-  return out; }
+/* n: Plätze für das Unterkapitel. Reichen die eigenen Prüfungsaufgaben dafür nicht, kommen die Aufgabenarten des Netzes dazu. */
+function pPool(S,id,n){ var on=function(x){ return S.top.indexOf(x)>=0; };
+  var pa=Object.keys(PA).filter(function(k){ return PA[k].top===id&&teilOn(PA[k],on); });
+  return pa.length>=(n||1)?pa:pa.concat(TOP[id].k.filter(function(k){ return GEN[k]; })); }
+/* Jedes gewählte Unterkapitel bekommt einen Platz, soweit 16 reichen; was übrig bleibt, verteilt sich gleichmäßig auf die Linien */
+function pPlaetze(S){ var n={}, l={}, a=[];
+  S.top.forEach(function(id){ n[id]=0; l[TOP[id].ch]=0; });
+  while(a.length<P_N1){ var id=shuffle(S.top).sort(function(x,y){ return n[x]-n[y]||l[TOP[x].ch]-l[TOP[y].ch]; })[0]; n[id]++; l[TOP[id].ch]++; a.push(id); }
+  return {a:shuffle(a),n:n}; }
 function pReg(k){ return PA[k]||GEN[k]; }
 function pMake(k){ return PA[k]?PA[k].make():trainMake(k); }
 /* Knoten: eigene Prüfungsknoten; Knoten des Liniennetzes nur für Linien ohne eigene oder wenn zur Auswahl kein eigener passt */
@@ -11324,7 +11328,7 @@ function pKnoten(S){
   PKN.forEach(function(K){ K.lines.forEach(function(l){ own[l]=1; }); });
   var P=PKN.filter(function(K){ return on(K.core); });
   return P.concat(KNOTEN.filter(function(K){ var c=KCORE[K.id]; return on(c)&&(!P.length||c.some(function(id){ return !own[TOP[id].ch]; })); })); }
-function pInst(K){ if(!K.make) return K; var I=K.make(); return {id:K.id,title:K.title,sub:K.sub,lines:K.lines,angabe:I.angabe,parts:I.parts}; }
+function pInst(K,S){ if(!K.make) return {id:K.id,title:K.title,sub:K.sub,lines:K.lines,angabe:K.angabe,parts:K.parts.filter(function(t){ return teilOn(t,function(x){ return S.top.indexOf(x)>=0; }); })}; var I=K.make(); return {id:K.id,title:K.title,sub:K.sub,lines:K.lines,angabe:I.angabe,parts:I.parts}; }
 function pMax(S){ return P_N1*P_W1+Math.min(2,pKnoten(S).length)*P_W2; }
 function pNote(S,pts){ var m=pMax(S);
   for(var i=0;i<4;i++) if(pts>=m*S.cut[i]/100-1e-9) return i;
@@ -11340,13 +11344,11 @@ function pSpec(cands,want){
   return null;
 }
 function pBuild(S){
-  var order=shuffle(S.lines), slots=[], i, used={}, W={L:.25,M:.4,X:.35};
-  for(i=0;i<P_N1;i++) slots.push(order[i%order.length]);
-  slots=shuffle(slots);
+  var pl=pPlaetze(S), used={}, W={L:.25,M:.4,X:.35};
   /* die drei Kernformate kommen sicher vor, je dreimal */
   var wants=shuffle(["1aus5","1aus5","1aus5","2aus5","2aus5","2aus5","2zu4","2zu4","2zu4"]);
-  var t1=slots.map(function(ch){
-    var kinds=pPool(S,ch);
+  var t1=pl.a.map(function(id){
+    var ch=TOP[id].ch, kinds=pPool(S,id,pl.n[id]);
     var free=kinds.filter(function(k){ return !used[k]; });
     if(!free.length){ kinds.forEach(function(k){ delete used[k]; }); free=kinds; }
     var r=Math.random(), lv=r<W.L?"L":r<W.L+W.M?"M":"X";
@@ -11356,10 +11358,10 @@ function pBuild(S){
     if(!o) o=pSpec(cand)||pSpec(free)||pSpec(kinds)||pSpec(Object.keys(GEN));
     used[o.k]=1;
     var R=pReg(o.k);
-    return {teil:1,ch:ch,kind:PA[o.k]?R.hk:o.k,lv:R.lv,sp:o.sp,title:R.name,w:P_W1};
+    return {teil:1,ch:ch,top:id,kind:PA[o.k]?R.hk:o.k,lv:R.lv,sp:o.sp,title:R.name,w:P_W1};
   });
   t1=shuffle(t1);
-  var kn=sample(pKnoten(S),2).map(pInst);
+  var kn=sample(pKnoten(S),2).map(function(K){ return pInst(K,S); });
   var t2=kn.map(function(K){ return K.parts.map(function(p,i){
     return {teil:2,K:K,part:i,kind:null,lv:"X",sp:p.mk(),title:PL[i]+") "+p.title,w:P_W2/K.parts.length,note:p.note}; }); });
   return {t1:t1,t2:t2};
@@ -11836,6 +11838,7 @@ PAdd("pa.e.aend","e.eig","M","Mittlere und relative Änderung",function(){
       {t:"Relative Änderung.",m:M(fk(a)+"^"+d+" - 1 ≈ "+fk(r4(Math.pow(a,d)-1)))+", also "+paPct(rel)+" %."},
       "Denkfalle: Die relative Änderung ist nicht "+d+" · "+paPct((a-1)*100)+" %. Faktoren werden multipliziert, Prozentsätze nicht addiert."]}};
 });
+PA["pa.e.aend"].need=["a.mar"];
 
 /* ---------- Eigenschaft und Term (2 zu 4) ---------- */
 PAdd("pa.e.eqzu","e.eig","M","Eigenschaft und Funktion",function(){
@@ -13678,18 +13681,22 @@ F31.forEach(function(f,i){ var T=f.mk(f.z[0]); PKN.push({id:"pk31"+"abc"[i],titl
 var CH_ALL=CH.slice(), KN_ALL=KNOTEN.slice(), BY_ALL={};
 CH_ALL.forEach(function(c){ BY_ALL[c.n]={L:BY[c.n].L.slice(),M:BY[c.n].M.slice(),X:BY[c.n].X.slice()}; });
 function chOf(n){ return CH_ALL.filter(function(c){ return c.n===n; })[0]; }
+function teilOn(t,on){ return !t.need||t.need.some(on); }
+function pix(T,i){ var x=T.parts[i].ix; return PL[x==null?i:x]; }
 function applyStoff(){
   CH.length=0;
   CH_ALL.forEach(function(c){ var n=0;
     LVS.forEach(function(lv){ var a=BY_ALL[c.n][lv].filter(function(t){ return kindOn(t.kind); }); a.forEach(function(t,i){ t.idx=i; }); BY[c.n][lv]=a; n+=a.length; });
     if(n) CH.push(c); });
-  KNOTEN.length=0; KN_ALL.forEach(function(K){ if(knOn(K)) KNOTEN.push(K); });
+  KNOTEN.length=0; KN_ALL.forEach(function(K){ if(!knOn(K)) return;
+    /* ix: Platz in der vollen Aufgabe, damit Gelöstes beim Wechsel des Stoffs bei seiner Teilaufgabe bleibt */
+    K.parts.forEach(function(t,i){ if(t.ix==null) t.ix=i; }); K.alle=K.alle||K.parts; K.parts=K.alle.filter(function(t){ return teilOn(t,topOn); }); KNOTEN.push(K); });
 }
 applyStoff();
 function isDone(t){ return !!ST.done[t.id]; }
 function cnt(ch,lv){ var a=lv?BY[ch][lv]:BY[ch].L.concat(BY[ch].M,BY[ch].X); return {n:a.length,d:a.filter(isDone).length}; }
 function kmOf(ch){ var s=0,m=0; LVS.forEach(function(lv){ BY[ch][lv].forEach(function(t){ m+=KM[lv]; if(isDone(t)) s+=KM[lv]; }); }); return {s:s,m:m}; }
-function knCnt(T){ var d=0; T.parts.forEach(function(p,i){ if(ST.done[T.id+PL[i]]) d++; }); return {n:T.parts.length,d:d}; }
+function knCnt(T){ var d=0; T.parts.forEach(function(p,i){ if(ST.done[T.id+pix(T,i)]) d++; }); return {n:T.parts.length,d:d}; }
 function kmAll(){ var s=0,m=0; CH.forEach(function(c){ var x=kmOf(c.n); s+=x.s; m+=x.m; });
   KNOTEN.forEach(function(T){ var c=knCnt(T); s+=c.d*PART_KM; m+=c.n*PART_KM; }); return {s:s,m:m,t:ST.xp||0}; }
 function resume(ch){ for(var i=0;i<3;i++){ var a=BY[ch][LVS[i]]; for(var j=0;j<a.length;j++) if(!isDone(a[j])) return {lv:LVS[i],idx:j}; } return {lv:"L",idx:0}; }
@@ -13943,7 +13950,7 @@ function home(){
   KNOTEN.forEach(function(T,i){ var c=knCnt(T);
     tg.append(h("a",{class:"tour",href:"#"+T.id},h("span",{class:"n"},"Knoten "+(i+1)),h("b",{},T.title),h("span",{class:"sub"},T.sub),
       h("span",{class:"klines"},T.lines.map(function(n){ return badge(n,"sm"); })),
-      h("span",{class:"tdots","aria-hidden":"true"},T.parts.map(function(p,k){ return h("i",{class:ST.done[T.id+PL[k]]?"on":""},PL[k]); })),
+      h("span",{class:"tdots","aria-hidden":"true"},T.parts.map(function(p,k){ return h("i",{class:ST.done[T.id+pix(T,k)]?"on":""},PL[k]); })),
       h("span",{class:"c"},c.d+" von "+c.n+" Teilaufgaben gelöst"))); });
   if(KNOTEN.length) view.append(h("h2",{class:"t2h"},"Teil 2 · Knoten"),
     h("p",{class:"t2l"},"An den Knoten treffen mehrere Linien zusammen. Jeder Knoten ist eine lange Aufgabe mit mehreren Teilaufgaben. Sie öffnen sich der Reihe nach, und Zwischenergebnisse werden später wieder gebraucht."),tg);
@@ -14034,7 +14041,7 @@ function knotView(ti){
   if(FS){ ST.fass=ST.fass||{}; fw=ST.fass[T.id]||(ST.fass[T.id]={v:0,z:[]}); var FI=FS.make(fw.v,fw.z[fw.v]||0); T={id:T.id,title:FI.title,sub:T.sub,lines:T.lines,angabe:FI.angabe,parts:FI.parts}; VT="."+fw.v+(fw.z[fw.v]||0); }
   var n=T.parts.length, hosts=[], cur=null;
   omCur({ch:T.lines[0],kind:"",top:(KCORE[T.id]||[])[0]||""});
-  function pid(i){ return T.id+VT+PL[i]; }
+  function pid(i){ return T.id+VT+pix(T,i); }
   function isOpen(i){ return i===0||!!ST.done[pid(i-1)]||!!ST.seen[pid(i-1)]||!!ST.tried[pid(i-1)]; }
   /* Knoten-Leiste: vor, zurück und alle Knoten nach Linien geordnet (bei 26 Knoten wäre eine Knopfreihe zu lang) */
   var seg=h("div",{class:"knnav"}), knList=h("nav",{class:"knlist",hidden:true,"aria-label":"Alle Knoten nach Linien"});
@@ -14091,7 +14098,7 @@ function knotView(ti){
       host.append(h("div",{class:"locked"},h("b",{},PL[i]+") "+p.title),h("span",{},"Öffnet sich, sobald "+PL[i-1]+") ausgewertet oder der Lösungsweg dazu angesehen ist."))); return; }
     host.setAttribute("data-open","1");
     var card=taskCard(p.mk(),{lv:"X",title:PL[i]+") "+p.title,count:"Teilaufgabe "+(i+1)+" von "+n+" · "+kmStr(PART_KM)+" km"+(ST.done[pid(i)]?" · gelöst":""),
-      onDone:function(ok){ if(!ok){ if(!ST.tried[pid(i)]){ ST.tried[pid(i)]=1; save(); after(i); } return 0; } var first=!ST.done[T.id+PL[i]]; ST.done[pid(i)]=1; ST.done[T.id+PL[i]]=1; save(); after(i); return first?PART_KM:0; },
+      onDone:function(ok){ if(!ok){ if(!ST.tried[pid(i)]){ ST.tried[pid(i)]=1; save(); after(i); } return 0; } var first=!ST.done[T.id+pix(T,i)]; ST.done[pid(i)]=1; ST.done[T.id+pix(T,i)]=1; save(); after(i); return first?PART_KM:0; },
       onSol:function(){ if(!ST.seen[pid(i)]){ ST.seen[pid(i)]=1; save(); after(i); } },
       onRetry:function(){ drawPart(i,false); },
       onNext:i+1<n?function(){ try{ hosts[i+1].scrollIntoView({behavior:"smooth",block:"start"}); }catch(x){} }:null,nextLabel:i+1<n?"Weiter zu "+PL[i+1]+")":""});
@@ -14193,7 +14200,7 @@ function openZoom(f){
 document.addEventListener("click",function(e){ var f=zoomable(e.target); if(f){ e.preventDefault(); openZoom(f); } });
 document.addEventListener("mouseover",function(e){ var f=zoomable(e.target); if(f&&!f.classList.contains("zable")){ f.classList.add("zable"); f.setAttribute("title","Antippen zum Vergrößern"); } });
 window.addEventListener("hashchange",route);
-window.OM={FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
+window.OM={pBuild:pBuild,pLoad:pLoad,FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
 route();
 })();
 
