@@ -6004,7 +6004,7 @@ G("fu.null",1,"L","Nullstelle oder nicht?",function(){
 });
 GV("fu.null","input",function(){
   var k,z,d,g=0; do{ k=pick([-3,-2,-1,-.5,.5,2,3]); z=nz(-6,6); d=-k*z; g++; }while(g<500&&!(Math.abs(d*2-Math.round(d*2))<1e-9&&Math.abs(d)<=9&&d!==0));
-  return {fmt:"input",q:"Gegeben ist die lineare Funktion "+M("f")+" mit "+M("f(x) = "+lin(k,d))+". Berechne die Nullstelle und gib an, wo der Graph die "+M("y")+"-Achse schneidet.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; return i?AB.satz(AB.nah(V[1],-d)?"Der Betrag stimmt. Welches Vorzeichen hat die Zahl ohne x?":AB.nah(V[1],z)?"Das ist die Nullstelle, sie liegt auf der x-Achse.":"Auf der y-Achse ist x = 0. Setz 0 für x ein."):AB.nullst(k,d,V[0]); },fmt:"input",q:"Gegeben ist die lineare Funktion "+M("f")+" mit "+M("f(x) = "+lin(k,d))+". Berechne die Nullstelle und gib an, wo der Graph die "+M("y")+"-Achse schneidet.",
     fields:[{l:"Nullstelle: "+M("x ="),r:z,w:M(lin(k,d)+" = 0")+" ergibt "+M("x = "+fk(z))+"."},{l:"Schnitt mit der "+M("y")+"-Achse: "+M("y ="),r:d,w:M("f(0) = "+fk(d))+"."}],
     tips:["Nullstelle: Funktionsterm gleich 0 setzen.","Die "+M("y")+"-Achse liegt bei "+M("x = 0")+". Berechne "+M("f(0)")+"."],
     sol:{steps:[{t:"Nullstelle.",m:M(lin(k,d)+" = 0")+" &nbsp; ⇔ &nbsp; "+M("x = "+fk(z))},{t:"Schnitt mit der "+M("y")+"-Achse.",m:M("f(0) = "+fk(d))},
@@ -6085,7 +6085,7 @@ GV("fu.umk","4zu6",function(){
 });
 GV("fu.umk","input",function(){
   var f=linPick(), q=linv(f[0],f[1]);
-  return {fmt:"input",q:"Gegeben ist "+M("f(x) = "+linTerm(f[0],f[1]))+". Gib einen Term der Umkehrfunktion "+M("f^(-1)")+" an.",
+  return {bild:function(V,roh){ var Q=AB.lies(roh[0]||"",["x"]), x, y, w; for(x=2;x>-2;x--){ y=f[0]*x+f[1]; w=Q?Q({x:y}):NaN; if(isFinite(w)&&!AB.nah(w,x,1e-6)) return AB.satz("Mach die Probe: f("+num(x)+") ist "+num(y)+". Die Umkehrfunktion muss aus "+num(y)+" wieder "+num(x)+" machen, "+AB.D("dein Term")+" ergibt "+AB.z(w)+"."); } return null; },fmt:"input",q:"Gegeben ist "+M("f(x) = "+linTerm(f[0],f[1]))+". Gib einen Term der Umkehrfunktion "+M("f^(-1)")+" an.",
     fields:[{l:M("f^(-1)(x) ="),kind:"term",r:"(x - ("+f[1]+"))/("+f[0]+")",vars:["x"],show:M(linTerm(q.k,q.d)),w:"Aus "+M("y = "+linTerm(f[0],f[1]))+" folgt "+M("x = "+linTerm(q.k,q.d).replace(/x/,"y"))+"."}],
     tips:["Schreib "+M("y = "+linTerm(f[0],f[1]))+" und löse nach "+M("x")+" auf.","Danach heißt die Variable wieder "+M("x")+"."],
     sol:{steps:[{t:"Auflösen.",m:M("y = "+linTerm(f[0],f[1]))+" &nbsp; ⇔ &nbsp; "+M("x = "+linTerm(q.k,q.d).replace(/x/,"y"))},{t:"Namen tauschen.",m:M("f^(-1)(x) = "+linTerm(q.k,q.d))}],merk:"Probe: "+M("f^(-1)(f(x)) = x")+"."}};
@@ -7423,7 +7423,7 @@ G("pf.param",4,"L","Parameter ablesen",function(){
       fig:gfig(440,400,[-4.5,4.5],[Math.floor(lo),Math.ceil(hi)],"x","f(x)",1,1,function(P){ P.fn(f,"--dx",3); xs.forEach(function(x){ P.pt(x,f(x),"--dx","",{r:4}); }); }),
       fields:[{l:M("a ="),r:a},{l:M("b ="),r:b}],tips:[M("b = f(0)")+".","Einen zweiten Punkt einsetzen."],sol:{merk:M("b = f(0)")+", dann "+M("a")+" aus einem zweiten Punkt.",steps:[{t:"",m:M("b = f(0) = "+fk(b))},{t:"",m:M("a = {f(x) - b/x^2}")+" mit einem markierten Punkt: "+M("a = "+fk(a))}]}}; }
   var a2=pick([1,2,-1,.5]), b2=ri(-2,3), g=function(x){ return a2*Math.sqrt(x)+b2; };
-  return {fmt:"input",q:"Die Abbildung zeigt den Graphen von "+M("f(x) = a * x^({1/2}) + b")+". Die markierten Punkte haben ganzzahlige oder halbzahlige Koordinaten. Gib "+M("a")+" und "+M("b")+" an.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.wurzelkurve(V[0],V[1],a2,b2); },fmt:"input",q:"Die Abbildung zeigt den Graphen von "+M("f(x) = a * x^({1/2}) + b")+". Die markierten Punkte haben ganzzahlige oder halbzahlige Koordinaten. Gib "+M("a")+" und "+M("b")+" an.",
     fig:gfig(460,320,[-1,9.5],[Math.min(-1,b2-1,g(9)-1),Math.max(5,g(9)+1)],"x","f(x)",1,1,function(P){ P.fn(g,"--dx",3,{from:0}); [0,1,4,9].forEach(function(x){ P.pt(x,g(x),"--dx","",{r:4.5}); }); }),
     fields:[{l:M("a ="),r:a2},{l:M("b ="),r:b2}],tips:[M("f(0) = b")+".","An der Stelle 1 gilt "+M("f(1) = a + b")+"."],sol:{merk:"Quadratzahlen als Stellen machen das Ablesen leicht.",steps:[{t:"",m:M("b = f(0) = "+fk(b2))},{t:"",m:M("a = f(1) - b = "+fk(a2))}]}};
 });
@@ -7693,7 +7693,7 @@ G("ex.proz",5,"L","Prozent und Basis",function(){
 });
 GV("ex.proz","input",function(){
   var p1=pick([1.5,2.5,3,4,6,8]), p2=pick([5,10,12,15,20,25]), a3=pick([.9,.95,.97,.85,.8]);
-  return {fmt:"input",q:"Gib die Basis "+M("a")+" von "+M("f(t) = c * a^t")+" an, bzw. den Prozentsatz.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; return i===2?AB.satz(AB.nah(V[2],100*a3,.01)?num(100*a3)+" % sind noch da. Gefragt ist, wie viel wegkommt.":AB.nah(V[2],1-a3,1e-6)?"Das ist der Anteil als Dezimalzahl. In Prozent wird er noch mit 100 multipliziert.":"Fang mit 100 an: Nach einem Schritt sind es 100 · "+num(a3)+". Um wie viel ist das weniger?"):AB.faktor(V[i],i?p2:p1,!i); },fmt:"input",q:"Gib die Basis "+M("a")+" von "+M("f(t) = c * a^t")+" an, bzw. den Prozentsatz.",
     fields:[{l:"Wachstum um "+num(p1)+" % pro Jahr: "+M("a ="),r:1+p1/100},{l:"Abnahme um "+num(p2)+" % pro Stunde: "+M("a ="),r:1-p2/100},{l:M("a = "+fk(a3))+": Abnahme um",r:r2((1-a3)*100),u:"% pro Schritt"}],
     tips:["Zunahme: 1 plus.","Abnahme: 1 minus."],sol:{merk:EX_MERK,steps:[{t:"",m:M("1 + "+fk(p1/100)+" = "+fk(1+p1/100))},{t:"",m:M("1 - "+fk(p2/100)+" = "+fk(1-p2/100))}]}};
 });
