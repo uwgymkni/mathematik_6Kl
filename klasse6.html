@@ -921,6 +921,9 @@ body.nar .galgw{border-right:0;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.pr-bar{flex-wrap:nowrap}.pr-time{font-size:calc(17px*var(--z))}.pr-pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.pr-pill{flex:none}}
 .pr-time{white-space:nowrap}
 @media (max-width:640px){.pr-bar{gap:8px}.pr-bar .sp{display:none}.pr-t{min-width:0;flex:1}.pr-t b{font-size:calc(15px*var(--z))}.pr-time{font-size:calc(16px*var(--z))}}
+
+/* om6h */
+.task{scroll-margin-top:calc(var(--stick) + 78px)}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -4289,7 +4292,7 @@ FMT.tf=function(sp){
 FMT.input=function(sp){
   var rows=[], last=null, done=false;
   var box=h("div",{style:"display:grid;gap:9px"});
-  var anyTerm=sp.fields.some(function(f){ return f.kind==="term"; });
+  var anyTerm=sp.fields.some(function(f){ return f.kind==="term"; }), hochz=anyTerm||sp.fields.some(function(f){ return /\^/.test(String(f.ex||"")); });
   function activate(inp){ last=inp; rows.forEach(function(o){ o.el.classList.toggle("act",o.inp===inp&&!done); }); }
   sp.fields.forEach(function(f){
     var id="in"+(++UID);
@@ -4325,8 +4328,8 @@ FMT.input=function(sp){
   if(TOUCH){
     var vars=[]; sp.fields.forEach(function(f){ if(f.kind!=="term") return; var v=f.vars; if(!v){ try{ v=TE.parse(f.r).vars; }catch(x){ v=[]; } }
       v.forEach(function(c){ if(vars.indexOf(c)<0) vars.push(c); }); });
-    var K=anyTerm?[["7","8","9","(",")"],["4","5","6","+","−"],["1","2","3","·","/"],["0",",","²","^","del"]]:[["7","8","9","del"],["4","5","6","−"],["1","2","3","/"],["0",",","next"]];
-    pad=h("div",{class:"pad"+(anyTerm?" t5":""),"aria-label":"Tastatur"});
+    var K=hochz?[["7","8","9","(",")"],["4","5","6","+","−"],["1","2","3","·","/"],["0",",","²","^","del"]]:[["7","8","9","del"],["4","5","6","−"],["1","2","3","/"],["0",",","next"]];
+    pad=h("div",{class:"pad"+(hochz?" t5":""),"aria-label":"Tastatur"});
     K.forEach(function(r){ r.forEach(function(k){
       if(k==="del") pad.append(key("⌫",function(){ ins("del"); },"fn","Zeichen löschen"));
       else if(k==="next"){ pad.append(rows.length>1?key("nächstes Feld",nextField,"fn w2"):h("span",{class:"w2"})); }
@@ -4559,9 +4562,9 @@ FMT.zline=function(sp){
     check:function(){
       done=true; svg.style.cursor="default";
       var ok=Math.abs(val-sp.target)<=(sp.tol||0.08);
-      if(!ok){ S("line",{x1:X(sp.target),y1:92,x2:X(sp.target),y2:140,stroke:"var(--rise)","stroke-width":"2.5"},g1);
+      if(!ok){ S("line",{x1:X(sp.target),y1:56,x2:X(sp.target),y2:92,stroke:"var(--rise)","stroke-width":"2.5"},g1);
         S("circle",{cx:X(sp.target),cy:92,r:"7",fill:"var(--rise)",stroke:"var(--panel)","stroke-width":"2"},g1);
-        S("text",{x:X(sp.target),y:147,"text-anchor":X(sp.target)>W-120?"end":X(sp.target)<120?"start":"middle","font-size":"14","font-weight":"700",fill:"var(--rise)"},g1).textContent=sp.targetLabel||"hier liegt die Zahl"; }
+        S("text",{x:X(sp.target),y:Math.abs(val-sp.target)/(sp.max-sp.min)<.12?26:48,"text-anchor":X(sp.target)>W-120?"end":X(sp.target)<120?"start":"middle","font-size":"14","font-weight":"700",fill:"var(--rise)"},g1).textContent=sp.targetLabel||"hier liegt die Zahl"; }
       return {ok:ok,msg:ok?"":"Dein Marker steht bei etwa "+M(num(Math.round(val*100)/100).replace("−","-"))+U0+"."}; },
     solve:function(){ val=sp.target; draw(); }
   };
@@ -4944,11 +4947,11 @@ function zvMsg(sp,old,R,res){
 /* Gemischte Runden: Nur wo die Angabe offenlässt, worum es geht, wählt man das Thema selbst. Freiwillig, zählt nicht, kostet nichts.
    THEMA[Aufgabenart] = [richtig, zwei andere Themen, woran man es erkennt] */
 var THEMA={
-  "am.kontext":["Mittlere Änderungsrate","Absolute Änderung","Relative Änderung","Ein Unterschied der Werte wird durch die gefahrenen Kilometer dividiert."],
+  "am.kontext":["Mittlere Änderungsrate","Absolute Änderung","Relative Änderung","Ein Unterschied der Werte wird durch die Länge des Zeitraums oder der Strecke dividiert."],
   "po.mwf":["Mittlerer Wachstumsfaktor","Mittlere Änderungsrate","Arithmetisches Mittel der Prozentsätze","Jedes Jahr wird mit einem Faktor multipliziert, nicht addiert."],
-  "ex.offen":["Exponentielles Wachstum","Lineares Wachstum","Halbwertszeit","Die Prozente werden jedes Jahr vom neuen Wert genommen."],
+  "ex.offen":["Exponentielles Wachstum","Lineares Wachstum","Halbwertszeit","Die Prozente werden bei jedem Schritt vom neuen Wert genommen."],
   "ex.wann":["Exponentialgleichung","Werte einsetzen","Halbwertszeit","Der Funktionswert ist bekannt, gesucht ist die Zeit in der Hochzahl."],
-  "ex.zeit":["Faktor für eine andere Zeiteinheit","Lineares Wachstum","Halbwertszeit","Zwölf Monate hintereinander ergeben zusammen den Faktor für ein Jahr."],
+  "ex.zeit":["Faktor für eine andere Zeiteinheit","Lineares Wachstum","Halbwertszeit","Die kleinen Zeitschritte hintereinander ergeben zusammen den Faktor für den großen."],
   "v2.begr":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Seiten normal aufeinander stehen?"],
   "v2.ortho":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Vektoren normal aufeinander stehen?"],
   "r.skal":["Skalarprodukt","Länge eines Vektors","Parallele Vektoren","Womit prüft man, ob zwei Vektoren normal aufeinander stehen?"],
@@ -4969,8 +4972,8 @@ var THEMA={
   "gl.turm":["Tangens","Sinus","Satz des Pythagoras","Der waagrechte Weg liegt am Winkel, die Höhe liegt ihm gegenüber."],
   "gl.zwei":["Tangens in zwei Dreiecken","Satz des Pythagoras","Sinus am Einheitskreis","Zwei Standpunkte, zwei Winkel, eine gemeinsame Höhe."]
 };
-function themaWahl(kind){
-  var T=THEMA[kind], fr=h("span",{class:"thw-f"},"Worum geht es?"), li=h("div",{class:"thw-l"}), hin=h("p",{class:"thw-h",role:"status",hidden:true}), el=h("div",{class:"thw",role:"group","aria-label":"Worum geht es?"},fr,li,hin), zu=false;
+function themaWahl(kind,sp){
+  var T=sp&&sp.thema||THEMA[kind], fr=h("span",{class:"thw-f"},"Worum geht es?"), li=h("div",{class:"thw-l"}), hin=h("p",{class:"thw-h",role:"status",hidden:true}), el=h("div",{class:"thw",role:"group","aria-label":"Worum geht es?"},fr,li,hin), zu=false;
   function auf(){ if(zu) return; zu=true; fr.textContent="Thema:"; hin.hidden=true; clr(li); li.append(h("b",{class:"thw-r"},T[0])); }
   shuffle(T.slice(0,3)).forEach(function(t){ var b=h("button",{type:"button",class:"thw-b"},t);
     b.addEventListener("click",function(){ if(t===T[0]) return auf(); b.disabled=true; b.classList.add("weg"); hin.hidden=false; hin.textContent=T[3]; }); li.append(b); });
@@ -5529,7 +5532,7 @@ function taskCard(sp,cx){
   var left=h("div",{class:"tleft"},stem), right=h("div",{class:"tright"});
   var wide=!cx.heft&&(!!sp.fig||TOUCH&&sp.fmt==="input"), FG=null;   /* Bild oder eigene Tastatur: Angabe links, Antwort rechts */
   var tbody=h("div",{class:"tbody"+(wide?" two":"")},left,right);
-  var spaet=cx.spaeter&&THEMA[cx.kind]&&!cx.heft?themaWahl(cx.kind):null, kopf=h("h2",{html:cx.title,hidden:cx.heft?true:null});
+  var spaet=cx.spaeter&&THEMA[cx.kind]&&!cx.heft?themaWahl(cx.kind,sp):null, kopf=h("h2",{html:cx.title,hidden:cx.heft?true:null});
   card.append(meta,spaet?spaet.el:kopf,tbody);
   if(sp.fig){ var f=sp.fig(); FG=f.P||(f.fn&&f.dyn?f:null); left.append(f.classList&&f.classList.contains("fig")?f:h("div",{class:"fig"+(sp.figWide?"":" narrow")+((f.svg||f).getAttribute("viewBox")==="0 0 250 210"?" small":"")},f.svg||f)); }
   /* Werkzeug zum Ausprobieren: wird erst gebaut, wenn es jemand öffnet */
@@ -5577,7 +5580,9 @@ function taskCard(sp,cx){
   /* Falsches Kreuz bei „Graph und Term“: Der Graph der eigenen Wahl kommt rosa dazu */
   function eigen(R){ if(!FG||sp.fmt!=="mc"||sp.pick!==1) return ""; var b=[].slice.call(R.el.querySelectorAll(".qitem")), i=b.findIndex(function(x){ return x.classList.contains("no"); }), f=i>=0&&sp.items[i].f; FG.on(FG.dyn).clear(); if(!f) return "";
     FG.dyn.style.setProperty("--eig",document.documentElement.getAttribute("data-theme")==="dark"||!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches?"#FF86B4":"#C22A74"); FG.fn(f,"--eig",3.2); return " Rosa siehst du den Graphen, der zu deiner Antwort gehört."; }
+  var zvT=0;
   function evaluate(force){
+    if(!force&&zvB&&performance.now()-zvT<700) return;
     if(R.twoStep&&phase===0){ R.reveal(); phase=1; evB.textContent="Selbstkontrolle abschließen"; return; }
     var rd=R.ready();
     if(rd!==true&&!force){ fb.hidden=false; fb.className="fb"; fb.innerHTML=rd; return; }
@@ -5585,10 +5590,10 @@ function taskCard(sp,cx){
     var zv=!EX&&!force&&!tries&&zvOK(sp)?zvSnap(R):null, dt=zv&&R.rows?zvLaenge(R)||zvDeut(R):"";
     if(zvB&&R.rows) R.rows.forEach(function(o){ if(o.el) o.el.classList.remove("ok","no"); });
     var res; try{ res=R.check(); }catch(err){ if(!force) throw err; res={ok:false,frac:0,msg:""}; }
-    if(zv&&!res.ok){ tries=1; var R0=R, eg=eigen(R0); R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R,res); R0.el.replaceWith(R.el); card.api.R=R;
+    if(zv&&!res.ok){ tries=1; zvT=performance.now(); var R0=R, eg=eigen(R0); R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R,res); R0.el.replaceWith(R.el); card.api.R=R;
       var mb=zeigBild(zv.v); if(mb&&!/Koordinaten addiert/.test(dt)) dt=dtKurz(dt); if(!dt&&!tipN&&tips.length&&!mb) tipB.click();
       fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&(zm.indexOf("Eingaben")<0&&!/Koordinaten addiert/.test(dt)||/^(Eine der beiden|Nur eine Zahl)/.test(dt))?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+(eg?eg.slice(1)+" ":"")+"Du hast noch einen Versuch.";
-      evB.textContent="Noch einmal auswerten"; zvB=btn("Lösung zeigen",function(){ evaluate(true); },"ghost"); evB.before(zvB); tidy(card); return; }
+      evB.textContent="Noch einmal auswerten"; zvB=btn("Lösung zeigen",function(){ if(performance.now()-zvT>700) evaluate(true); },"ghost"); evB.before(zvB); tidy(card); return; }
     if(zvB) zvB.remove();
     conclude(res);
   }
@@ -5683,6 +5688,8 @@ function distinct(a){ var s={}; return a.every(function(x){ if(s[x]) return fals
 function shGap(opts,r){ var idx=shuffle(opts.map(function(x,i){ return i; })); return {o:idx.map(function(i){ return opts[i]; }),r:idx.indexOf(r)}; }
 function fk(v){ return num(Math.round(v*1e6)/1e6).replace("−","-"); }
 function r2(v){ return Math.round(v*100)/100; }
+function kl(v){ return v<0?"("+num(v)+")":num(v); }
+function kf(v){ return v<0?"("+fk(v)+")":fk(v); }
 function r4(v){ return Math.round(v*1e4)/1e4; }
 
 /* ---- Bilder ---- */
@@ -5785,6 +5792,7 @@ function stfLoad(){
   if(q){
     var pr=PRESETS.filter(function(p){ return p.id===q; })[0];
     STF=pr?stfFrom(pr.on,pr.id):stfFrom(q.split(/[,~]/),"");
+    if(!Object.keys(STF.on).length){ pr=PRESETS.filter(function(p){ return p.id==="jahr"; })[0]; STF=stfFrom(pr.on,pr.id); }
     stfSave();
     try{ history.replaceState(null,"",location.pathname+location.hash); }catch(e){}
     return;
@@ -6207,7 +6215,7 @@ G("fu.verk",1,"M","Verketten",function(){
       {t:"In umgekehrter Reihenfolge.",m:M("g(f("+fk(n)+")) = "+fk(g(f(n))))},{t:"Allgemein.",m:M("f(g(x)) = "+polyStr([a,0,a*c+b]))}],merk:"In "+M("f(g(x))")+" arbeitet "+M("g")+" zuerst."}};
 });
 GV("fu.verk","2aus5",function(){
-  var a=pick([2,3,-2]), b=nz(-3,3), n=ri(1,3);
+  var a, b, n, v; do{ a=pick([2,3,-2]); b=nz(-3,3); n=ri(1,3); v=a*n+b; }while(v===0||v===1||a*n*n+b===v*v);
   var f=function(x){ return a*x+b; }, g=function(x){ return x*x; };
   var fs=lin(a,b);
   var pool=[{s:M("f(g(x)) = "+polyStr([a,0,b])),r:1,w:"Zuerst quadrieren, dann "+M("f")+"."},{s:M("g(f(x)) = "+polyStr([a,0,b])),r:0,w:M("g(f(x)) = ("+fs+")^2")+"."},
@@ -6488,7 +6496,7 @@ T("a6",2,"L","am.abs","Einwohnerzahl einer Gemeinde",SRC_K,function(){ return {
 
 var ARTPOOL=[["Der Preis stieg um 3 €.","abs"],["Der Preis stieg um 12 %.","rel"],["Pro Jahr stieg der Preis im Mittel um 0,50 €.","mar"],["Die Einwohnerzahl sank um 4 %.","rel"],
   ["Die Temperatur sank um 6 °C.","abs"],["Es wurde im Mittel um 2 °C pro Stunde wärmer.","mar"],["Das Gehalt stieg um ein Zehntel.","rel"],["Der Wasserstand fiel in 5 Stunden um insgesamt 40 cm.","abs"],
-  ["Die Zahl der Abos verdoppelte sich.","rel"],["Der Tank verlor im Schnitt 7 Liter pro 100 km.","mar"],["Heuer kamen 230 Besucher mehr als im Vorjahr.","abs"],["Die Kosten stiegen von 2019 bis 2023 um durchschnittlich 1 200 € pro Jahr.","mar"]];
+  ["Die Zahl der Abos verdoppelte sich.","rel"],["Der Tank verlor im Schnitt 7 Liter pro 100 km.","mar"],["Heuer kamen 230 Besucher mehr als im Vorjahr.","abs"],["Die Kosten stiegen von 2019 bis 2023 um durchschnittlich 1 200 € pro Jahr.","mar"]];
 var ARTB=[{k:"abs",t:"absolute Änderung"},{k:"rel",t:"relative Änderung"},{k:"mar",t:"mittlere Änderungsrate"}];
 var ARTW={abs:"Eine Differenz in der Einheit der Größe.",rel:"Ein Anteil am Ausgangswert, in Prozent oder als Bruchteil.",mar:"Eine Änderung pro Einheit, etwa pro Jahr oder pro Stunde."};
 T("a7",2,"L","am.art","Welches Änderungsmaß?",SRC_O,function(){ return {
@@ -6685,17 +6693,17 @@ G("am.deut",2,"M","Welcher Term misst was?",function(){
   var c=pick(DEUTN), F=c.f, a=c.a, b=c.b, d=b-a, A=F+"("+a+")", B=F+"("+b+")";
   return zuOf([{s:"absolute Änderung von "+a+" bis "+b,key:"abs"},{s:"relative Änderung von "+a+" bis "+b,key:"rel"},{s:"mittlere Änderungsrate von "+a+" bis "+b,key:"mar"},{s:"Änderungsfaktor von "+a+" bis "+b,key:"fak"}],
     [{key:"abs",s:M(B+" - "+A)},{key:"rel",s:M("{"+B+" - "+A+"/"+A+"}")},{key:"mar",s:M("{"+B+" - "+A+"/"+d+"}")},{key:"fak",s:M("{"+B+"/"+A+"}")},{key:"x1",s:M("{"+B+" - "+A+"/"+B+"}")},{key:"x2",s:M("{"+A+" - "+B+"/"+d+"}")}],
-    {serifOpts:true,q:M(F+"("+c.x+")")+" ist die "+c.w+". Ordne jeder Größe den passenden Term zu.",tips:["Relativ: bezogen auf den Wert am Anfang.","Die mittlere Änderungsrate teilt durch die Länge des Zeitraums, hier "+d+" "+c.ux+"."],
+    {serifOpts:true,q:M(F+"("+c.x+")")+" ist "+(/^Preis/.test(c.w)?"der ":"die ")+c.w+". Ordne jeder Größe den passenden Term zu.",tips:["Relativ: bezogen auf den Wert am Anfang.","Die mittlere Änderungsrate teilt durch die Länge des Zeitraums, hier "+d+" "+c.ux+"."],
      sol:{merk:AM_MERK,steps:["Absolut: Differenz, neuer minus alter Wert.","Relativ: durch den Anfangswert "+M(A)+".","Pro Zeiteinheit: durch "+d+".","Faktor: neuer durch alten Wert."]}});
 });
-var DEUT2=[{ctx:"In ein Schwimmbad wird Wasser eingelassen. "+M("h(t)")+" ist die Höhe des Wasserspiegels (in dm) nach "+M("t")+" Stunden.",f:"h",u:"dm",per:"pro Stunde",verb:"stieg der Wasserspiegel",t:"Stunde"},
+var DEUT2=[{ctx:"In ein Schwimmbad wird Wasser eingelassen. "+M("h(t)")+" ist die Höhe des Wasserspiegels (in dm) nach "+M("t")+" Stunden.",f:"h",u:"dm",per:"pro Stunde",verb:"stieg der Wasserspiegel",t:"Stunde",v:"Von der",z:"zur",e:"der",g:"Stunde"},
   {ctx:M("K(t)")+" ist der Kontostand (in €) am Ende des Monats "+M("t")+".",f:"K",u:"€",per:"pro Monat",verb:"stieg der Kontostand",t:"Monat"},
   {ctx:M("m(t)")+" ist die Masse (in g) eines Kükens "+M("t")+" Tage nach dem Schlüpfen.",f:"m",u:"g",per:"pro Tag",verb:"nahm die Masse zu",t:"Tag"}];
 GV("am.deut","2zu4",function(){
   var c=pick(DEUT2), a=ri(1,4), b=a+pick([2,3,4,5]), r=ri(2,9), F=c.f;
   return zuOf([{s:M("{"+F+"("+b+") - "+F+"("+a+")/"+b+" - "+a+"} = "+r),key:"m",w:"Durch die Zeitspanne geteilt: pro "+c.t+"."},{s:M(F+"("+b+") - "+F+"("+a+") = "+r*(b-a)),key:"a",w:"Eine Differenz: die Zunahme insgesamt."}],
-    [{key:"m",s:"Vom "+a+". bis zum "+b+". "+c.t+" "+c.verb+" im Mittel um "+r+" "+c.u+" "+c.per+"."},{key:"a",s:"Vom "+a+". bis zum "+b+". "+c.t+" "+c.verb+" um insgesamt "+r*(b-a)+" "+c.u+"."},
-     {key:"x1",s:"Vom "+a+". bis zum "+b+". "+c.t+" "+c.verb+" um "+r+" %."},{key:"x2",s:"Am Ende des "+b+". "+(c.t==="Stunde"?"Stunde":c.t+"s")+" beträgt der Wert "+r*(b-a)+" "+c.u+"."}],
+    [{key:"m",s:(c.v||"Vom")+" "+a+". bis "+(c.z||"zum")+" "+b+". "+c.t+" "+c.verb+" im Mittel um "+r+" "+c.u+" "+c.per+"."},{key:"a",s:(c.v||"Vom")+" "+a+". bis "+(c.z||"zum")+" "+b+". "+c.t+" "+c.verb+" um insgesamt "+r*(b-a)+" "+c.u+"."},
+     {key:"x1",s:(c.v||"Vom")+" "+a+". bis "+(c.z||"zum")+" "+b+". "+c.t+" "+c.verb+" um "+r+" %."},{key:"x2",s:"Am Ende "+(c.e||"des")+" "+b+". "+(c.g||c.t+"s")+" beträgt der Wert "+r*(b-a)+" "+c.u+"."}],
     {keep:true,q:c.ctx+" Ordne jeder Gleichung ihre Deutung zu.",tips:["Bruch mit der Zeitspanne im Nenner: Änderung pro Zeiteinheit.","Eine Differenz sagt nichts über den Wert selbst."],sol:{merk:AM_MERK,steps:["Bruch: mittlere Änderungsrate.","Differenz: absolute Änderung.","Für Prozent müsste durch den Anfangswert geteilt werden."]}});
 });
 G("am.mar",2,"L","Mittlere Änderungsrate",function(){
@@ -6703,15 +6711,15 @@ G("am.mar",2,"L","Mittlere Änderungsrate",function(){
   for(var i=0;i<6;i++){ xs.push(x0+i*st); v+=ri(-8,12); ys.push(v); }
   var i1=ri(0,3), i2=ri(i1+1,5), r=(ys[i2]-ys[i1])/(xs[i2]-xs[i1]);
   return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.sekante(xs,ys,i1,i2,V[0]); },fmt:"input",q:"Von einer Funktion "+M("f")+" ist die Wertetabelle gegeben."+tblHTML(["<i>x</i>","<i>f</i>(<i>x</i>)"],[xs,ys])+"Berechne die mittlere Änderungsrate von "+M("f")+" im Intervall "+M(iv(xs[i1],xs[i2]))+".",
-    fields:[{l:"mittlere Änderungsrate:",r:r2(r),tol:.011,w:"("+num(ys[i2])+" − "+num(ys[i1])+") : ("+num(xs[i2])+" − "+num(xs[i1])+")."}],
+    fields:[{l:"mittlere Änderungsrate:",r:r2(r),tol:.011,w:"("+num(ys[i2])+" − "+kl(ys[i1])+") : ("+num(xs[i2])+" − "+kl(xs[i1])+")."}],
     tips:["Werte an den Intervallgrenzen ablesen.","Differenz der Werte durch Differenz der Stellen."],
     sol:{viz:vTab(xs),merk:"Mittlere Änderungsrate: "+M("{f(b) - f(a)/b - a}")+".",steps:[{t:"Randwerte.",a:function(V){ ys.forEach(function(y,i){ V.val(i,y,null,i*.05); }); V.hiCol(i1); V.hiCol(i2); }},
-      {t:"Quotient.",m:M("{"+fk(ys[i2])+" - ("+fk(ys[i1])+")/"+fk(xs[i2])+" - ("+fk(xs[i1])+")} ≈ "+fk(r2(r)))}]}};
+      {t:"Quotient.",m:M("{"+fk(ys[i2])+" - "+kf(ys[i1])+"/"+fk(xs[i2])+" - "+kf(xs[i1])+"} ≈ "+fk(r2(r)))}]}};
 });
 GV("am.mar","tf",function(){
   var p=pick([[-.5,2,1],[.5,-1,-2],[-1,2,3],[.5,1,-3]]), f=function(x){ return p[0]*x*x+p[1]*x+p[2]; }, X=[-2,0,2,4], its=[];
   for(var i=0;i<X.length;i++) for(var j=i+1;j<X.length;j++){ var r=(f(X[j])-f(X[i]))/(X[j]-X[i]), ok=Math.random()<.5, sh=ok?r:r+pick([-2,-1,1,2]);
-    its.push({s:"Die mittlere Änderungsrate in "+M(iv(X[i],X[j]))+" ist "+num(sh)+".",r:ok?1:0,w:M("{"+fk(f(X[j]))+" - ("+fk(f(X[i]))+")/"+(X[j]-X[i])+"} = "+fk(r))+"."}); }
+    its.push({s:"Die mittlere Änderungsrate in "+M(iv(X[i],X[j]))+" ist "+num(sh)+".",r:ok?1:0,w:M("{"+fk(f(X[j]))+" - "+kf(f(X[i]))+"/"+(X[j]-X[i])+"} = "+fk(r))+"."}); }
   its=sample(its,5); if(its.every(function(i){ return i.r; })||its.every(function(i){ return !i.r; })) return VAR["am.mar"].tf();
   var ys=X.map(f), lo=Math.min.apply(null,ys.concat([0]))-1, hi=Math.max.apply(null,ys.concat([0]))+1;
   return {fmt:"tf",q:"Die Abbildung zeigt den Graphen der Funktion "+M("f")+". Entscheide in jeder Zeile.",
@@ -6755,10 +6763,10 @@ G("am.art",2,"L","Welches Änderungsmaß?",function(){
   return {fmt:"sort",q:"Welches Änderungsmaß wird angegeben? Sortiere.",bins:ARTB,cards:c.map(function(x){ return {s:x[0],k:x[1],w:ARTW[x[1]]}; }),
     tips:["Einheit allein heißt absolut, Prozent oder Bruchteil heißt relativ.","„pro …“ heißt Änderungsrate."],sol:{steps:["Auf die Einheit schauen.","Auf „pro“ achten."],merk:AM_MERK}};
 });
-var TERMV=[["a","b","Preis eines Kilogramms Kaffee",2016,2020],["p","q","Kurs einer Aktie",2019,2023],["m","n","Einwohnerzahl eines Dorfs",2000,2010]];
+var TERMV=[["a","b","Preis eines Kilogramms Kaffee",2016,2020],["p","q","Kurs einer Aktie",2019,2023],["m","n","Einwohnerzahl eines Dorfs",2000,2010,"Die"]];
 G("am.terms",2,"M","Änderungsmaße als Term",function(){
   var c=pick(TERMV), A=c[0], B=c[1], d=c[4]-c[3];
-  return {bild:function(V,roh){ var W={}; W[A]=4; W[B]=5; return AB.termprobe(roh,W,[1,.25,1/d],["Die absolute Änderung ist dann 1","Die relative Änderung ist dann 0,25","Pro Jahr ist die Änderung dann 1 : "+d+", also rund "+AB.z(1/d,3)+""]); },fmt:"input",q:"Der "+c[2]+" betrug "+c[3]+" "+M(A)+" und "+c[4]+" "+M(B)+". Gib Terme für die Änderung von "+c[3]+" bis "+c[4]+" an.",
+  return {bild:function(V,roh){ var W={}; W[A]=4; W[B]=5; return AB.termprobe(roh,W,[1,.25,1/d],["Die absolute Änderung ist dann 1","Die relative Änderung ist dann 0,25","Pro Jahr ist die Änderung dann 1 : "+d+", also rund "+AB.z(1/d,3)+""]); },fmt:"input",q:(c[5]||"Der")+" "+c[2]+" betrug "+c[3]+" "+M(A)+" und "+c[4]+" "+M(B)+". Gib Terme für die Änderung von "+c[3]+" bis "+c[4]+" an.",
     fields:[{l:"absolute Änderung:",kind:"term",r:B+" - "+A,vars:[A,B]},{l:"relative Änderung:",kind:"term",r:"("+B+" - "+A+")/"+A,vars:[A,B]},{l:"mittlere jährliche Änderungsrate:",kind:"term",r:"("+B+" - "+A+")/"+d,vars:[A,B],w:"Der Zeitraum dauert "+d+" Jahre."}],
     tips:["Der alte Wert ist "+M(A)+".","Zähler in Klammern: ("+B+" − "+A+")/"+A+"."],sol:{steps:[{t:"Absolut",m:M(B+" - "+A)},{t:"Relativ",m:M("{"+B+" - "+A+"/"+A+"}")},{t:"Pro Jahr",m:M("{"+B+" - "+A+"/"+d+"}")}],merk:AM_MERK}};
 });
@@ -6766,7 +6774,7 @@ GV("am.terms","luecke",function(){
   var c=pick(TERMV), A=c[0], B=c[1], d=c[4]-c[3], askRel=Math.random()<.5;
   var g1=shGap([M("{"+B+"/"+A+"}"),M(B+" - "+A),M("{"+B+" - "+A+"/"+d+"}")],1), g2=askRel?shGap([M("{"+A+"/"+B+"}"),M("{"+B+" - "+A+"/"+B+"}"),M("{"+B+" - "+A+"/"+A+"}")],2):shGap([M("{"+B+" - "+A+"/"+A+"}"),M("{"+B+" - "+A+"/"+d+"}"),M("("+B+" - "+A+") * "+d)],1);
   g1.w="Absolut: neuer minus alter Wert."; g2.w=askRel?"Relativ: durch den alten Wert "+M(A)+".":"Pro Jahr: durch die "+d+" Jahre.";
-  return {fmt:"luecke",q:"Der "+c[2]+" betrug "+c[3]+" "+M(A)+" und "+c[4]+" "+M(B)+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",
+  return {fmt:"luecke",q:(c[5]||"Der")+" "+c[2]+" betrug "+c[3]+" "+M(A)+" und "+c[4]+" "+M(B)+". Ergänze den Satz so, dass eine richtige Aussage entsteht.",
     satz:"Der Term ___ gibt die absolute Änderung an, der Term ___ die "+(askRel?"relative Änderung":"mittlere jährliche Änderungsrate")+".",gaps:[g1,g2],tips:AM_TIP,sol:{steps:["Absolut: Differenz.",askRel?"Relativ: durch den Anfangswert.":"Pro Jahr: durch die Anzahl der Jahre."],merk:AM_MERK}};
 });
 G("am.dq",2,"M","Differenzenquotient",function(){
@@ -6774,7 +6782,7 @@ G("am.dq",2,"M","Differenzenquotient",function(){
     var x1=ri(-3,1), y1=ri(-3,5), x2=x1+ri(2,5), r=pick([-2,-1,-.5,.5,1,2,3]), y2=y1+r*(x2-x1);
     return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.dqpunkt(x1,y1,x2,r,V[0]); },fmt:"input",q:"Der Graph einer Funktion "+M("f")+" verläuft durch "+M("P = ("+fk(x1)+" | "+fk(y1)+")")+" und "+M("Q = ("+fk(x2)+" | f("+fk(x2)+"))")+". Bestimme "+M("f("+fk(x2)+")")+" so, dass der Differenzenquotient von "+M("f")+" in "+M(iv(x1,x2))+" den Wert "+num(r)+" hat.",
       fields:[{l:M("f("+fk(x2)+") ="),r:y2}],tips:["Ansatz mit dem Differenzenquotienten.","Rate mal Intervalllänge ist die Änderung."],
-      sol:{steps:[{t:"Ansatz",m:M("{f("+fk(x2)+") - ("+fk(y1)+")/"+(x2-x1)+"} = "+fk(r))},{t:"Auflösen",m:M("f("+fk(x2)+") = "+fk(y1)+" + "+fk(r)+" * "+(x2-x1)+" = "+fk(y2))}],merk:"Differenzenquotient mal Intervalllänge ergibt die absolute Änderung."}};
+      sol:{steps:[{t:"Ansatz",m:M("{f("+fk(x2)+") - "+kf(y1)+"/"+(x2-x1)+"} = "+fk(r))},{t:"Auflösen",m:M("f("+fk(x2)+") = "+fk(y1)+" + "+fk(r)+" * "+(x2-x1)+" = "+fk(y2))}],merk:"Differenzenquotient mal Intervalllänge ergibt die absolute Änderung."}};
   }
   var xs=[-2,-1,0,1,2,3,4,5,6], m=pick([1,2,3]), a=ri(-1,1), f=function(x){ return a+(x-m)*(x-m)-ri(0,0); }, ys=xs.map(function(x){ return (x-m)*(x-m)+a; });
   var s=ri(0,2), want=2*m-xs[s];
@@ -6828,17 +6836,18 @@ GV("am.kontext","offen",function(){
   if(opt.t==="rel"){ expr=M("{"+B+" - "+A+"/"+A+"} = "+fk(opt.v)); model="Die Besucherzahl hat sich von "+opt.a+" bis "+opt.b+" um "+num(Math.abs(opt.v*100))+" % "+(opt.v>0?"erhöht":"verringert")+"."; pts=["als relative Änderung erkannt",num(Math.abs(opt.v*100))+" % genannt","Zeitraum und Richtung genannt"]; }
   else if(opt.t==="mar"){ expr=M("{"+B+" - "+A+"/"+(opt.b-opt.a)+"} = "+fk(opt.v)); model="Von der "+opt.a+". bis zur "+opt.b+". Minute "+(opt.v>0?"stieg":"sank")+" die Temperatur im Mittel um "+num(Math.abs(opt.v))+" °C pro Minute."; pts=["als mittlere Änderungsrate erkannt",num(Math.abs(opt.v))+" °C pro Minute mit Einheit","Zeitraum und Richtung genannt"]; }
   else { expr=M(B+" - "+A+" = "+opt.v); model="Die Pflanze ist vom "+opt.a+". bis zum "+opt.b+". Tag um "+opt.v+" cm gewachsen."; pts=["als absolute Änderung erkannt",opt.v+" cm mit Einheit","Zeitraum genannt"]; }
-  return {fmt:"offen",q:opt.ctx+". Interpretiere "+expr+" im gegebenen Sachzusammenhang.",model:model,points:pts,
+  var TH=["Mittlere Änderungsrate","Absolute Änderung","Relative Änderung"], th=opt.t==="abs"?1:opt.t==="rel"?2:0;
+  return {thema:[TH[th],TH[(th+1)%3],TH[(th+2)%3],["Ein Unterschied der Werte wird durch die Länge des Zeitraums dividiert.","Hier steht nur ein Unterschied, er wird durch nichts dividiert.","Der Unterschied wird durch den Anfangswert dividiert."][th]],fmt:"offen",q:opt.ctx+". Interpretiere "+expr+" im gegebenen Sachzusammenhang.",model:model,points:pts,
     tips:["Welches Änderungsmaß ist das? Schau auf den Nenner.","Zahl, Einheit und Zeitraum gehören in die Antwort."],sol:{steps:["Änderungsmaß bestimmen.","Mit Einheit und Zeitraum in einem Satz formulieren."],merk:AM_MERK}};
 });
 G("am.konstr",2,"X","Sekante einzeichnen",function(){
   var g=0, p, q, a, b, k, d; do{ p=ri(0,3); q=ri(-2,1); a=ri(-1,3); b=a+ri(2,4); g++;
     var f=function(x){ return (x-p)*(x-p)/2+q; }; k=(f(b)-f(a))/(b-a); d=f(a)-k*a; }while((f(a)%1!==0||f(b)%1!==0||f(a)>7||f(b)>7||Math.abs(k*2-Math.round(k*2))>1e-9)&&g<500);
   var F=function(x){ return (x-p)*(x-p)/2+q; };
-  return {fmt:"konstr",q:"Die Abbildung zeigt den Graphen der Funktion "+M("f")+" mit "+M("f(x) = {1/2}(x - "+p+")^2 "+(q<0?"- "+(-q):"+ "+q))+". Zeichne die Sekante, deren Steigung die mittlere Änderungsrate von "+M("f")+" in "+M(iv(a,b))+" ist.",
+  return {fmt:"konstr",q:"Die Abbildung zeigt den Graphen der Funktion "+M("f")+" mit "+M("f(x) = {1/2}"+(p?"(x - "+p+")^2":"x^2")+(q?q<0?" - "+(-q):" + "+q:""))+". Zeichne die Sekante, deren Steigung die mittlere Änderungsrate von "+M("f")+" in "+M(iv(a,b))+" ist.",
     W:480,H:420,xr:[-2,7],yr:[-3,8],xl:"x",yl:"f(x)",sx:1,sy:1,k:k,d:d,pre:function(P){ P.fn(F,"--ink",3); },
     tips:["Die Sekante geht durch die beiden Randpunkte des Intervalls.",M("f("+fk(a)+") = "+fk(F(a)))+"."],
-    sol:{steps:[{t:"Randpunkte",m:M("("+fk(a)+" | "+fk(F(a))+")")+" und "+M("("+fk(b)+" | "+fk(F(b))+")")},{t:"Steigung",m:M("{"+fk(F(b))+" - ("+fk(F(a))+")/"+(b-a)+"} = "+fk(k))}],merk:"Sekante: Gerade durch die Randpunkte."}};
+    sol:{steps:[{t:"Randpunkte",m:M("("+fk(a)+" | "+fk(F(a))+")")+" und "+M("("+fk(b)+" | "+fk(F(b))+")")},{t:"Steigung",m:M("{"+fk(F(b))+" - "+kf(F(a))+"/"+(b-a)+"} = "+fk(k))}],merk:"Sekante: Gerade durch die Randpunkte."}};
 });
 
 /* ══════════ Linie 3 · Potenzen und Wurzeln ══════════ */
@@ -7029,7 +7038,7 @@ T("p23",3,"X","po.vereinf","Ohne negative Hochzahlen",SRC_K,function(){ return {
 
 /* ---------- Generatoren ---------- */
 G("po.regel",3,"L","Rechenregeln prüfen",function(){
-  var m=ri(2,5), n=ri(2,4), A=["a","x","b"][ri(0,2)];
+  var m=ri(2,5), n=m===2?ri(3,4):ri(2,4), A=["a","x","b"][ri(0,2)];
   var pool=[[A+"^"+m+" * "+A+"^"+n+" = "+A+"^"+(m+n),1,"Hochzahlen addieren."],[A+"^"+m+" * "+A+"^"+n+" = "+A+"^"+(m*n),0,"Addieren, nicht multiplizieren."],
     [A+"^"+(m+n)+" : "+A+"^"+n+" = "+A+"^"+m,1,"Hochzahlen subtrahieren."],["("+A+"^"+m+")^"+n+" = "+A+"^"+(m*n),1,"Potenzieren: multiplizieren."],["("+A+"^"+m+")^"+n+" = "+A+"^"+(m+n),0,"Multiplizieren, nicht addieren."],
     [A+"^"+m+" + "+A+"^"+m+" = 2"+A+"^"+m,1,"Zwei gleiche Summanden."],[A+"^"+m+" + "+A+"^"+m+" = "+A+"^"+(2*m),0,"Das wäre ein Produkt."],[A+"^(-"+n+") = {1/"+A+"^"+n+"}",1,"Definition."],
@@ -7559,9 +7568,9 @@ G("py.verlauf",4,"M","Grad und Verlauf",function(){
     tips:["Prüf mit einfachen Beispielen wie "+M("x^3")+", "+M("x^4")+", "+M("x^5")+".","„Jede“ braucht nur ein Gegenbeispiel zum Widerlegen."],sol:{merk:PY_MERK,steps:["Jede Kombination mit einfachen Beispielen prüfen."]}};
 });
 G("pf.eig",4,"M","Potenzfunktionen allgemein",function(){
-  var pool=[["Ist "+M("z")+" gerade, ist der Graph symmetrisch zur "+M("y")+"-Achse.",1],["Der Graph geht immer durch "+M("(1 | a)")+".",1],["Ist "+M("z")+" negativ, ist "+M("f")+" an der Stelle 0 nicht definiert.",1],["Ist "+M("a < 0")+" und "+M("z = 2")+", hat der Graph einen Tiefpunkt.",0],
-    ["Ist "+M("z = 3")+", ist "+M("f")+" streng monoton steigend.",0],["Ist "+M("z = -1")+" und "+M("a > 0")+", fällt "+M("f")+" für "+M("x > 0")+".",1],["Ist "+M("z")+" ungerade, geht der Graph durch den Ursprung.",0],["Der Graph geht immer durch "+M("(-1 | a)")+".",0],["Ist "+M("z = 2")+", hat "+M("f")+" genau eine Extremstelle.",1],["Ist "+M("z = -2")+" und "+M("a > 0")+", sind alle Funktionswerte positiv.",1]];
-  return {fmt:"tf",q:"Gegeben ist "+M("f(x) = a * x^z")+", "+M("a ≠ 0")+", "+M("z ∈ ℤ")+", "+M("z ≠ 0")+". Entscheide in jeder Zeile.",yes:"stimmt",no:"stimmt nicht",items:pickPool(pool.map(function(p){ return {s:p[0],r:p[1],w:p[1]?"Gilt für alle zulässigen "+M("a")+".":"Ein Gegenbeispiel genügt, etwa mit negativem "+M("a")+" oder negativem "+M("z")+"."}; }),6,"x"),
+  var pool=[["Ist "+M("z")+" gerade, ist der Graph symmetrisch zur "+M("y")+"-Achse.",1],["Der Graph geht immer durch "+M("(1 | a)")+".",1],["Ist "+M("z")+" negativ, ist "+M("f")+" an der Stelle 0 nicht definiert.",1],["Ist "+M("a < 0")+" und "+M("z = 2")+", hat der Graph einen Tiefpunkt.",0,"Gegenbeispiel "+M("f(x) = -x^2")+": Die Parabel ist nach unten offen, der Scheitel ist ein Hochpunkt."],
+    ["Ist "+M("z = 3")+", ist "+M("f")+" streng monoton steigend.",0,"Gegenbeispiel "+M("f(x) = -x^3")+": Der Graph fällt."],["Ist "+M("z = -1")+" und "+M("a > 0")+", fällt "+M("f")+" für "+M("x > 0")+".",1],["Ist "+M("z")+" ungerade, geht der Graph durch den Ursprung.",0,"Gegenbeispiel "+M("f(x) = x^(-1)")+": An der Stelle 0 gibt es keinen Wert."],["Der Graph geht immer durch "+M("(-1 | a)")+".",0,"Gegenbeispiel "+M("f(x) = x^3")+": "+M("f(-1) = -1")+", nicht 1."],["Ist "+M("z = 2")+", hat "+M("f")+" genau eine Extremstelle.",1],["Ist "+M("z = -2")+" und "+M("a > 0")+", sind alle Funktionswerte positiv.",1]];
+  return {fmt:"tf",q:"Gegeben ist "+M("f(x) = a * x^z")+", "+M("a ≠ 0")+", "+M("z ∈ ℤ")+", "+M("z ≠ 0")+". Entscheide in jeder Zeile.",yes:"stimmt",no:"stimmt nicht",items:pickPool(pool.map(function(p){ return {s:p[0],r:p[1],w:p[1]?"Gilt für alle zulässigen "+M("a")+".":p[2]}; }),6,"x"),
     tips:["Beispiele mit dem Potenz-Labor probieren.","Negative "+M("z")+" nicht vergessen."],sol:{merk:PF_MERK,steps:["Jede Aussage an Beispielen prüfen.","Bei negativem "+M("z")+" geht der Graph nicht durch den Ursprung."]}};
 });
 GV("pf.eig","2aus5",function(){
@@ -7587,9 +7596,9 @@ G("py.skizze",4,"X","Polynom skizzieren",function(){
         if(i<3&&!(s*(y[i+1]-y[3])>0||i+1===3)) w.push("Zur Mitte hin muss der Graph "+(max?"fallen":"steigen")+".");
         return {ok:!w.length,why:w}; },
       tips:["Symmetrie: Der Extrempunkt kommt gespiegelt noch einmal vor.","Dazwischen braucht es einen Extrempunkt der anderen Art."],sol:{merk:PY_MERK,steps:["Extrempunkte bei −"+mx+" und "+mx+".","In der Mitte ein Extrempunkt der anderen Art.",{t:"Eine mögliche Skizze.",a:null}]}}; }
-  var r=sample([-3,-2,-1,1,2,3],3).sort(function(a,b){ return a-b; }), kx2=[-4,-3,-2,-1,0,1,2,3,4];
-  var f=fromRoots(.3,r), mdl2=kx2.map(function(x){ return Math.max(-4,Math.min(4,Math.round(f(x)*2)/2)); });
-  return {fmt:"kurve",q:"Eine Polynomfunktion "+M("f")+" dritten Grades hat genau die drei Nullstellen "+r.map(num).join(", ")+" und ist für große "+M("x")+" positiv. Skizziere den Graphen einer solchen Funktion im Intervall "+M("[-4; 4]")+".",
+  var r=pick([[-3,-1,1],[-3,-1,2],[-3,-1,3],[-3,0,2],[-3,0,3],[-3,1,3],[-2,0,2],[-2,0,3],[-2,1,3]]), kx2=[-4,-3,-2,-1,0,1,2,3,4];
+  var mdl2=kx2.map(function(x){ var A=[0,1.5,3,4]; if(x<r[0]) return -A[r[0]-x]; if(x>r[2]) return A[x-r[2]]; if(r.indexOf(x)>=0) return 0; var k=x<r[1]?0:1, n=r[k+1]-r[k], m=x-r[k]; return (k?-1:1)*(n===2?2:n===3?(m===1?2:1.5):m===2?2.5:1.5); });
+  return {fmt:"kurve",q:"Eine Polynomfunktion "+M("f")+" dritten Grades hat genau die drei Nullstellen "+r.map(function(v){ return num(v); }).join(", ")+" und ist für große "+M("x")+" positiv. Skizziere den Graphen einer solchen Funktion im Intervall "+M("[-4; 4]")+".",
     W:520,H:420,xr:[-4.5,4.5],yr:[-4,4],yl:"f(x)",kx:kx2,snapY:.5,model:mdl2,
     test:function(y){ var w=[]; r.forEach(function(z){ if(y[kx2.indexOf(z)]!==0) w.push("Bei "+num(z)+" muss der Graph die "+M("x")+"-Achse treffen."); });
       var sg=function(v){ return v>0?1:v<0?-1:0; }, zs=0; for(var q=0;q<kx2.length;q++){ if(y[q]===0) zs++; else if(q>0&&y[q-1]!==0&&sg(y[q])!==sg(y[q-1])) zs++; }
@@ -7779,7 +7788,7 @@ G("ex.param",5,"L","Startwert und Basis",function(){
     fields:[{l:M("c ="),r:c},{l:M("a ="),r:a}],tips:[M("c = f(0)")+".",M("a^"+k+" = {f("+k+")/f(0)}")+"."],sol:{merk:EX_MERK,steps:[{t:"",m:M("c = "+fk(c))},{t:"",m:M("a^"+k+" = "+fk(r4(Math.pow(a,k))))+" &nbsp; also &nbsp; "+M("a = "+fk(a))}]}};
 });
 GV("ex.param","1aus4",function(){
-  var c=pick([10,20,25,40,50]), a=pick([.8,.5,1.2,1.5,.75]), f=expF(c,a), y1=c*a, ymax=Math.max(c,f(10))*1.25;
+  var c=pick([10,20,25,40,50]), a=pick([.8,.6,1.2,1.5,.75]), f=expF(c,a), y1=c*a, ymax=Math.max(c,f(10))*1.25;
   var its=[{s:M("f(x) = "+fk(c)+" * "+fk(a)+"^x"),r:1,w:M("a = {"+fk(y1)+"/"+fk(c)+"}")+"."},{f:expF(y1,a),s:M("f(x) = "+fk(y1)+" * "+fk(a)+"^x"),r:0,w:"Startwert falsch."},{f:expF(c,1/a),s:M("f(x) = "+fk(c)+" * "+fk(r4(1/a))+"^x"),r:0,w:"Kehrwert der Basis."},{f:expF(c,Math.abs(1-a)),s:M("f(x) = "+fk(c)+" * "+fk(r4(Math.abs(1-a)))+"^x"),r:0,w:"Prozentsatz statt Faktor."}];
   return {fmt:"mc",pick:1,calc:true,q:"Der Graph einer Exponentialfunktion "+M("f(x) = c * a^x")+" verläuft durch "+M("P = (0 | "+fk(c)+")")+" und "+M("Q = (1 | "+fk(y1)+")")+". Kreuze die passende Gleichung an.",
     fig:gfig(480,340,[-1,11],[0,Math.ceil(ymax/5)*5],"x","f(x)",1,Math.ceil(ymax/30)*5||5,function(P){ P.fn(f,"--dx",3); P.pt(0,c,"--dx","P"); P.pt(1,y1,"--dx","Q",{dx:8}); }),items:shuffle(its),
@@ -7812,9 +7821,9 @@ G("ex.lin",5,"L","Linear oder exponentiell?",function(){
   var c; do{ c=sample(LINE,7); }while(["l","e","k"].some(function(k){ return !c.some(function(x){ return x.k===k; }); }));
   return {fmt:"sort",q:"Die Zahlen sind aufeinanderfolgende Funktionswerte an den Stellen 0, 1, 2, 3. Sortiere die Folgen.",bins:LINB,cards:c.map(function(x){ return {s:x.s,k:x.k,w:x.w}; }),tips:["Differenzen gleich: linear.","Quotienten gleich: exponentiell."],sol:{merk:"Gleiche Differenzen: linear. Gleiche Quotienten: exponentiell.",steps:["Differenzen und Quotienten bilden."]}};
 });
-var LINTF=[["Bei einer linearen Funktion sind die Differenzen aufeinanderfolgender Werte gleich.",1],["Bei einer Exponentialfunktion sind die Differenzen aufeinanderfolgender Werte gleich.",0],["Jede exponentiell wachsende Funktion überholt irgendwann jede linear wachsende.",1],["Eine Exponentialfunktion mit positivem Startwert hat genau eine Nullstelle.",0],
-  ["Bei einer Abnahme um 10 % pro Jahr wird die absolute Abnahme immer kleiner.",1],["Bei einer Exponentialfunktion sind die Quotienten aufeinanderfolgender Werte gleich.",1],["Eine lineare Funktion mit positiver Steigung wächst auf Dauer schneller als jede Exponentialfunktion.",0],["Der Graph einer Exponentialfunktion kann die x-Achse schneiden.",0]];
-GV("ex.lin","tf",function(){ return {fmt:"tf",q:"Entscheide in jeder Zeile.",yes:"stimmt",no:"stimmt nicht",items:pickPool(LINTF.map(function(p){ return {s:p[0],r:p[1],w:p[1]?"Stimmt.":"Gegenbeispiel mit einer kleinen Tabelle."}; }),6,"x"),tips:["Plus: linear. Mal: exponentiell."],sol:{merk:"Linear: gleiche Differenzen. Exponentiell: gleiche Quotienten.",steps:["Mit kleinen Tabellen prüfen."]}}; });
+var LINTF=[["Bei einer linearen Funktion sind die Differenzen aufeinanderfolgender Werte gleich.",1,"Zum Beispiel 3, 5, 7, 9: jedes Mal plus 2."],["Bei einer Exponentialfunktion sind die Differenzen aufeinanderfolgender Werte gleich.",0,"Zum Beispiel 3, 6, 12, 24: Die Differenzen 3, 6, 12 werden immer größer."],["Jede exponentiell wachsende Funktion überholt irgendwann jede linear wachsende.",1,"Der Zuwachs wird bei ihr immer größer, bei der linearen bleibt er gleich."],["Eine Exponentialfunktion mit positivem Startwert hat genau eine Nullstelle.",0,"Eine positive Zahl, mit einem positiven Faktor multipliziert, bleibt positiv. Es gibt keine Nullstelle."],
+  ["Bei einer Abnahme um 10 % pro Jahr wird die absolute Abnahme immer kleiner.",1,"Zum Beispiel 100, 90, 81: zuerst minus 10, dann minus 9."],["Bei einer Exponentialfunktion sind die Quotienten aufeinanderfolgender Werte gleich.",1,"Zum Beispiel 3, 6, 12, 24: jedes Mal mal 2."],["Eine lineare Funktion mit positiver Steigung wächst auf Dauer schneller als jede Exponentialfunktion.",0,"Umgekehrt: Wird pro Schritt verdoppelt, ist jeder feste Zuwachs irgendwann überholt."],["Der Graph einer Exponentialfunktion kann die x-Achse schneiden.",0,"Er kommt der x-Achse beliebig nahe, aber kein Wert wird null."]];
+GV("ex.lin","tf",function(){ return {fmt:"tf",q:"Entscheide in jeder Zeile.",yes:"stimmt",no:"stimmt nicht",items:pickPool(LINTF.map(function(p){ return {s:p[0],r:p[1],w:p[2]}; }),6,"x"),tips:["Plus: linear. Mal: exponentiell."],sol:{merk:"Linear: gleiche Differenzen. Exponentiell: gleiche Quotienten.",steps:["Mit kleinen Tabellen prüfen."]}}; });
 G("ex.hwz",5,"M","Halbwerts- und Verdopplungszeit",function(){
   if(Math.random()<.5){ var m0=pick([80,160,200,320,640]), T=pick([2,3,4,5,6,8]), n=pick([2,3,4]), k=pick([1,2,3,4,5].filter(function(v){ return v!==n; }));
     return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; return i?AB.zeitpunkt(m0,Math.pow(.5,1/T),m0/Math.pow(2,k),V[1],"Stunden"):AB.nah(V[0],m0/n)?AB.satz("Du hast durch "+n+" dividiert. In jeder Halbwertszeit halbiert sich aber, was gerade noch da ist: "+num(m0)+", "+num(m0/2)+", "+num(m0/4)+" …"):AB.nah(V[0],m0/(2*n))?AB.satz("Du hast durch "+(2*n)+" dividiert. Es wird aber "+n+"-mal hintereinander halbiert: "+num(m0)+", "+num(m0/2)+", "+num(m0/4)+" …"):AB.wachstum(m0,.5,n,V[0]); },fmt:"input",help:helpHalb(),q:"Von einem Stoff sind zu Beginn "+num(m0)+" mg vorhanden, die Halbwertszeit beträgt "+T+" Stunden. Gib an, wie viel nach "+(n*T)+" Stunden noch da ist und nach wie vielen Stunden nur noch "+num(m0/Math.pow(2,k))+" mg vorhanden sind.",
@@ -7838,7 +7847,7 @@ G("ex.anw",5,"M","Prozent pro Schritt anwenden",function(){
     sol:{merk:EX_MERK,steps:[{t:"",m:M("a = "+fk(a))},{t:"",m:M(b.f+"("+n+") = "+num(c)+" * "+fk(a)+"^"+n+" ≈ "+fk(r2(v)))}]}};
 });
 G("ex.luecke",5,"M","Parameter vergleichen",function(){
-  if(Math.random()<.5){ var p=pick([10,20,25,40,50,75]), down=Math.random()<.5, b=down?p/100:1+p/100;
+  if(Math.random()<.5){ var p=pick([10,20,25,40,75]), down=Math.random()<.5, b=down?p/100:1+p/100;
     var g1=down?shGap([M("b = "+fk(p/100)),M("b = "+fk(1-p/100)),M("b = -"+fk(p/100))],0):shGap([M("b = "+fk(1+p/100)),M("b = "+fk(p/100)),M("b = "+fk(1-p/100))],0);
     var g2=shGap(["streng monoton "+(down?"fallend":"steigend"),"streng monoton "+(down?"steigend":"fallend"),"konstant"],0); g1.w=down?"„auf "+p+" %“: Faktor "+fk(p/100)+".":"„um "+p+" % größer“: Faktor "+fk(1+p/100)+"."; g2.w=down?"Basis zwischen 0 und 1.":"Basis größer als 1.";
     return {fmt:"luecke",q:"Von "+M("f(x) = 25 * b^x")+" ist bekannt: Wird "+M("x")+" um 1 erhöht, "+(down?"sinkt der Funktionswert auf "+p+" % des Ausgangswertes":"wird der Funktionswert um "+p+" % größer")+". Ergänze den Satz.",satz:"Es gilt ___, und "+M("f")+" ist ___.",gaps:[g1,g2],
@@ -8237,12 +8246,12 @@ G("lg.wert",8,"L","Logarithmen ohne Rechner",function(){
 G("lg.def",8,"L","Logarithmus und Potenz",function(){
   var c, g=0; do{ c=sample(LWP.filter(function(w){ return w[0]!=="e"&&w[2]!==0; }),4); g++; }while(!distinct(c.map(function(w){ return w[0]+"|"+w[2]; }))&&g<100);
   function pw(w){ return w[0]+"^("+fracOf(w[2]).replace(/[{}]/g,"")+") = "+lgArg(w[0],w[1]); }
-  var w0=c[0], dis=[{key:"x1",s:M(lgArg(w0[0],w0[1])+"^("+fracOf(w0[2]).replace(/[{}]/g,"")+") = "+w0[0])},{key:"x2",s:M(fracOf(w0[2]).replace(/[{}]/g,"")+"^"+w0[0]+" = "+lgArg(w0[0],w0[1]))}];
+  var w0=c.filter(function(w){ return w[0]!==w[2]; })[0], dis=[{key:"x1",s:M(lgArg(w0[0],w0[1])+"^("+fracOf(w0[2]).replace(/[{}]/g,"")+") = "+w0[0])},{key:"x2",s:M(fracOf(w0[2]).replace(/[{}]/g,"")+"^"+w0[0]+" = "+lgArg(w0[0],w0[1]))}];
   return zuOf(c.map(function(w,i){ return {s:M(lgS(w[0])+"("+lgArg(w[0],w[1])+") = "+fracOf(w[2])),key:"k"+i,w:M(pw(w))+"."}; }),c.map(function(w,i){ return {key:"k"+i,s:M(pw(w))}; }).concat(dis),
     {serif:true,serifOpts:true,q:"Ordne jeder Gleichung mit einem Logarithmus die gleichwertige Gleichung zu.",tips:["Basis bleibt Basis.","Das Ergebnis des Logarithmus wird zur Hochzahl."],sol:{merk:LG_MERK,steps:["Basis, Hochzahl und Wert zuordnen."]}});
 });
-var LDEFP=[["lg(1) = 0",1,M("10^0 = 1")],["lg(10) = 1",1,"Basis hoch 1."],["lg(-10) = -1",0,"Nur positive Argumente."],["log_2(0) = 0",0,"Keine Hochzahl ergibt 0."],["ln(1) = 1",0,M("e^0 = 1")],["log_3(81) = 4",1,M("3^4 = 81")],
-  ["lg(0,1) = -1",1,M("10^(-1) = 0,1")],["log_2(8) = 4",0,M("2^3 = 8")],["ln(e) = 1",1,"Basis hoch 1."],["log_4(16) = 2",1,M("4^2 = 16")],["lg(100) = 10",0,M("10^2 = 100")],["log_5(1) = 5",0,"Immer 0."]];
+var LDEFP=[["lg(1) = 0",1,M("10^0 = 1")],["lg(10) = 1",1,"Basis hoch 1"],["lg(-10) = -1",0,"Nur positive Argumente"],["log_2(0) = 0",0,"Keine Hochzahl ergibt 0"],["ln(1) = 1",0,M("e^0 = 1")],["log_3(81) = 4",1,M("3^4 = 81")],
+  ["lg(0,1) = -1",1,M("10^(-1) = 0,1")],["log_2(8) = 4",0,M("2^3 = 8")],["ln(e) = 1",1,"Basis hoch 1"],["log_4(16) = 2",1,M("4^2 = 16")],["lg(100) = 10",0,M("10^2 = 100")],["log_5(1) = 5",0,"Immer 0"]];
 GV("lg.def","tf",function(){ return {fmt:"tf",serif:true,q:"Entscheide in jeder Zeile.",yes:"stimmt",no:"stimmt nicht",items:pickPool(LDEFP.map(function(p){ return {s:M(p[0]),r:p[1],w:p[2]+"."}; }),6,"x"),tips:[LG_TIP,"Für 0 und negative Zahlen gibt es keinen Logarithmus."],sol:{merk:LG_MERK,steps:["Jede Gleichung als Potenz schreiben."]}}; });
 G("lg.tab",8,"L","Mit einer Tabelle",function(){
   var b=pick([2,3]), N=b===2?10:7, row=[]; for(var k=1;k<=N;k++) row.push(num(Math.pow(b,k)));
@@ -8310,7 +8319,7 @@ G("lg.zahl",8,"M","Logarithmus verorten",function(){
 });
 G("lg.zuord",8,"X","Gleichung und Lösung",function(){
   var c, g=0; do{ c=sample(LWP.filter(function(w){ return w[0]!=="e"&&w[2]!==0; }),2); g++; }while(c[0][1]===c[1][1]&&g<50);
-  var vals=c.map(function(w){ return w[1]; }), dis=[c[0][0]*c[0][2],-Math.abs(c[1][2])-1].filter(function(v){ return vals.indexOf(v)<0; });
+  var vals=c.map(function(w){ return w[1]; }), dis=[c[0][0]*c[0][2],-Math.abs(c[1][2])-1].filter(function(v,i,L){ return vals.indexOf(v)<0&&L.indexOf(v)===i; });
   while(dis.length<2) dis.push(vals[0]*10+dis.length);
   return zuOf(c.map(function(w,i){ return {s:M(lgS(w[0])+"(x) = "+fracOf(w[2])),key:"k"+i,w:M("x = "+w[0]+"^("+fracOf(w[2]).replace(/[{}]/g,"")+")")+"."}; }),c.map(function(w,i){ return {key:"k"+i,s:M("x = "+lgArg(w[0],w[1]))}; }).concat(dis.slice(0,2).map(function(v,i){ return {key:"x"+i,s:M("x = "+fk(v))}; })),
     {keep:true,serif:true,serifOpts:true,q:"Ordne jeder Gleichung ihre Lösung zu.",tips:["In eine Potenz übersetzen.","Das Argument eines Logarithmus ist positiv."],sol:{merk:LG_MERK,steps:["Basis hoch Ergebnis ergibt die Lösung."]}});
@@ -8413,7 +8422,7 @@ function mkVkoll(){ var its=[];
 G("v2.kollin",6,"M","Parallel oder nicht?",mkVkoll);
 /* ---------- Punkte zeichnen (grafisch) ---------- */
 function mkVzeich(A,v){ var B=vadd(A,v), C=vsub(A,v);
-  return {fmt:"punkte",q:"Gegeben sind der Punkt "+PT("A",A)+" und der Vektor "+M("v")+" = "+vc(v)+" (in der Abbildung vom Ursprung aus gezeichnet). Setze die Punkte "+M("B = A + v")+" und "+M("C = A - v")+".",
+  return {fmt:"punkte",rule:"Tippe auf die Gitterpunkte, an denen die gesuchten Punkte liegen. Noch einmal antippen entfernt einen Punkt.",q:"Gegeben sind der Punkt "+PT("A",A)+" und der Vektor "+M("v")+" = "+vc(v)+" (in der Abbildung vom Ursprung aus gezeichnet). Setze die Punkte "+M("B = A + v")+" und "+M("C = A - v")+".",
     xr:[-7,7],yr:[-6,6],W:520,H:450,pts:[B,C],pre:function(P){ P.pt(A[0],A[1],"--ink","A"); arr(P,0,0,v[0],v[1],"--dx","v"); },
     tips:["Vom Punkt A aus den Pfeil einmal vorwärts und einmal rückwärts abtragen.",M("A - v")+" heißt: in die Gegenrichtung."],
     sol:{merk:"Punkt plus Vektor: Pfeil am Punkt ansetzen. Punkt minus Vektor: Pfeil umdrehen.",steps:[{t:"Plus.",m:PT("B",B)},{t:"Minus.",m:PT("C",C)}]}};
@@ -8540,7 +8549,7 @@ G("v2.winkel",6,"X","Winkel zwischen Vektoren",function(){ var a=nzv(-5,5),b; do
 /* ---------- Begründen ---------- */
 function mkVbegr(A,u,k){ var B=vadd(A,u), C=vadd(B,vmul(k,[-u[1],u[0]])), BA=vsub(A,B), BC=vsub(C,B);
   return {fmt:"offen",q:"Gegeben sind "+PT("A",A)+", "+PT("B",B)+" und "+PT("C",C)+". Zeige, dass das Dreieck "+M("ABC")+" bei "+M("B")+" einen rechten Winkel hat.",
-    model:"Die Vektoren an der Ecke B sind "+M("BA")+" = "+vc(BA)+" und "+M("BC")+" = "+vc(BC)+". Ihr Skalarprodukt ist "+M(fk(BA[0])+" * "+(BC[0]<0?"("+fk(BC[0])+")":fk(BC[0]))+" + "+fk(BA[1])+" * "+(BC[1]<0?"("+fk(BC[1])+")":fk(BC[1]))+" = 0")+". Also stehen die beiden Seiten normal aufeinander, der Winkel bei B ist ein rechter.",
+    model:"Die Vektoren an der Ecke B sind "+M("BA")+" = "+vc(BA)+" und "+M("BC")+" = "+vc(BC)+". Ihr Skalarprodukt ist "+M(fk(BA[0])+" * "+(BC[0]<0?"("+fk(BC[0])+")":fk(BC[0]))+" + "+(BA[1]<0?"("+fk(BA[1])+")":fk(BA[1]))+" * "+(BC[1]<0?"("+fk(BC[1])+")":fk(BC[1]))+" = 0")+". Also stehen die beiden Seiten normal aufeinander, der Winkel bei B ist ein rechter.",
     points:["beide Vektoren an der Ecke B richtig aufgestellt","Skalarprodukt berechnet","aus Skalarprodukt 0 auf den rechten Winkel geschlossen"],
     tips:["Welche beiden Seiten treffen sich in B?","Rechter Winkel heißt Skalarprodukt 0."],
     sol:{merk:"Rechter Winkel bei B: Skalarprodukt der beiden Vektoren, die in B beginnen, ist 0.",steps:[{t:"Vektoren an B.",m:M("BA =")+" "+vc(BA)+", "+M("BC =")+" "+vc(BC)},{t:"Skalarprodukt.",m:M("BA * BC = 0")}]}};
@@ -8953,7 +8962,7 @@ function mkRspur(P,v,ctx){ var t=-P[2]/v[2], S=vadd(P,vmul(t,v));
 G("r.spur",7,"X","Spurpunkt im Boden",function(){ var P=[ri(-3,3),ri(-3,3),pick([4,6,8,10])], v=[nz(-3,3),nz(-3,3),pick([-1,-2])]; return mkRspur(P,v); });
 /* ---------- Grundriss (grafisch) ---------- */
 function mkRgrund(P,Q){
-  return {fmt:"punkte",q:"Gegeben sind "+PT("P",P)+" und "+PT("Q",Q)+". Setze im Grundriss (Blick von oben: x nach rechts, y nach oben) die Punkte "+M("P'")+" und "+M("Q'")+".",
+  return {fmt:"punkte",rule:"Tippe auf die Gitterpunkte, an denen die gesuchten Punkte liegen. Noch einmal antippen entfernt einen Punkt.",q:"Gegeben sind "+PT("P",P)+" und "+PT("Q",Q)+". Setze im Grundriss (Blick von oben: x nach rechts, y nach oben) die Punkte "+M("P'")+" und "+M("Q'")+".",
     xr:[-6,6],yr:[-5,5],W:500,H:430,pts:[[P[0],P[1]],[Q[0],Q[1]]],pre:function(){},
     tips:["Von oben sieht man die Höhe nicht.","Im Grundriss zählen nur x und y."],
     sol:{merk:"Grundriss: Blick von oben, die z-Koordinate fällt weg. Aufriss: Blick von vorne.",steps:[PT("P'",[P[0],P[1]])+", "+PT("Q'",[Q[0],Q[1]])+"."]}};
@@ -8962,7 +8971,7 @@ G("r.grund",7,"X","Grundriss zeichnen",function(){ var P,Q; do{ P=[ri(-5,5),ri(-
 /* ---------- Begründen im Raum ---------- */
 G("r.offen",7,"X","Rechten Winkel im Raum zeigen",function(){ var A=rv3(-2,2), u=[ri(1,3),ri(-2,2),ri(0,2)], n=[u[1],-u[0],0]; if(!n[0]&&!n[1]) n=[0,u[2],-u[1]]; var B=vadd(A,u), C=vadd(B,vmul(pick([1,2]),n)), BA=vsub(A,B), BC=vsub(C,B);
   return {fmt:"offen",q:"Gegeben sind "+PT("A",A)+", "+PT("B",B)+" und "+PT("C",C)+". Zeige, dass das Dreieck "+M("ABC")+" bei "+M("B")+" einen rechten Winkel hat.",
-    model:M("BA")+" = "+vc(BA)+", "+M("BC")+" = "+vc(BC)+". Das Skalarprodukt ist "+M(BA.map(function(x,i){ return fk(x)+" * "+(BC[i]<0?"("+fk(BC[i])+")":fk(BC[i])); }).join(" + ")+" = 0")+", also stehen die Seiten in B normal aufeinander.",
+    model:M("BA")+" = "+vc(BA)+", "+M("BC")+" = "+vc(BC)+". Das Skalarprodukt ist "+M(BA.map(function(x,i){ return (i&&x<0?"("+fk(x)+")":fk(x))+" * "+(BC[i]<0?"("+fk(BC[i])+")":fk(BC[i])); }).join(" + ")+" = 0")+", also stehen die Seiten in B normal aufeinander.",
     points:["Vektoren BA und BC aufgestellt","Skalarprodukt mit drei Produkten berechnet","Schluss: Skalarprodukt 0, also rechter Winkel"],
     tips:["Welche Seiten treffen sich in B?","Skalarprodukt im Raum: drei Produkte addieren."],sol:{merk:"Rechter Winkel: Skalarprodukt 0, auch im Raum.",steps:[{t:"Vektoren.",m:vc(BA)+", "+vc(BC)},{t:"Skalarprodukt.",m:M("BA * BC = 0")}]}}; });
 
@@ -9068,7 +9077,7 @@ T("w3",10,"L","w.bogen","Grad und Bogenmaß",SRC_O,mkWbogen);
 
 function mkWzwei(){
   var a=pick([20,35,40,50,70]);
-  var items=[{s:(180-a)+"°",r:1,w:"An der y-Achse gespiegelt: gleich hoch."},{s:(180+a)+"°",r:0,w:"Liegt unter der x-Achse, der Sinus ist negativ."},{s:(360-a)+"°",r:0,w:"Liegt unter der x-Achse."},{s:(90-a)+"°",r:0,w:"Hat denselben Cosinus wie der Sinus von "+a+"°, nicht denselben Sinus."}];
+  var items=[{s:(180-a)+"°",r:1,w:"An der y-Achse gespiegelt: gleich hoch."},{s:(180+a)+"°",r:0,w:"Liegt unter der x-Achse, der Sinus ist negativ."},{s:(360-a)+"°",r:0,w:"Liegt unter der x-Achse."},{s:(90-a)+"°",r:0,w:"Sein Cosinus ist so groß wie der Sinus von "+a+"°. Sein Sinus ist ein anderer."}];
   return {fmt:"mc",pick:1,q:"Welcher Winkel zwischen 0° und 360° hat denselben Sinus wie "+a+"°?",items:shuffle(items),
     tips:["Gleicher Sinus heißt: gleiche Höhe.","Spiegel den Punkt an der y-Achse."],
     sol:{merk:"sin(180° − α) = sin(α): Der Kreis ist links und rechts der y-Achse gleich.",steps:["180° − "+a+"° = "+(180-a)+"°."]}};
@@ -11611,7 +11620,7 @@ function probeSetup(alt){
   }
   drawTree();
   var hist=pHist();
-  function los(unten){ return h("div",{class:"pr-go"},btn("Probeschularbeit starten",function(){ pWeg(); pStart(S); route(); },"prim"),
+  function los(unten){ return h("div",{class:"pr-go"},btn("Probeschularbeit starten",function(){ if(!TOPICS.some(function(o){ return topOn(o.id); })){ location.hash="stoff"; return; } pWeg(); pStart(S); route(); },"prim"),
     !unten&&alt?btn("Letzte Auswertung ansehen",function(){ if(pHol(alt)) route(); else { pWeg(); route(); } },""):null,h("span",{class:"small"},"Neuladen macht nichts: Aufgaben, Antworten und Uhr bleiben erhalten.")); }
   view.append(h("p",{class:"kicker"},"OpenMath · 6. Klasse AHS · Übungsmodul"),h("h1",{},"Probeschularbeit"),
     h("p",{class:"lead"},"Teil 1 hat 16 kurze Aufgaben. Punkte gibt es dort nur für die ganz richtige Lösung. Teil 2 besteht aus Knoten, das sind lange Aufgaben mit mehreren Teilen. Bei jedem Start werden die Aufgaben neu gezogen."),
@@ -12095,7 +12104,7 @@ PAdd("pa.v.spiegel","v.rech","M","Punkte spiegeln",function(){
   do{ Z=[ri(-1,1),ri(-1,1)]; A=[ri(-5,-1),ri(1,5)]; B=[ri(-5,5),ri(-5,-1)]; C=[ri(1,5),ri(-1,5)];
     var cr=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]); ok=Math.abs(cr)>6&&[A,B,C].every(function(p){ return !vEq(p,Z); }); }while(!ok);
   var im=[A,B,C].map(function(p){ return vsub(vmul(2,Z),p); });
-  return {fmt:"punkte",rule:"Tippe auf die Gitterpunkte, an denen die Bildpunkte liegen. Ein gesetzter Punkt verschwindet, wenn du ihn noch einmal antippst.",q:"Das Dreieck "+M("ABC")+" wird am Punkt "+PT("Z",Z)+" gespiegelt. Der Bildpunkt "+M("A'")+" liegt so, dass "+M("Z")+" genau in der Mitte zwischen "+M("A")+" und "+M("A'")+" liegt, also "+M("A' = Z + AZ")+". Markiere die Bildpunkte "+M("A'")+", "+M("B'")+" und "+M("C'")+".",
+  return {fmt:"punkte",rule:"Tippe auf die Gitterpunkte, an denen die Bildpunkte liegen. Ein gesetzter Punkt verschwindet, wenn du ihn noch einmal antippst.",q:"Das Dreieck "+M("ABC")+" wird am Punkt "+PT("Z",Z)+" gespiegelt. Der Bildpunkt "+M("A'")+" liegt so, dass "+M("Z")+" genau in der Mitte zwischen "+M("A")+" und "+M("A'")+" liegt, also "+M("A' = 2 * Z - A")+". Markiere die Bildpunkte "+M("A'")+", "+M("B'")+" und "+M("C'")+".",
     xr:[-7,7],yr:[-7,7],W:500,H:500,pts:im,max:6,
     pre:function(P){ P.poly([A,B,C,A],"--ink-2",2.6); [["A",A],["B",B],["C",C]].forEach(function(o){ P.pt(o[1][0],o[1][1],"--ink",o[0],{r:4.5}); }); P.pt(Z[0],Z[1],"--dy","Z",{r:5,anchor:"end",dx:-10,dy:-10}); },
     tips:["Berechne den Vektor von "+M("A")+" nach "+M("Z")+" und häng ihn noch einmal an "+M("Z")+" an.","Kurz: "+M("A' = 2 * Z - A")+"."],
@@ -13481,7 +13490,7 @@ function auswertView(){
     var sec=h("section",{class:"aw-line",style:"--lc:"+lc(c.n)},h("header",{},badge(c.n),h("h2",{},c.t),h("a",{class:"btn sm",href:"#k"+c.n+"T"},"Schleife")));
     tops.forEach(function(o){ var s=topicStat(o), pc=s.q==null?0:Math.round(s.q*100);
       sec.append(h("div",{class:"aw-row "+s.lab.replace(/\s/g,"")},
-        h("div",{class:"aw-t"},h("b",{},o.t),h("span",{},s.d+" von "+s.st+" Stationen gelöst"+(s.n?" · "+s.ok+" von "+s.n+" Versuchen richtig":""))),
+        h("div",{class:"aw-t"},h("b",{},o.t),h("span",{},s.d+" von "+s.st+" Stationen gelöst"+(s.n?" · "+s.ok+" von "+s.n+(s.n===1?" Versuch":" Versuchen")+" richtig":""))),
         h("div",{class:"aw-bar","aria-hidden":"true"},h("i",{style:"width:"+pc+"%"})),
         h("span",{class:"aw-lab"},s.lab))); });
     view.append(sec);
@@ -14378,7 +14387,7 @@ function openZoom(f){
 document.addEventListener("click",function(e){ var f=zoomable(e.target); if(f){ e.preventDefault(); openZoom(f); } });
 document.addEventListener("mouseover",function(e){ var f=zoomable(e.target); if(f&&!f.classList.contains("zable")){ f.classList.add("zable"); f.setAttribute("title","Antippen zum Vergrößern"); } });
 window.addEventListener("hashchange",route);
-window.OM={pStart:pStart,pHol:pHol,pGemerkt:pGemerkt,pBuild:pBuild,pLoad:pLoad,FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
+window.OM={kmAll:kmAll,st:function(){ return ST; },pStart:pStart,pHol:pHol,pGemerkt:pGemerkt,pBuild:pBuild,pLoad:pLoad,FASS:FASS,probe:function(){ return PX; },KNOTEN:KNOTEN,TASKS:TASKS,GEN:GEN,VAR:VAR,sigOf:sigOf,moreMake:moreMake,trainMake:trainMake,BY:BY,HELP:HELP,MATURA:MATURA,fmtKey:fmtKey,taskCard:taskCard,TE:TE,route:route,M:M,setZ:setZ,setFs:setFs,keyOf:keyOf,FMT:FMT,PA:PA,PKN:PKN,TOPICS:TOPICS};
 route();
 })();
 
